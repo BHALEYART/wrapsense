@@ -127,7 +127,7 @@ ${familyShowcase()}
         <a class="btn btn--ghost-light" href="/financing/" data-track="home_fin_page">Financing options</a>
       </div>
     </div>
-    ${quickForm({ prefix: 'lm-', location: 'home', title: 'Talk to a specialist', sub: 'Leave your details and we’ll follow up about machines, quotes and financing.' })}
+    ${quickForm({ prefix: 'lm-', location: 'home', title: 'Ask about financing', sub: 'Leave your details and we’ll follow up about financing options and a quote.' })}
   </div>
 </section>
 
