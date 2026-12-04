@@ -50,6 +50,19 @@
     syncWheel(wheel);
   });
 
+  // Home: the wheel waits behind a 'Design your packaging line' button; opening it plays the wheel's entrance.
+  var gate = d.querySelector('[data-finder-gate]');
+  if (gate) {
+    gate.querySelector('[data-gate-open]').addEventListener('click', function (e) {
+      var body = gate.querySelector('[data-gate-body]');
+      body.removeAttribute('inert');
+      gate.classList.add('is-open');
+      window.WS && WS.track('finder_open', { from: 'home' });
+      var first = body.querySelector('.wheel__input');
+      if (e.detail === 0) setTimeout(function () { first && first.focus({ preventScroll: true }); }, 450); // keyboard users land on the wheel
+    });
+  }
+
   // Home launcher: a real mouse/touch click continues automatically; keyboard users press Continue.
   var launch = d.querySelector('[data-wheel-launch]');
   if (launch) {
