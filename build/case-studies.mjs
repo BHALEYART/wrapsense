@@ -68,10 +68,6 @@ ${anyDraft ? html`<div class="draft-banner" role="note"><div class="container"><
 </div></section>
 <section class="section section--tight"><div class="container">
   <ul class="grid grid--cases" role="list">${cases.map((c) => `<li>${caseCard(c, { headingLevel: 2 })}</li>`)}</ul>
-</div></section>
-<section class="cta-band"><div class="container cta-band__inner">
-  <div><h2 class="cta-band__title">Want results like these?</h2><p>Send us your product and we’ll show you how it runs on our machines.</p></div>
-  <div class="cta-band__actions">${callBtn('cases_band')}<a class="btn btn--outline" href="/contact/" data-track="cases_quote">Request a quote online ${icon('arrow')}</a></div>
 </div></section>`;
   return layout({
     path: '/case-studies/',

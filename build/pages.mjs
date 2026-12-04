@@ -249,8 +249,6 @@ ${homeGuides()}
     </form>
   </div>
 </section>
-
-${ctaBand({ title: 'Send us your product. We’ll show you how it runs.', text: 'We can set up testing with your products and packaging so you can see results before you invest.', financing: false })}
 `;
   return layout({
     path: '/',
@@ -307,8 +305,7 @@ export function machinesPage() {
     })}
     <p class="empty" hidden data-filter-empty>No machines match those filters. <button type="button" class="btn btn--text" data-filter-reset>Reset filters</button> or <a href="/contact/">ask us</a> — we also build custom machines.</p>
   </div>
-</section>
-${ctaBand()}`;
+</section>`;
   return layout({
     path: '/machines/',
     title: 'Packaging Machines: VFFS, Stick Pack, Pouch & More',
@@ -389,8 +386,6 @@ ${related.length ? html`<section class="section section--tight" aria-labelledby=
   <h2 id="rel-title" class="h3">Related categories</h2>
   <ul class="tag-list" role="list">${related.map((r) => `<li><a class="tag" href="${categoryUrl(r)}">${esc(r.name)}</a></li>`)}</ul>
 </div></section>` : ''}
-
-${ctaBand({ title: `Not sure which ${c.short.replace(/s$/, '')} fits?`, text: 'Tell us about your product, package size and target output. We’ll recommend a model — and can test with your samples.' })}
 `;
   return layout({
     path: categoryUrl(c),
@@ -538,7 +533,6 @@ ${siblings.length ? html`<section class="section" aria-labelledby="sib-title">
     <ul class="grid grid--products" role="list">${siblings.slice(0, 4).map((x) => `<li>${productCard(x, { showCategory: false })}</li>`)}</ul>
   </div>
 </section>` : ''}
-
 `;
   return layout({
     path: productUrl(p),
@@ -650,8 +644,7 @@ export function finderPage() {
     </form>
   </div>
 </section>
-<script type="application/json" id="finder-data">${JSON.stringify(finderData()).replace(/</g, '\\u003c')}</script>
-`;
+<script type="application/json" id="finder-data">${JSON.stringify(finderData()).replace(/</g, '\\u003c')}</script>`;
   return layout({
     path: '/machine-finder/',
     title: 'Machine Finder: Match a Machine to Your Product',
@@ -683,8 +676,7 @@ export function industriesPage() {
       </article></li>`;
     })}
   </ul>
-</div></section>
-${ctaBand()}`;
+</div></section>`;
   return layout({ path: '/industries/', title: 'Packaging Machinery by Industry', description: 'Packaging machines by industry: snack food, candy, coffee, supplements, pharma, bakery, dairy, frozen, produce, pet food, spices, beverage, cosmetics, cannabis.', body, jsonld: [bc.ld] });
 }
 
@@ -780,8 +772,7 @@ ${relatedGuides(guides, { title: `${i.name} guides & answers` })}
   <h2 id="oi-title" class="h3">Other industries</h2>
   <ul class="tag-list" role="list">${others.map((x) => `<li><a class="tag" href="/industries/${x.slug}/">${esc(x.name)}</a></li>`)}</ul>
 </div></section>
-
-${ctaBand({ title: `Packaging ${lc}? Let’s talk.`, text: 'Send us your product details or samples and we’ll recommend a machine or full line.' })}`;
+`;
   const heroImg = img(i.image);
   return layout({
     path: `/industries/${i.slug}/`,
@@ -834,8 +825,7 @@ export function servicesPage() {
     <p>WrapSense machines are backed by a warranty, and we stock spare parts for the machines we sell — so a worn part doesn’t turn into weeks of downtime. Service contracts are available for planned maintenance.</p>
     <a class="btn btn--primary" href="/contact/?type=service">Ask about parts or service ${icon('arrow')}</a>
   </div>
-</div></section>
-${ctaBand()}`;
+</div></section>`;
   return layout({ path: '/services/', title: 'Installation, Training & Machine Service', description: 'WrapSense installs, trains and services packaging machinery: set-up, operator training, preventive maintenance, spare parts, custom builds and product testing.', body, jsonld: [bc.ld, { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Packaging machinery installation, training and maintenance', provider: { '@id': site.url + '/#organization' }, areaServed: 'US' }] });
 }
 
@@ -883,7 +873,6 @@ export function aboutPage() {
     <li><strong>Increase productivity</strong><span>More output from the same floor space and shifts.</span></li>
     <li><strong>Custom-designed machines</strong><span>Equipment adapted to your product when standard won’t do.</span></li>
   </ul>
-</div></section>
-${ctaBand()}`;
+</div></section>`;
   return layout({ path: '/about/', title: 'About WrapSense Packaging', description: 'WrapSense Packaging designs, builds and services packaging machinery and turn-key lines for small and medium businesses. Based in Gaithersburg, Maryland.', body, jsonld: [bc.ld, orgLd] });
 }
