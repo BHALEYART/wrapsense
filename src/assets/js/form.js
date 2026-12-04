@@ -38,10 +38,32 @@
     (next || addSel).focus();
   });
 
+  /* ── basic form vs. "give more details" ── */
+  var details = form.querySelector('[data-details]');
+  var detailsToggle = form.querySelector('[data-details-toggle]');
+  var detailLevel = form.querySelector('[data-detail-level]');
+  var product = form.elements.product;
+  function detailsOn() { return !details.hidden; }
+  function setDetails(on) {
+    details.hidden = !on; details.disabled = !on; // disabled: hidden fields are neither validated nor sent
+    detailsToggle.checked = on;
+    detailLevel.value = on ? 'full' : 'basic';
+    syncType();
+  }
+  detailsToggle.addEventListener('change', function () {
+    setDetails(detailsToggle.checked);
+    window.WS && WS.track('form_details_toggle', { on: detailsToggle.checked });
+  });
+
   /* ── conditional sections ── */
   function currentType() { var r = form.querySelector('input[name="type"]:checked'); return r ? r.value : ''; }
   function syncType() {
     var t = currentType();
+    var needProduct = detailsOn() && ['new-machine', 'line', 'custom', 'film'].indexOf(t) > -1;
+    product.required = needProduct;
+    product.setAttribute('aria-required', String(needProduct));
+    form.querySelector('[data-req-mark]').hidden = !needProduct;
+    form.querySelector('[data-opt-mark]').hidden = needProduct;
     form.querySelectorAll('[data-show-for]').forEach(function (el) {
       var on = el.getAttribute('data-show-for').split(' ').indexOf(t) > -1;
       el.hidden = !on;
@@ -68,14 +90,22 @@
   if (q.get('category')) {
     var h = d.createElement('input'); h.type = 'hidden'; h.name = 'category'; h.value = q.get('category'); form.appendChild(h);
   }
+  // Machine Finder answers are only reused when the visitor came here from the finder recently;
+  // otherwise old picks would pile into every later quote request.
+  var FINDER_TTL = 30 * 60 * 1000;
   var finder = window.WS && WS.store.get('finder');
-  if (finder && !q.get('form') && !q.get('interest')) {
+  var finderFresh = !!(finder && finder.ts && Date.now() - finder.ts < FINDER_TTL);
+  if (finder && !finderFresh) { WS.store.set('finder', null); finder = null; }
+  var fromFinderPage = false;
+  try { fromFinderPage = !!d.referrer && new URL(d.referrer).host === location.host && new URL(d.referrer).pathname.indexOf('/machine-finder/') === 0; } catch (x) {}
+  if (finder && fromFinderPage && !q.get('form') && !q.get('interest')) {
     setSelect('form', finder.form); setSelect('pkg', finder.pkg); setSelect('speed', finder.speed);
     (finder.slugs || []).forEach(addInterest); // every machine from the finder's line
   }
-  if (q.get('from') === 'finder' || (finder && !q.toString())) {
+  if (q.get('from') === 'finder' || (finder && fromFinderPage)) {
     var note = d.createElement('p'); note.className = 'fine'; note.textContent = 'We’ve filled in your Machine Finder answers — adjust anything you like.';
-    form.querySelector('.form-section').insertBefore(note, form.querySelector('.choice-group').nextSibling);
+    var typeGroup = details.querySelector('.choice-group');
+    typeGroup.parentNode.insertBefore(note, typeGroup.nextSibling);
   }
   // Came straight from a machine page without the machine in the link (e.g. browser back/forward)?
   var fromProduct = '';
@@ -113,8 +143,16 @@
   var _render = renderChips;
   renderChips = function () { _render(); if (recentList) renderRecent(); };
 
+  // Basics typed into a quick form elsewhere (e.g. the home page) before choosing "give more details".
+  try {
+    var draft = JSON.parse(sessionStorage.getItem('ws_lead_draft') || 'null');
+    sessionStorage.removeItem('ws_lead_draft');
+    if (draft) ['first_name', 'last_name', 'email', 'phone', 'company', 'product'].forEach(function (k) { if (draft[k] && form.elements[k] && !form.elements[k].value) form.elements[k].value = String(draft[k]).slice(0, 300); });
+  } catch (x) {}
+
   renderChips();
-  syncType();
+  var projectParams = ['details', 'type', 'form', 'pkg', 'speed', 'interest', 'samples', 'from', 'industry', 'category'];
+  setDetails(interest.length > 0 || projectParams.some(function (k) { return q.has(k); }));
 
   /* ── validation ── */
   var rules = {
@@ -123,7 +161,7 @@
   };
   var labelOf = function (el) { var l = form.querySelector('label[for="' + el.id + '"]'); return l ? l.childNodes[0].textContent.trim() : el.name; };
   function check(el) {
-    if (!el.id || el.closest('[hidden]')) return '';
+    if (!el.id || el.disabled || el.closest('[hidden]')) return '';
     var v = (el.value || '').trim(), msg = '';
     if (el.required && !v) msg = (el.id === 'product' ? 'Tell us what you’re packaging.' : labelOf(el) + ' is required.');
     else if (v && rules[el.id]) msg = rules[el.id](v);

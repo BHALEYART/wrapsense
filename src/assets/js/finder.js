@@ -310,7 +310,7 @@
     finder.querySelector('[data-quote-link]').href = '/contact/?' + q.toString();
 
     var summaryText = summary.join(' · ') + (s.add.length ? ' · add-ons: ' + s.add.map(function (a) { return ADDONS[a].name; }).join(', ') : '') + (top ? ' → ' + top.name : '');
-    if (window.WS) { WS.store.set('finder', { form: s.form, pkg: s.pkg, speed: s.speed, add: s.add, slugs: slugs, summary: summaryText }); WS.track('finder_complete', { form: s.form, pkg: s.pkg, speed: s.speed, match: top ? top.slug : 'none' }); }
+    if (window.WS) { WS.store.set('finder', { ts: Date.now(), form: s.form, pkg: s.pkg, speed: s.speed, add: s.add, slugs: slugs, summary: summaryText }); WS.track('finder_complete', { form: s.form, pkg: s.pkg, speed: s.speed, match: top ? top.slug : 'none' }); }
   }
 
   /* ───────── init from URL ───────── */

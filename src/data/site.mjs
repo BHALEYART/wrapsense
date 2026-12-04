@@ -22,7 +22,7 @@ export const site = {
   gtmId: '',
   // HubSpot tracking code (portal / Hub ID). Can also be set with the HUBSPOT_PORTAL_ID env var at build time.
   // Loading it lets HubSpot attach page views and traffic source to each quote request.
-  hubspotPortalId: '',
+  hubspotPortalId: '5816609',
   // Where finished leads are posted. See README → "Lead delivery".
   leadEndpoint: '/api/lead',
 };

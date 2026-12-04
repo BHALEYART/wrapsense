@@ -41,7 +41,7 @@ export function contactPage() {
 <section class="page-hero page-hero--contact"><div class="container">
   ${bc.html}
   <h1 class="page-hero__title">Request a quote</h1>
-  <p class="page-hero__lead">Tell us what you’re packaging and how you want it packed. A WrapSense packaging specialist will follow up to talk through your application — and set up a test with your samples if you’d like.</p>
+  <p class="page-hero__lead">Leave your details and a WrapSense packaging specialist will follow up to talk through your application — and set up a test with your samples if you’d like.</p>
   <div class="contact-call">
     ${callBtn('contact_hero', { label: 'Prefer to talk? Call for a consult' })}
     <p>A specialist can help you choose the right machine and scope a custom quote over the phone.</p>
@@ -53,77 +53,90 @@ export function contactPage() {
     <div class="form-alert" role="alert" tabindex="-1" hidden data-form-alert></div>
 
     <fieldset class="form-section">
-      <legend class="form-section__title"><span class="form-section__n" aria-hidden="true">1</span> Your project</legend>
-
-      <div class="form-grid form-grid--lead" data-show-for="new-machine line custom film financing">
-        ${field({ id: 'product', label: 'What are you packaging?', required: true, hint: 'For example: “ground coffee, 12 oz bags” or “protein powder in 30 g stick packs”.', full: true, attrs: 'maxlength="300" data-required-for="new-machine line custom film"' })}
-      </div>
-
-      <fieldset class="field field--full choice-group" aria-describedby="type-err">
-        <legend>What can we help you with? <span class="req" aria-hidden="true">*</span></legend>
-        <div class="choice-row">
-          ${types.map(([v, t, ic], i) => html`<label class="choice"><input type="radio" name="type" value="${v}"${i === 0 ? ' checked' : ''} required><span>${icon(ic)}${esc(t)}</span></label>`)}
-        </div>
-        <p class="field__error" id="type-err" hidden></p>
-      </fieldset>
-
-      <div class="field field--full interest" data-interest-wrap>
-        <label for="interest-add">Machines you’re interested in <span class="opt-label">(optional)</span></label>
-        <ul class="interest__chips" role="list" data-interest-chips aria-live="polite"></ul>
-        <div class="recent" data-recent hidden>
-          <p class="recent__title" id="recent-title">Recently viewed — tap to add:</p>
-          <ul class="recent__list" role="list" aria-labelledby="recent-title" data-recent-list></ul>
-        </div>
-        <select id="interest-add" data-interest-add>
-          <option value="">Add a machine…</option>
-          ${machineOptions.map(({ c, list }) => `<optgroup label="${esc(c.name)}">${list.map((p) => `<option value="${p.slug}">${esc(p.name)}</option>`).join('')}</optgroup>`)}
-        </select>
-        <input type="hidden" name="interest" value="" data-interest-input>
-      </div>
-
-      <div class="form-grid" data-show-for="new-machine line custom film financing">
-        ${select({ id: 'form', label: 'Product type', options: forms.map((f) => [f.id, f.name]) })}
-        ${select({ id: 'pkg', label: 'Package format', options: packages.map((p) => [p.id, p.name]) })}
-        ${select({ id: 'speed', label: 'Target output', options: speedBands.map((s) => [s.id, s.name]) })}
-        ${select({ id: 'timeline', label: 'Timeline', options: [['asap', 'As soon as possible'], ['1-3', 'Within 1–3 months'], ['3-6', 'Within 3–6 months'], ['6+', '6+ months'], ['research', 'Just researching']] })}
-
-        <fieldset class="field field--full choice-group">
-          <legend>Can you send product samples for testing? <span class="opt-label">(optional)</span></legend>
-          <div class="choice-row choice-row--sm">
-            <label class="choice choice--sm"><input type="radio" name="samples" value="yes"><span>Yes</span></label>
-            <label class="choice choice--sm"><input type="radio" name="samples" value="maybe"><span>Maybe</span></label>
-            <label class="choice choice--sm"><input type="radio" name="samples" value="no"><span>No</span></label>
-          </div>
-        </fieldset>
-      </div>
-
-      <div class="form-grid" data-show-for="service" hidden>
-        ${field({ id: 'machine_model', label: 'Machine make / model', attrs: 'maxlength="200" data-required-for="service"', required: true })}
-        ${field({ id: 'serial', label: 'Serial number', attrs: 'maxlength="100"' })}
-      </div>
-
-
-      ${field({ id: 'message', label: 'Anything else we should know?', type: 'textarea', full: true, hint: 'Bag sizes, fill weights, current process, space constraints, budget — whatever helps.', attrs: 'maxlength="4000"' })}
-    </fieldset>
-
-    <fieldset class="form-section">
-      <legend class="form-section__title"><span class="form-section__n" aria-hidden="true">2</span> Your details</legend>
+      <legend class="form-section__title"><span class="form-section__n" aria-hidden="true">1</span> Your details</legend>
       <div class="form-grid">
         ${field({ id: 'first_name', label: 'First name', required: true, autocomplete: 'given-name', attrs: 'maxlength="80"' })}
         ${field({ id: 'last_name', label: 'Last name', required: true, autocomplete: 'family-name', attrs: 'maxlength="80"' })}
-        ${field({ id: 'company', label: 'Company', autocomplete: 'organization', attrs: 'maxlength="160"' })}
         ${field({ id: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email', attrs: 'maxlength="200"' })}
         ${field({ id: 'phone', label: 'Phone', type: 'tel', required: true, autocomplete: 'tel', inputmode: 'tel', attrs: 'maxlength="40"' })}
-        ${field({ id: 'zip', label: 'ZIP / postal code', autocomplete: 'postal-code', attrs: 'maxlength="12"', hint: 'Helps us plan delivery and service.' })}
-        <fieldset class="field field--full choice-group">
-          <legend>Best way to reach you <span class="opt-label">(optional)</span></legend>
-          <div class="choice-row choice-row--sm">
-            <label class="choice choice--sm"><input type="radio" name="contact_pref" value="phone"><span>Phone</span></label>
-            <label class="choice choice--sm"><input type="radio" name="contact_pref" value="email"><span>Email</span></label>
-            <label class="choice choice--sm"><input type="radio" name="contact_pref" value="either" checked><span>Either</span></label>
-          </div>
-        </fieldset>
+        ${field({ id: 'company', label: 'Company', autocomplete: 'organization', attrs: 'maxlength="160"' })}
+        <div class="field">
+          <label for="product">What are you packaging? <span class="req" aria-hidden="true" data-req-mark hidden>*</span><span class="opt-label" data-opt-mark>(optional)</span></label>
+          <input id="product" name="product" type="text" maxlength="300" aria-describedby="product-err" placeholder="e.g. ground coffee, 12 oz bags">
+          <p class="field__error" id="product-err" hidden></p>
+        </div>
       </div>
+    </fieldset>
+
+    <div class="details-toggle">
+      <label class="check-card" for="more-details">
+        <input type="checkbox" id="more-details" data-details-toggle aria-controls="lead-details">
+        <span><strong>Give more details to save time</strong> <span class="opt-label">(optional)</span>
+        <span class="check-card__hint">Tell us about your package, output, timeline and the machines you’re looking at, so your specialist comes prepared.</span></span>
+      </label>
+    </div>
+    <input type="hidden" name="detail" value="basic" data-detail-level>
+
+    <fieldset class="form-details" id="lead-details" data-details disabled hidden>
+      <legend class="visually-hidden">More details</legend>
+      <fieldset class="form-section">
+        <legend class="form-section__title"><span class="form-section__n" aria-hidden="true">2</span> Your project</legend>
+        <fieldset class="field field--full choice-group" aria-describedby="type-err">
+          <legend>What can we help you with? <span class="req" aria-hidden="true">*</span></legend>
+          <div class="choice-row">
+            ${types.map(([v, t, ic], i) => html`<label class="choice"><input type="radio" name="type" value="${v}"${i === 0 ? ' checked' : ''} required><span>${icon(ic)}${esc(t)}</span></label>`)}
+          </div>
+          <p class="field__error" id="type-err" hidden></p>
+        </fieldset>
+
+        <div class="field field--full interest" data-interest-wrap>
+          <label for="interest-add">Machines you’re interested in <span class="opt-label">(optional)</span></label>
+          <ul class="interest__chips" role="list" data-interest-chips aria-live="polite"></ul>
+          <div class="recent" data-recent hidden>
+            <p class="recent__title" id="recent-title">Recently viewed — tap to add:</p>
+            <ul class="recent__list" role="list" aria-labelledby="recent-title" data-recent-list></ul>
+          </div>
+          <select id="interest-add" data-interest-add>
+            <option value="">Add a machine…</option>
+            ${machineOptions.map(({ c, list }) => `<optgroup label="${esc(c.name)}">${list.map((p) => `<option value="${p.slug}">${esc(p.name)}</option>`).join('')}</optgroup>`)}
+          </select>
+          <input type="hidden" name="interest" value="" data-interest-input>
+        </div>
+
+        <div class="form-grid" data-show-for="new-machine line custom film financing">
+          ${select({ id: 'form', label: 'Product type', options: forms.map((f) => [f.id, f.name]) })}
+          ${select({ id: 'pkg', label: 'Package format', options: packages.map((p) => [p.id, p.name]) })}
+          ${select({ id: 'speed', label: 'Target output', options: speedBands.map((s) => [s.id, s.name]) })}
+          ${select({ id: 'timeline', label: 'Timeline', options: [['asap', 'As soon as possible'], ['1-3', 'Within 1–3 months'], ['3-6', 'Within 3–6 months'], ['6+', '6+ months'], ['research', 'Just researching']] })}
+
+          <fieldset class="field field--full choice-group">
+            <legend>Can you send product samples for testing? <span class="opt-label">(optional)</span></legend>
+            <div class="choice-row choice-row--sm">
+              <label class="choice choice--sm"><input type="radio" name="samples" value="yes"><span>Yes</span></label>
+              <label class="choice choice--sm"><input type="radio" name="samples" value="maybe"><span>Maybe</span></label>
+              <label class="choice choice--sm"><input type="radio" name="samples" value="no"><span>No</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-grid" data-show-for="service" hidden>
+          ${field({ id: 'machine_model', label: 'Machine make / model', attrs: 'maxlength="200" data-required-for="service"', required: true })}
+          ${field({ id: 'serial', label: 'Serial number', attrs: 'maxlength="100"' })}
+        </div>
+
+        ${field({ id: 'message', label: 'Anything else we should know?', type: 'textarea', full: true, hint: 'Bag sizes, fill weights, current process, space constraints, budget — whatever helps.', attrs: 'maxlength="4000"' })}
+        <div class="form-grid">
+          ${field({ id: 'zip', label: 'ZIP / postal code', autocomplete: 'postal-code', attrs: 'maxlength="12"', hint: 'Helps us plan delivery and service.' })}
+          <fieldset class="field choice-group">
+            <legend>Best way to reach you <span class="opt-label">(optional)</span></legend>
+            <div class="choice-row choice-row--sm">
+              <label class="choice choice--sm"><input type="radio" name="contact_pref" value="phone"><span>Phone</span></label>
+              <label class="choice choice--sm"><input type="radio" name="contact_pref" value="email"><span>Email</span></label>
+              <label class="choice choice--sm"><input type="radio" name="contact_pref" value="either" checked><span>Either</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </fieldset>
     </fieldset>
 
     <!-- spam trap: real people never see or fill this -->

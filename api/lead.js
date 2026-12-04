@@ -26,6 +26,7 @@ const LABELS = {
   timeline: { asap: 'As soon as possible', '1-3': '1–3 months', '3-6': '3–6 months', '6+': '6+ months', research: 'Just researching' },
 };
 
+const HUBSPOT_PORTAL = process.env.HUBSPOT_PORTAL_ID || '5816609'; // WrapSense HubSpot account (Hub ID)
 const clean = (v, n = MAX.short) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, (c) => (c === '\n' ? c : ' ')).trim().slice(0, n) : '');
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -44,7 +45,8 @@ async function readBody(req) {
 function validate(b) {
   const fields = {};
   const type = LABELS.type[b.type] ? b.type : 'new-machine';
-  const needsProduct = !['service', 'financing'].includes(type);
+  // The quick form (detail=basic) only asks for contact details; packaging info is optional there.
+  const needsProduct = !['service', 'financing'].includes(type) && b.detail !== 'basic';
   if (!clean(b.first_name)) fields.first_name = 'First name is required.';
   if (!clean(b.last_name)) fields.last_name = 'Last name is required.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean(b.email))) fields.email = 'Enter a valid email address.';
@@ -68,6 +70,7 @@ function buildLead(b, type, req) {
     machine_model: clean(b.machine_model), serial: clean(b.serial, 100),
     interest: clean(b.interest, 2000).split(',').map((s) => s.trim()).filter((s) => PRODUCT[s]), category: clean(b.category, 80), industry: clean(b.industry, 80),
     message: clean(b.message, MAX.long), page: clean(b.page, 300),
+    detail: b.detail === 'basic' ? 'basic' : 'full', form_location: clean(b.form_location, 40),
     attribution: a,
     user_agent: clean(req.headers['user-agent'] || '', 300),
   };
@@ -83,7 +86,7 @@ function emailHtml(L) {
   <p style="margin:0 0 16px;color:#5a6380">${escHtml(L.received_at)}</p>
   <table cellpadding="0" cellspacing="0">
     ${row('Name', `${L.first_name} ${L.last_name}`)}${row('Company', L.company)}${row('Email', L.email)}${row('Phone', L.phone)}${row('ZIP', L.zip)}${row('Prefers', L.contact_pref)}
-    ${row('Packaging', L.product)}${row('Product type', label(L.product_form))}${row('Package', label(L.package))}${row('Target output', label(L.speed))}${row('Timeline', L.timeline)}${row('Samples for testing', L.samples)}
+    ${row('Form', L.detail === 'basic' ? `Quick contact (basic form${L.form_location ? ', ' + L.form_location : ''})` : '')}${row('Packaging', L.product)}${row('Product type', label(L.product_form))}${row('Package', label(L.package))}${row('Target output', label(L.speed))}${row('Timeline', L.timeline)}${row('Samples for testing', L.samples)}
     ${row('Machine model', L.machine_model)}${row('Serial', L.serial)}
     ${row('Interested in', L.interest.map((s) => PRODUCT[s]?.name || s).join(', '))}${row('Category', L.category)}${row('Industry page', L.industry)}
   </table>
@@ -119,7 +122,7 @@ async function sendEmail(L) {
 function summaryText(L) {
   const a = L.attribution, line = (k, v) => (v ? `${k}: ${v}\n` : '');
   return [
-    line('Request', L.type_label), line('Packaging', L.product), line('Product type', label(L.product_form)), line('Package', label(L.package)),
+    line('Request', L.detail === 'basic' ? 'Quick contact request (basic form)' : L.type_label), line('Packaging', L.product), line('Product type', label(L.product_form)), line('Package', label(L.package)),
     line('Target output', label(L.speed)), line('Timeline', L.timeline), line('Samples for testing', L.samples),
     line('Machine model', L.machine_model), line('Serial', L.serial),
     line('Interested in', L.interest.map((s) => PRODUCT[s]?.name || s).join(', ')), line('Category', L.category), line('Industry page', L.industry),
@@ -128,12 +131,12 @@ function summaryText(L) {
     line('First touch', a.ft_utm_source ? `${a.ft_utm_source} / ${a.ft_utm_medium || '-'} / ${a.ft_utm_campaign || '-'}` : a.ft_source),
     line('First landing page', a.ft_landing), line('Latest campaign', a.lt_utm_source ? `${a.lt_utm_source} / ${a.lt_utm_medium || '-'} / ${a.lt_utm_campaign || '-'}` : ''),
     line('Ad click ID', a.ft_gclid || a.lt_gclid || a.ft_fbclid || a.lt_fbclid || a.ft_msclkid || a.lt_msclkid),
-    line('Machine Finder', a.finder), line('Financing calculator', a.financing_estimate), line('Machines viewed', a.viewed_machines), line('Submitted from', L.page),
+    line('Machine Finder', a.finder), line('Financing calculator', a.financing_estimate), line('Machines viewed', a.viewed_machines), line('Submitted from', L.page + (L.form_location ? ` (${L.form_location} form)` : '')),
   ].join('').trim();
 }
 
 async function sendHubSpot(L, b, req) {
-  const portal = process.env.HUBSPOT_PORTAL_ID, form = process.env.HUBSPOT_FORM_GUID;
+  const portal = HUBSPOT_PORTAL, form = process.env.HUBSPOT_FORM_GUID;
   if (!portal || !form) return { skipped: true };
   const f = (name, value) => (value ? { objectTypeId: '0-1', name, value: String(value).slice(0, 10000) } : null);
   const fields = [
@@ -192,7 +195,7 @@ export default async function handler(req, res) {
   if (Object.keys(fields).length) return reply(422, { error: 'Some fields need attention.', fields });
 
   const lead = buildLead(b, type, req);
-  const hubspotOn = process.env.HUBSPOT_PORTAL_ID && process.env.HUBSPOT_FORM_GUID;
+  const hubspotOn = HUBSPOT_PORTAL && process.env.HUBSPOT_FORM_GUID;
   if (!hubspotOn && !process.env.RESEND_API_KEY && !process.env.LEAD_WEBHOOK_URL) {
     console.error('[lead] No delivery configured (set HUBSPOT_PORTAL_ID + HUBSPOT_FORM_GUID, RESEND_API_KEY and/or LEAD_WEBHOOK_URL). Lead:', JSON.stringify(lead));
     return reply(503, { error: 'Our form isn’t connected yet.' });

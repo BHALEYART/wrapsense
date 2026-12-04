@@ -224,28 +224,52 @@ ${homeGuides()}
         <li>${icon('check')} Quick online application</li>
       </ul>
       <div class="fin-home__actions">
-        <a class="btn btn--light" href="/financing/#calculator" data-fin-full data-track="home_fin_calculator">Run the full savings calculator ${icon('arrow')}</a>
+        <a class="btn btn--light" href="/financing/#calculator" data-track="home_fin_calculator">Run the full savings calculator ${icon('arrow')}</a>
         <a class="btn btn--ghost-light" href="/financing/" data-track="home_fin_page">Financing options</a>
       </div>
     </div>
-    <form class="fin-mini" data-fin-mini onsubmit="return false" aria-labelledby="fin-mini-title" aria-describedby="fin-mini-note">
-      <p id="fin-mini-title" class="fin-mini__title">What could automation save you?</p>
-      <div class="fin-mini__field">
-        <label for="fm-people">People it frees up per shift <output for="fm-people" data-fm-out="people">2</output></label>
-        <input id="fm-people" name="people" type="range" min="1" max="6" step="1" value="2">
+    <form class="fin-mini lead-mini" action="${site.leadEndpoint}" method="post" novalidate data-lead-mini aria-labelledby="lm-title">
+      <p id="lm-title" class="fin-mini__title">Talk to a specialist</p>
+      <p class="lead-mini__sub">Leave your details and we’ll follow up about machines, quotes and financing.</p>
+      <div class="form-alert" role="alert" tabindex="-1" hidden data-form-alert></div>
+      <div class="lead-mini__grid">
+        <div class="field">
+          <label for="lm-first_name">First name <span class="req" aria-hidden="true">*</span></label>
+          <input id="lm-first_name" name="first_name" type="text" autocomplete="given-name" required aria-required="true" aria-describedby="lm-first_name-err" maxlength="80">
+          <p class="field__error" id="lm-first_name-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="lm-last_name">Last name <span class="req" aria-hidden="true">*</span></label>
+          <input id="lm-last_name" name="last_name" type="text" autocomplete="family-name" required aria-required="true" aria-describedby="lm-last_name-err" maxlength="80">
+          <p class="field__error" id="lm-last_name-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="lm-email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input id="lm-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="lm-email-err" maxlength="200">
+          <p class="field__error" id="lm-email-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="lm-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+          <input id="lm-phone" name="phone" type="tel" autocomplete="tel" required aria-required="true" aria-describedby="lm-phone-err" inputmode="tel" maxlength="40">
+          <p class="field__error" id="lm-phone-err" hidden></p>
+        </div>
+        <div class="field field--full">
+          <label for="lm-product">What are you packaging? <span class="opt-label">(optional)</span></label>
+          <input id="lm-product" name="product" type="text" maxlength="300" placeholder="e.g. ground coffee, 12 oz bags" aria-describedby="lm-product-err">
+          <p class="field__error" id="lm-product-err" hidden></p>
+        </div>
       </div>
-      <div class="fin-mini__field">
-        <label for="fm-shifts">Shifts per day <output for="fm-shifts" data-fm-out="shifts">1</output></label>
-        <input id="fm-shifts" name="shifts" type="range" min="1" max="3" step="1" value="1">
-      </div>
-      <dl class="fin-mini__results">
-        <div><dt>Est. labor savings / month</dt><dd data-fm-out="month">$7,333</dd></div>
-        <div><dt>Est. labor savings / year</dt><dd data-fm-out="year">$88,000</dd></div>
-        <div class="fin-mini__payback"><dt>Hours freed up per year</dt><dd data-fm-out="hours">4,000 hrs</dd></div>
-      </dl>
-      <p class="fin-mini__cta">Your monthly payment depends on the machine — <a href="/contact/?type=financing" data-track="home_fin_quote">get a quote</a> and we’ll show you the payment next to these savings.</p>
-      <p class="fin-mini__live visually-hidden" aria-live="polite" data-fm-status></p>
-      <p id="fin-mini-note" class="fin-mini__note">Example: 8-hour shifts, 250 days a year, $22/hr per person including taxes and benefits. Estimates only.</p>
+      <label class="check-card check-card--mini" for="lm-more">
+        <input type="checkbox" id="lm-more" data-mini-details>
+        <span><strong>Give more details to save time</strong>
+        <span class="check-card__hint">Opens the full quote form with what you’ve typed so far.</span></span>
+      </label>
+      <div class="hp" aria-hidden="true"><label for="lm-website">Website</label><input id="lm-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="_t" value="" data-form-start>
+      <input type="hidden" name="detail" value="basic">
+      <input type="hidden" name="form_location" value="home">
+      <button class="btn btn--primary btn--block" type="submit" data-submit>Send ${icon('arrow')}</button>
+      <p class="fine">By sending this form you agree that WrapSense may contact you about your request. See our <a href="/privacy/">privacy policy</a>.</p>
     </form>
   </div>
 </section>
@@ -257,7 +281,7 @@ ${homeGuides()}
     title: 'Packaging Machines & Turn-Key Lines | WrapSense Packaging',
     description: 'Packaging machines and turn-key lines for small and medium businesses: VFFS, stick pack, pouch, flow wrap, weighing, labeling, cartoning and case packing.',
     body,
-    scripts: ['finder.js', 'line-fx.js', 'fin-mini.js'],
+    scripts: ['finder.js', 'line-fx.js', 'lead-mini.js'],
     jsonld: [orgLd, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site.url + '/#website', url: site.url + '/', name: site.name, publisher: { '@id': site.url + '/#organization' } }],
     bodyClass: 'page-home',
   });
