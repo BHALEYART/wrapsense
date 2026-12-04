@@ -111,19 +111,28 @@ function postCard(p, { headingLevel = 3, lead = false } = {}) {
 }
 
 /** "Guides & answers" strip for machine/category/industry pages. */
-export function relatedGuides(list, { title = 'Guides & answers', lead = '' } = {}) {
+export function relatedGuides(list, { title = 'Guides & answers', lead = '', fx = false } = {}) {
   if (!list.length) return '';
-  return html`<section class="section section--tight related-guides" aria-labelledby="rg-title">
+  // fx: mouse-move ripples (line-fx.js), each card coloured by the machine category the guide is about
+  const used = new Set();
+  const accent = (p) => { // first category this guide covers that another card isn't already using
+    const cats = (p.products || []).map((sl) => products.find((x) => x.slug === sl)?.category).filter(Boolean);
+    const pickCat = cats.find((c) => !used.has(c)) || cats[0]; if (pickCat) used.add(pickCat);
+    const c = categories.find((k) => k.slug === pickCat);
+    return (c?.accent || ['#2a75d1', '#5fb6e6']).join(' ');
+  };
+  return html`<section class="section section--tight related-guides${fx ? ' line-fx' : ''}" aria-labelledby="rg-title"${fx ? ' data-line-fx data-fx-axis="xy" data-fx-bursts="off"' : ''}>
+    ${fx ? '<canvas class="line-fx__canvas" aria-hidden="true"></canvas>' : ''}
     <div class="container">
       <div class="section-head section-head--row"><div><p class="eyebrow">From the blog</p><h2 id="rg-title" class="section-title">${esc(title)}</h2>${lead ? `<p class="section-lead">${esc(lead)}</p>` : ''}</div><a class="link-arrow" href="/blog/">All guides ${icon('arrow')}</a></div>
-      <ul class="guide-list" role="list">${list.slice(0, 3).map((p) => html`<li><a class="guide-link" href="${postUrl(p)}"><span class="guide-link__topic">${esc(T[p.topic].name)}</span><span class="guide-link__title">${esc(p.title)}</span><span class="guide-link__read">${p.minutes} min read ${icon('arrow')}</span></a></li>`)}</ul>
+      <ul class="guide-list" role="list">${list.slice(0, 3).map((p) => html`<li${fx ? ` data-colors="${accent(p)}"` : ''}><a class="guide-link" href="${postUrl(p)}"><span class="guide-link__topic">${esc(T[p.topic].name)}</span><span class="guide-link__title">${esc(p.title)}</span><span class="guide-link__read">${p.minutes} min read ${icon('arrow')}</span></a></li>`)}</ul>
     </div>
   </section>`;
 }
 
 export function homeGuides() {
   const pick = ['vffs-vs-premade-pouch-machine', 'packaging-machine-cost', 'signs-its-time-to-automate-packaging'].map((s) => posts.find((p) => p.slug === s));
-  return relatedGuides(pick, { title: 'Buying guides & answers', lead: 'Straight answers to the questions we hear most from businesses choosing their first — or next — packaging machine.' });
+  return relatedGuides(pick, { fx: true, title: 'Buying guides & answers', lead: 'Straight answers to the questions we hear most from businesses choosing their first — or next — packaging machine.' });
 }
 
 // ── pages ───────────────────────────────────────────────────────

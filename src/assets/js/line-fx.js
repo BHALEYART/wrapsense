@@ -13,6 +13,7 @@
 
   function setup(root) {
   var axisX = root.getAttribute('data-fx-axis') !== 'xy'; // line: nearest column; grids: nearest card
+  var ripples = root.getAttribute('data-fx-ripples') !== 'off'; // off: keep the entrance + hover lift, draw no ripples
 
   var canvas = root.querySelector('.line-fx__canvas');
   var ctx = canvas && canvas.getContext('2d');
@@ -144,20 +145,20 @@
       var i = stageAt(x, y);
       setCurrent(i);
       var now = performance.now(), dx = x - lx, dy = y - ly;
-      if (dx * dx + dy * dy > 6400 && now - lt > 220) { // every ~80px of travel, at most ~4 per second
+      if (ripples && dx * dx + dy * dy > 6400 && now - lt > 220) { // every ~80px of travel, at most ~4 per second
         ring(x, y, colorAt(i, x), { max: 120 + Math.random() * 60, dur: 1000 + Math.random() * 300 });
         lx = x; ly = y; lt = now;
       }
     });
     root.addEventListener('pointerleave', function () { setCurrent(-1); });
-    root.addEventListener('pointerdown', function (e) {
+    if (ripples) root.addEventListener('pointerdown', function (e) {
       var b = root.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, i = stageAt(x, y);
       ring(x, y, colorAt(i, x), { max: 240, dur: 1400, a: 0.2 });
     });
   } else {
     /* ── touch: ripples from the stage nearest the middle of the screen while scrolling; tap to burst ── */
     var lastScroll = 0;
-    window.addEventListener('scroll', function () {
+    if (ripples) window.addEventListener('scroll', function () {
       if (!inView || !revealed) return;
       var now = performance.now();
       if (now - lastScroll < 650) return;
@@ -169,7 +170,7 @@
       ring(bx.x + (Math.random() - 0.5) * bx.w * 0.6, bx.y, colors[best][Math.floor(Math.random() * colors[best].length)], { r0: bx.w * 0.2, max: bx.w * 1.2, dur: 1300, a: 0.14 });
     }, { passive: true });
     stages.forEach(function (li, i) {
-      li.addEventListener('touchstart', function () { setCurrent(i); burst(i, 1.3); }, { passive: true });
+      li.addEventListener('touchstart', function () { setCurrent(i); if (ripples) burst(i, 1.3); }, { passive: true });
     });
   }
 

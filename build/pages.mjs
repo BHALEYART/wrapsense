@@ -47,7 +47,7 @@ const catalogLink = (page) => `${site.catalogPdf}#page=${page}`;
 // Home: machine families over the conveyor video — header copy + a grid of family (category) cards.
 function familyShowcase() {
   const fams = categories.filter((c) => c.series && c.image);
-  return html`<section class="section section--dark bgv fam line-fx cats-fx mq-m" aria-labelledby="fam-title" data-line-fx data-fx-axis="xy" data-fx-bursts="off" data-mq>
+  return html`<section class="section section--dark bgv fam line-fx cats-fx mq-m" aria-labelledby="fam-title" data-line-fx data-fx-axis="xy" data-fx-bursts="off" data-fx-ripples="off" data-mq>
   <div class="bgv__media" aria-hidden="true">
     <video muted loop playsinline preload="none" poster="/assets/video/conveyor-poster.webp" data-bg-video data-src-sm="/assets/video/conveyor-720.mp4" data-src-lg="/assets/video/conveyor-1080.mp4"></video>
   </div>
