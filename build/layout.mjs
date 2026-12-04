@@ -171,7 +171,7 @@ function header(p) {
         <li><a class="site-nav__link" href="/about/"${cur('/about/')}>About</a></li>
       </ul>
       <div class="site-nav__ctas">
-        ${callBtn('header', { cls: 'btn--primary btn--sm site-nav__call' })}
+        ${callBtn('header', { cls: 'btn--primary btn--sm site-nav__call', label: 'Talk to a specialist' })}
         <a class="btn btn--outline btn--sm site-nav__cta" href="/contact/" data-track="nav_quote">Get a Quote</a>
       </div>
     </nav>
