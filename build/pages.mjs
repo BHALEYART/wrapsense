@@ -107,10 +107,29 @@ export function homePage() {
 
 ${familyShowcase()}
 
+<section class="section fin-home" aria-labelledby="fin-home-title">
+  <div class="container fin-home__inner">
+    <div class="fin-home__copy">
+      <p class="eyebrow eyebrow--light">Equipment financing</p>
+      <h2 id="fin-home-title" class="section-title section-title--xl">Automate now. <span class="hl">Pay monthly.</span></h2>
+      <p class="fin-home__lead">Spread the cost of a machine or a complete line into monthly payments — and see how that payment compares with the labor it saves.</p>
+      <ul class="fin-home__points" role="list">
+        <li>${icon('check')} Finance a single machine or a full turn-key line</li>
+        <li>${icon('check')} Compare the payment with your labor savings</li>
+        <li>${icon('check')} Quick online application</li>
+      </ul>
+      <div class="fin-home__actions">
+        <a class="btn btn--light" href="/financing/#calculator" data-track="home_fin_calculator">Run the full savings calculator ${icon('arrow')}</a>
+        <a class="btn btn--ghost-light" href="/financing/" data-track="home_fin_page">Financing options</a>
+      </div>
+    </div>
+    ${quickForm({ prefix: 'lm-', location: 'home', title: 'Talk to a specialist', sub: 'Leave your details and we’ll follow up about machines, quotes and financing.' })}
+  </div>
+</section>
 
 
 
-${homeGuides()}
+
 
 ${homeCases()}
 
@@ -133,26 +152,7 @@ ${homeCases()}
   </div>
 </section>
 
-<section class="section fin-home" aria-labelledby="fin-home-title">
-  <div class="container fin-home__inner">
-    <div class="fin-home__copy">
-      <p class="eyebrow eyebrow--light">Equipment financing</p>
-      <h2 id="fin-home-title" class="section-title section-title--xl">Automate now. <span class="hl">Pay monthly.</span></h2>
-      <p class="fin-home__lead">Spread the cost of a machine or a complete line into monthly payments — and see how that payment compares with the labor it saves.</p>
-      <ul class="fin-home__points" role="list">
-        <li>${icon('check')} Finance a single machine or a full turn-key line</li>
-        <li>${icon('check')} Compare the payment with your labor savings</li>
-        <li>${icon('check')} Quick online application</li>
-      </ul>
-      <div class="fin-home__actions">
-        <a class="btn btn--light" href="/financing/#calculator" data-track="home_fin_calculator">Run the full savings calculator ${icon('arrow')}</a>
-        <a class="btn btn--ghost-light" href="/financing/" data-track="home_fin_page">Financing options</a>
-      </div>
-    </div>
-    ${quickForm({ prefix: 'lm-', location: 'home', title: 'Talk to a specialist', sub: 'Leave your details and we’ll follow up about machines, quotes and financing.' })}
-  </div>
-</section>
-`;
+${homeGuides()}`;
   return layout({
     path: '/',
     ogImage: '/assets/img/og/home.jpg',
