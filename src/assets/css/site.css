@@ -1355,3 +1355,8 @@ body.search-open { overflow: hidden; }
 .pkg-strip--ind { grid-template-columns: repeat(7, 1fr); }
 @media (max-width: 1000px) { .pkg-strip--ind { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 520px) { .pkg-strip--ind { grid-template-columns: repeat(2, 1fr); } }
+
+/* home: machine families as cards over the conveyor video */
+@media (min-width: 1200px) { .grid--fams { grid-template-columns: repeat(5, 1fr); } }
+.fam .grid--fams { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.fam .mq-head-actions { align-self: end; }

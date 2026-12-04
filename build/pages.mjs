@@ -44,13 +44,14 @@ const catalogLink = (page) => `${site.catalogPdf}#page=${page}`;
 
 // ════════════════════════════ HOME ════════════════════════════
 // Home: machine-family showcase (tabs). Families = categories with a catalog series name.
+// Home: machine families over the conveyor video — header copy + a grid of family (category) cards.
 function familyShowcase() {
   const fams = categories.filter((c) => c.series && c.image);
-  const firstSentence = (t) => (t.match(/^.*?[.!?](\s|$)/) || [t])[0].trim();
-  return html`<section class="section section--dark bgv fam" aria-labelledby="fam-title">
+  return html`<section class="section section--dark bgv fam line-fx cats-fx mq-m" aria-labelledby="fam-title" data-line-fx data-fx-axis="xy" data-fx-bursts="off" data-mq>
   <div class="bgv__media" aria-hidden="true">
     <video muted loop playsinline preload="none" poster="/assets/video/conveyor-poster.webp" data-bg-video data-src-sm="/assets/video/conveyor-720.mp4" data-src-lg="/assets/video/conveyor-1080.mp4"></video>
   </div>
+  <canvas class="line-fx__canvas" aria-hidden="true"></canvas>
   <div class="container">
     <div class="section-head section-head--row">
       <div>
@@ -58,34 +59,9 @@ function familyShowcase() {
         <h2 id="fam-title" class="section-title section-title--xl">Machines designed for modularity <span class="hl">and expansion — not just single machines.</span></h2>
         <p class="fam__lead">Vetted, integrated and supported for the long haul. Pick a family to see what’s inside.</p>
       </div>
-      <a class="btn btn--ghost-light" href="/machines/">View all machines ${icon('arrow')}</a>
+      <div class="mq-head-actions"><a class="btn btn--ghost-light" href="/machines/">View all machines ${icon('arrow')}</a>${mqPause('machine families', true)}</div>
     </div>
-    <div class="fam__body" data-tabs>
-      <div class="fam__list" role="tablist" aria-label="Machine families" aria-orientation="vertical">
-        ${fams.map((c, k) => html`<button type="button" role="tab" class="fam__tab" id="fam-tab-${c.slug}" aria-controls="fam-${c.slug}" aria-selected="${k === 0}"${k ? ' tabindex="-1"' : ''} style="--a1:${c.accent[0]}"><span class="fam__series">${esc(c.series)}</span><span class="fam__type">${esc(c.short)}</span></button>`)}
-      </div>
-      ${fams.map((c, k) => {
-        const ps = productsIn(c.slug);
-        const max = Math.max(...ps.map((p) => p.speed.max).filter((v) => v > 0 && v < 1000));
-        const inds = new Set(ps.flatMap((p) => p.industries || []));
-        return html`<div class="fam__panel" role="tabpanel" id="fam-${c.slug}" aria-labelledby="fam-tab-${c.slug}"${k ? ' hidden' : ''} style="${accentStyle(c)}">
-        <div class="fam__copy">
-          <p class="fam__kicker">${esc(c.name)}</p>
-          <h3 class="fam__name">${esc(c.series)}</h3>
-          <p class="fam__sum">${esc(firstSentence(c.intro))}</p>
-        </div>
-        <div class="fam__img">${imgTag(c.image, '', { sizes: '(max-width: 900px) 90vw, 640px' })}</div>
-        <div class="fam__foot">
-          <dl class="fam__stats">
-            ${Number.isFinite(max) ? `<div><dt>Throughput</dt><dd>Up to ${max}/min</dd></div>` : ''}
-            <div><dt>Machines</dt><dd>${ps.length}</dd></div>
-            ${inds.size ? `<div><dt>Industries</dt><dd>${inds.size}</dd></div>` : ''}
-          </dl>
-          <a class="btn btn--white" href="${categoryUrl(c)}" data-track="home_family">View ${esc(c.series)} ${icon('arrow')}</a>
-        </div>
-      </div>`;
-      })}
-    </div>
+    <div class="mq-m__viewport" data-mq-auto="34"><ul class="grid grid--cats grid--fams mq-m__track" role="list">${(() => { const items = fams.map((c, i) => `<li style="--i:${i}" data-colors="${c.accent.join(' ')}">${categoryCard(c)}</li>`).join(''); return items + mqDup(items.replace(/ data-colors="[^"]*"/g, '')); })()}</ul></div>
   </div>
 </section>`;
 }
@@ -95,7 +71,6 @@ const mqDup = (items) => items.replace(/<li\b/g, '<li class="mq-dup" aria-hidden
 const mqPause = (what, light = false) => `<button type="button" class="ind-marquee__pause mq-pause${light ? ' mq-pause--light' : ''}" aria-pressed="false" data-marquee-toggle>${icon('pause', 'icon icon--pause')}${icon('play', 'icon icon--play')}<span class="visually-hidden">Pause scrolling ${what}</span></button>`;
 
 export function homePage() {
-  const packCats = categories.filter((c) => ['pack', 'dose', 'finish', 'end'].includes(c.stage)).slice(0, 8);
   const body = html`
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__bg" aria-hidden="true"><img src="/assets/img/photos/hero-flow-wrapper-1280.webp" srcset="/assets/img/photos/hero-flow-wrapper-800.webp 800w, /assets/img/photos/hero-flow-wrapper-1280.webp 1280w, /assets/img/photos/hero-flow-wrapper-2400.webp 2400w" sizes="100vw" width="2400" height="800" alt="" fetchpriority="high" decoding="async"></div>
@@ -163,16 +138,6 @@ ${familyShowcase()}
   </div>
 </section>
 
-<section class="section line-fx cats-fx mq-m" aria-labelledby="cats-title" data-line-fx data-fx-axis="xy" data-fx-bursts="off" data-mq>
-  <canvas class="line-fx__canvas" aria-hidden="true"></canvas>
-  <div class="container">
-    <div class="section-head section-head--row">
-      <div><p class="eyebrow">Our automated solutions</p><h2 id="cats-title" class="section-title">Machines for every stage</h2></div>
-      <div class="mq-head-actions"><a class="link-arrow" href="/machines/">See all machines ${icon('arrow')}</a>${mqPause('machine categories')}</div>
-    </div>
-    <div class="mq-m__viewport" data-mq-auto="34"><ul class="grid grid--cats mq-m__track" role="list">${(() => { const items = packCats.map((c, i) => `<li style="--i:${i}" data-colors="${c.accent.join(' ')}">${categoryCard(c)}</li>`).join(''); return items + mqDup(items.replace(/ data-colors="[^"]*"/g, '')); })()}</ul></div>
-  </div>
-</section>
 
 <section class="section section--dark bgv qvs-sec" aria-labelledby="qvs-title" data-reveal>
   <div class="bgv__media" aria-hidden="true">
