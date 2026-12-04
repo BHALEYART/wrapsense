@@ -11,9 +11,9 @@
   var interestInput = form.querySelector('[data-interest-input]');
   var q = new URLSearchParams(location.search);
   var attempted = false, started = false;
+  var MIN_FILL_MS = 3000;
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
-  form.querySelector('[data-form-start]').value = String(Date.now());
 
   /* ── interest chips ── */
   var names = {};
@@ -183,6 +183,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (submitBtn.getAttribute('aria-disabled') === 'true') return; // already sending
     attempted = true;
     var errors = [];
     form.querySelectorAll('input:not([type=hidden]):not([type=radio]):not([type=checkbox]), select:not([data-interest-add]), textarea').forEach(function (el) {
@@ -207,6 +208,11 @@
     submitBtn.setAttribute('aria-disabled', 'true');
     alertBox.hidden = true;
 
+    // The server rejects anything sent within 3 s of the page loading (bot protection).
+    // A real person that quick (e.g. autofill) just waits out the remainder.
+    setTimeout(send, Math.max(0, MIN_FILL_MS + 150 - performance.now()));
+    function send() {
+    data._e = String(Math.round(performance.now()));
     fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
       .then(function (res) {
@@ -225,5 +231,6 @@
         showAlert('error', (err && err.error ? esc(err.error) + ' ' : '') + body);
         window.WS && WS.track('form_error', { form: 'quote' });
       });
+    }
   });
 })();

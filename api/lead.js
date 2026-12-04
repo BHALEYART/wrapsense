@@ -26,6 +26,7 @@ const LABELS = {
   timeline: { asap: 'As soon as possible', '1-3': '1–3 months', '3-6': '3–6 months', '6+': '6+ months', research: 'Just researching' },
 };
 
+const MIN_FILL_MS = 3000; // forms sent sooner than this after the page loads are treated as bots
 const HUBSPOT_PORTAL = process.env.HUBSPOT_PORTAL_ID || '5816609'; // WrapSense HubSpot account (Hub ID)
 const clean = (v, n = MAX.short) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, (c) => (c === '\n' ? c : ' ')).trim().slice(0, n) : '');
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -187,9 +188,15 @@ export default async function handler(req, res) {
 
   const b = await readBody(req);
 
-  // Spam traps: hidden honeypot field filled, or submitted faster than a person could type.
-  const started = Number(b._t) || 0;
-  if (clean(b.website) || (started && Date.now() - started < 2500)) return reply(200, { ok: true });
+  // Bot traps.
+  // 1. Honeypot: the "website" field is invisible to people (off-screen, skipped by keyboard and
+  //    screen readers), but bots fill it. Answer "ok" so the bot moves on; nothing is delivered.
+  if (clean(b.website)) { console.warn('[lead] blocked: honeypot filled'); return reply(200, { ok: true }); }
+  // 2. Minimum fill time: _e is milliseconds since the page loaded, measured in the browser
+  //    (performance.now(), so the visitor's clock setting can't skew it). Missing = not sent from our page.
+  const elapsed = Number(b._e);
+  if (!Number.isFinite(elapsed) || elapsed <= 0) { console.warn('[lead] blocked: no fill time'); return reply(400, { error: 'Please reload the page and send the form again.' }); }
+  if (elapsed < MIN_FILL_MS) { console.warn('[lead] blocked: sent after ' + Math.round(elapsed) + ' ms'); return reply(429, { error: 'That was a little quick — please wait a moment and send it again.' }); }
 
   const { type, fields } = validate(b);
   if (Object.keys(fields).length) return reply(422, { error: 'Some fields need attention.', fields });

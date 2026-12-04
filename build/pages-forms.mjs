@@ -141,7 +141,7 @@ export function contactPage() {
 
     <!-- spam trap: real people never see or fill this -->
     <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-    <input type="hidden" name="_t" value="" data-form-start>
+    <input type="hidden" name="_e" value="" data-form-elapsed>
     <div data-attribution></div>
 
     <div class="form-submit">

@@ -265,7 +265,7 @@ ${homeGuides()}
         <span class="check-card__hint">Opens the full quote form with what you’ve typed so far.</span></span>
       </label>
       <div class="hp" aria-hidden="true"><label for="lm-website">Website</label><input id="lm-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <input type="hidden" name="_t" value="" data-form-start>
+      <input type="hidden" name="_e" value="" data-form-elapsed>
       <input type="hidden" name="detail" value="basic">
       <input type="hidden" name="form_location" value="home">
       <button class="btn btn--primary btn--block" type="submit" data-submit>Send ${icon('arrow')}</button>

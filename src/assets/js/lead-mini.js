@@ -11,7 +11,6 @@
     var attempted = false, started = false;
     var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
     var KEYS = ['first_name', 'last_name', 'email', 'phone', 'product'];
-    form.querySelector('[data-form-start]').value = String(Date.now());
 
     more.addEventListener('change', function () {
       if (!more.checked) return;
@@ -50,6 +49,7 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (submitBtn.getAttribute('aria-disabled') === 'true') return; // already sending
       attempted = true;
       var errors = visible().map(function (el) { return { el: el, msg: check(el) }; }).filter(function (x) { return x.msg; });
       if (errors.length) {
@@ -69,6 +69,10 @@
       submitBtn.classList.add('is-loading');
       submitBtn.setAttribute('aria-disabled', 'true');
       alertBox.hidden = true;
+      // Server rejects sends within 3 s of page load (bot protection); a fast human just waits it out.
+      setTimeout(send, Math.max(0, 3150 - performance.now()));
+      function send() {
+      data._e = String(Math.round(performance.now()));
       fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
         .then(function (res) {
@@ -86,6 +90,7 @@
           showAlert('error', (err && err.error ? esc(err.error) + ' ' : '') + 'Sorry — we couldn’t send that just now. Please try again, or call <a href="tel:+13012000048">301-200-0048</a>.');
           window.WS && WS.track('form_error', { form: 'home_quick' });
         });
+      }
     });
   });
 })();
