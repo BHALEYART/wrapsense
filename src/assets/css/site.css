@@ -1349,3 +1349,9 @@ body.search-open { overflow: hidden; }
 .quick-contact__call { display: flex; gap: .55rem; align-items: center; font-weight: 600; }
 .quick-contact__call .icon { color: var(--brand); width: 1.2em; height: 1.2em; }
 .quick-contact__call a { color: var(--brand-text); }
+
+/* home: package carousel sub-line + 14-industry grid */
+.ind-card__sub { display: block; margin-top: .15rem; font-weight: 500; font-size: .78rem; color: var(--muted); }
+.pkg-strip--ind { grid-template-columns: repeat(7, 1fr); }
+@media (max-width: 1000px) { .pkg-strip--ind { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 520px) { .pkg-strip--ind { grid-template-columns: repeat(2, 1fr); } }

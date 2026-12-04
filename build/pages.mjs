@@ -36,8 +36,8 @@ const PAIRS = {
 for (const [k, list] of Object.entries(PAIRS)) for (const s of list) if (!bySlug[s]) throw new Error(`PAIRS ${k}: unknown product ${s}`);
 
 const PACKAGE_LINKS = {
-  'pillow-bag': 'vertical-form-fill-seal', 'stick-pack': 'stick-pack-sachet-machines', 'stand-up-pouch': 'premade-pouch-machines',
-  'flow-wrap': 'flow-wrappers', container: 'labeling-machines', carton: 'cartoning-machines', case: 'case-erectors-sealers', pallet: 'case-erectors-sealers',
+  'pillow-bag': 'vertical-form-fill-seal', 'stick-pack': 'stick-pack-sachet-machines', sachet: 'stick-pack-sachet-machines',
+  'stand-up-pouch': 'premade-pouch-machines', 'spout-pouch': 'premade-pouch-machines', 'flow-wrap': 'flow-wrappers', container: 'labeling-machines', carton: 'cartoning-machines', case: 'case-erectors-sealers', pallet: 'case-erectors-sealers',
 };
 
 const catalogLink = (page) => `${site.catalogPdf}#page=${page}`;
@@ -128,17 +128,17 @@ export function homePage() {
 <section class="ind-marquee" aria-labelledby="im-label">
   <div class="container ind-marquee__head">
     <div>
-      <p class="eyebrow">${industries.length} industries served</p>
-      <h2 id="im-label" class="ind-marquee__label">Or search by industry</h2>
+      <p class="eyebrow">Shop by package</p>
+      <h2 id="im-label" class="ind-marquee__label">Or search by package</h2>
     </div>
     <div class="ind-marquee__actions">
-      <a class="link-arrow" href="/industries/">All industries ${icon('arrow')}</a>
-      <button type="button" class="ind-marquee__pause" aria-pressed="false" data-marquee-toggle>${icon('pause', 'icon icon--pause')}${icon('play', 'icon icon--play')}<span class="visually-hidden">Pause scrolling industries</span></button>
+      <a class="link-arrow" href="/machines/">All machine categories ${icon('arrow')}</a>
+      <button type="button" class="ind-marquee__pause" aria-pressed="false" data-marquee-toggle>${icon('pause', 'icon icon--pause')}${icon('play', 'icon icon--play')}<span class="visually-hidden">Pause scrolling package types</span></button>
     </div>
   </div>
   <div class="ind-marquee__viewport" data-marquee data-mq-auto="40">
     <ul class="ind-marquee__track" role="list">
-      ${[0, 1].map((copy) => industries.map((i) => html`<li${copy ? ' aria-hidden="true"' : ''}><a class="ind-card" href="/industries/${i.slug}/#what"${copy ? ' tabindex="-1"' : ''} data-track="home_industry_strip"><span class="ind-card__img">${imgTag(i.image, '')}</span><span class="ind-card__name">${esc(i.name)} ${icon('arrow')}</span></a></li>`).join('')).join('')}
+      ${[0, 1].map((copy) => Object.entries(PACKAGE_LINKS).map(([pk, cat]) => { const P = pkgById[pk]; return html`<li${copy ? ' aria-hidden="true"' : ''}><a class="ind-card" href="${categoryUrl(cat)}${pk === 'pallet' ? '#casemaster-palletstakr-palletizer' : ''}"${copy ? ' tabindex="-1"' : ''} data-track="home_package_strip"><span class="ind-card__img">${imgTag(P.image, '')}</span><span class="ind-card__name"><span>${esc(P.name)}<span class="ind-card__sub">${esc(catBySlug[cat].short)}</span></span> ${icon('arrow')}</span></a></li>`; }).join('')).join('')}
     </ul>
   </div>
 </section>
@@ -149,20 +149,16 @@ ${familyShowcase()}
   <div class="container">
     <div class="section-head section-head--row">
       <div>
-        <p class="eyebrow eyebrow--light">Shop by package</p>
-        <h2 id="pkg-title" class="section-title">Already know your package?</h2>
+        <p class="eyebrow eyebrow--light">${industries.length} industries served</p>
+        <h2 id="pkg-title" class="section-title">Find machines for your industry</h2>
       </div>
-      <div class="mq-head-actions"><a class="link-arrow link-arrow--light" href="/machines/">All machine categories ${icon('arrow')}</a>${mqPause('package types', true)}</div>
+      <div class="mq-head-actions"><a class="link-arrow link-arrow--light" href="/industries/">All industries ${icon('arrow')}</a>${mqPause('industries', true)}</div>
     </div>
-    <div class="mq-m__viewport" data-mq-auto="38"><ul class="pkg-strip mq-m__track" role="list">
-      ${(() => { const items = Object.entries(PACKAGE_LINKS).map(([pk, cat], i) => {
-        const P = pkgById[pk];
-        return html`<li style="--i:${i}"><a class="pkg-tile" href="${categoryUrl(cat)}${pk === 'pallet' ? '#casemaster-palletstakr-palletizer' : ''}">
-          <span class="pkg-tile__img">${imgTag(P.image, '')}</span>
-          <span class="pkg-tile__name">${esc(P.name)}</span>
-          <span class="pkg-tile__cat">${esc(catBySlug[cat].short)}</span>
-        </a></li>`;
-      }).join(''); return items + mqDup(items); })()}
+    <div class="mq-m__viewport" data-mq-auto="38"><ul class="pkg-strip pkg-strip--ind mq-m__track" role="list">
+      ${(() => { const items = industries.map((i, n) => html`<li style="--i:${n}"><a class="pkg-tile" href="/industries/${i.slug}/#what" data-track="home_industry_grid">
+          <span class="pkg-tile__img">${imgTag(i.image, '')}</span>
+          <span class="pkg-tile__name">${esc(i.name)}</span>
+        </a></li>`).join(''); return items + mqDup(items); })()}
     </ul></div>
   </div>
 </section>
