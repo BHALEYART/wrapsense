@@ -218,7 +218,7 @@ export function machinesPage() {
       return html`<section class="machine-group" data-group aria-labelledby="g-${s.id}">
         <h2 class="machine-group__title" id="g-${s.id}">${esc(s.name)}</h2>
         ${cats.map((c) => html`<div class="machine-cat" data-cat-group>
-          <div class="machine-cat__head"><h3 class="machine-cat__title"><a href="${categoryUrl(c)}">${esc(c.name)}</a></h3><a class="link-arrow" href="${categoryUrl(c)}">Overview ${icon('arrow')}</a></div>
+          <div class="machine-cat__head"><h3 class="machine-cat__title"><a href="${categoryUrl(c)}">${esc(c.name)}</a></h3><a class="link-arrow" href="${categoryUrl(c)}" aria-label="Learn more about ${esc(c.name)}">Learn more ${icon('arrow')}</a></div>
           <ul class="grid grid--products" role="list">${productsIn(c.slug).map((p) => `<li data-card>${productCard(p, { headingLevel: 4, showCategory: false })}</li>`)}</ul>
         </div>`)}
       </section>`;
