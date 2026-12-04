@@ -120,23 +120,6 @@ export function homePage() {
 
 ${familyShowcase()}
 
-<section class="section section--dark pkg-sec mq-m" aria-labelledby="pkg-title" data-reveal data-mq>
-  <div class="container">
-    <div class="section-head section-head--row">
-      <div>
-        <p class="eyebrow eyebrow--light">${industries.length} industries served</p>
-        <h2 id="pkg-title" class="section-title">Find machines for your industry</h2>
-      </div>
-      <div class="mq-head-actions"><a class="link-arrow link-arrow--light" href="/industries/">All industries ${icon('arrow')}</a>${mqPause('industries', true)}</div>
-    </div>
-    <div class="mq-m__viewport" data-mq-auto="38"><ul class="pkg-strip pkg-strip--ind mq-m__track" role="list">
-      ${(() => { const items = industries.map((i, n) => html`<li style="--i:${n}"><a class="pkg-tile" href="/industries/${i.slug}/#what" data-track="home_industry_grid">
-          <span class="pkg-tile__img">${imgTag(i.image, '')}</span>
-          <span class="pkg-tile__name">${esc(i.name)}</span>
-        </a></li>`).join(''); return items + mqDup(items); })()}
-    </ul></div>
-  </div>
-</section>
 
 
 <section class="section section--dark bgv qvs-sec" aria-labelledby="qvs-title" data-reveal>
