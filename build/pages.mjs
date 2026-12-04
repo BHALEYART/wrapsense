@@ -6,7 +6,7 @@ import { products } from '../src/data/products.mjs';
 import { industries } from '../src/data/industries.mjs';
 import {
   catBySlug, productUrl, categoryUrl, productsIn, categoryImage, accentStyle, speedLabel,
-  productCard, categoryCard, wheel, lineDiagram, specTable, modelsTable, ctaBand, callBtn,
+  productCard, categoryCard, wheel, lineDiagram, specTable, modelsTable, ctaBand, callBtn, quickForm, quickContact,
 } from './components.mjs';
 import { relatedGuides, postsFor, homeGuides } from './blog.mjs';
 import { caseStrip, casesFor, homeCases } from './case-studies.mjs';
@@ -228,49 +228,7 @@ ${homeGuides()}
         <a class="btn btn--ghost-light" href="/financing/" data-track="home_fin_page">Financing options</a>
       </div>
     </div>
-    <form class="fin-mini lead-mini" action="${site.leadEndpoint}" method="post" novalidate data-lead-mini aria-labelledby="lm-title">
-      <p id="lm-title" class="fin-mini__title">Talk to a specialist</p>
-      <p class="lead-mini__sub">Leave your details and we’ll follow up about machines, quotes and financing.</p>
-      <div class="form-alert" role="alert" tabindex="-1" hidden data-form-alert></div>
-      <div class="lead-mini__grid">
-        <div class="field">
-          <label for="lm-first_name">First name <span class="req" aria-hidden="true">*</span></label>
-          <input id="lm-first_name" name="first_name" type="text" autocomplete="given-name" required aria-required="true" aria-describedby="lm-first_name-err" maxlength="80">
-          <p class="field__error" id="lm-first_name-err" hidden></p>
-        </div>
-        <div class="field">
-          <label for="lm-last_name">Last name <span class="req" aria-hidden="true">*</span></label>
-          <input id="lm-last_name" name="last_name" type="text" autocomplete="family-name" required aria-required="true" aria-describedby="lm-last_name-err" maxlength="80">
-          <p class="field__error" id="lm-last_name-err" hidden></p>
-        </div>
-        <div class="field">
-          <label for="lm-email">Email <span class="req" aria-hidden="true">*</span></label>
-          <input id="lm-email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="lm-email-err" maxlength="200">
-          <p class="field__error" id="lm-email-err" hidden></p>
-        </div>
-        <div class="field">
-          <label for="lm-phone">Phone <span class="req" aria-hidden="true">*</span></label>
-          <input id="lm-phone" name="phone" type="tel" autocomplete="tel" required aria-required="true" aria-describedby="lm-phone-err" inputmode="tel" maxlength="40">
-          <p class="field__error" id="lm-phone-err" hidden></p>
-        </div>
-        <div class="field field--full">
-          <label for="lm-product">What are you packaging? <span class="opt-label">(optional)</span></label>
-          <input id="lm-product" name="product" type="text" maxlength="300" placeholder="e.g. ground coffee, 12 oz bags" aria-describedby="lm-product-err">
-          <p class="field__error" id="lm-product-err" hidden></p>
-        </div>
-      </div>
-      <label class="check-card check-card--mini" for="lm-more">
-        <input type="checkbox" id="lm-more" data-mini-details>
-        <span><strong>Give more details to save time</strong>
-        <span class="check-card__hint">Opens the full quote form with what you’ve typed so far.</span></span>
-      </label>
-      <div class="hp" aria-hidden="true"><label for="lm-website">Website</label><input id="lm-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <input type="hidden" name="_e" value="" data-form-elapsed>
-      <input type="hidden" name="detail" value="basic">
-      <input type="hidden" name="form_location" value="home">
-      <button class="btn btn--primary btn--block" type="submit" data-submit>Send ${icon('arrow')}</button>
-      <p class="fine">By sending this form you agree that WrapSense may contact you about your request. See our <a href="/privacy/">privacy policy</a>.</p>
-    </form>
+    ${quickForm({ prefix: 'lm-', location: 'home', title: 'Talk to a specialist', sub: 'Leave your details and we’ll follow up about machines, quotes and financing.' })}
   </div>
 </section>
 `;
@@ -849,8 +807,14 @@ export function servicesPage() {
     <p>WrapSense machines are backed by a warranty, and we stock spare parts for the machines we sell — so a worn part doesn’t turn into weeks of downtime. Service contracts are available for planned maintenance.</p>
     <a class="btn btn--primary" href="/contact/?type=service">Ask about parts or service ${icon('arrow')}</a>
   </div>
-</div></section>`;
-  return layout({ path: '/services/', title: 'Installation, Training & Machine Service', description: 'WrapSense installs, trains and services packaging machinery: set-up, operator training, preventive maintenance, spare parts, custom builds and product testing.', body, jsonld: [bc.ld, { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Packaging machinery installation, training and maintenance', provider: { '@id': site.url + '/#organization' }, areaServed: 'US' }] });
+</div></section>
+${quickContact({
+  eyebrow: 'Service & parts',
+  title: 'Need service or parts?',
+  text: 'Leave your details and our service team will follow up. If you have the machine’s make and model handy, add it below — it helps us get the right parts and technician lined up.',
+  form: { location: 'services', type: 'service', title: 'Request service', sub: 'We’ll follow up to schedule service or quote parts.', extra: { id: 'machine_model', label: 'Machine make / model', placeholder: 'e.g. FastPack VFFS, 2021' }, button: 'Send request' },
+})}`;
+  return layout({ path: '/services/', scripts: ['lead-mini.js'], footerCta: false, title: 'Installation, Training & Machine Service', description: 'WrapSense installs, trains and services packaging machinery: set-up, operator training, preventive maintenance, spare parts, custom builds and product testing.', body, jsonld: [bc.ld, { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Packaging machinery installation, training and maintenance', provider: { '@id': site.url + '/#organization' }, areaServed: 'US' }] });
 }
 
 // ════════════════════════════ ABOUT ════════════════════════════
@@ -897,6 +861,12 @@ export function aboutPage() {
     <li><strong>Increase productivity</strong><span>More output from the same floor space and shifts.</span></li>
     <li><strong>Custom-designed machines</strong><span>Equipment adapted to your product when standard won’t do.</span></li>
   </ul>
-</div></section>`;
-  return layout({ path: '/about/', title: 'About WrapSense Packaging', description: 'WrapSense Packaging designs, builds and services packaging machinery and turn-key lines for small and medium businesses. Based in Gaithersburg, Maryland.', body, jsonld: [bc.ld, orgLd] });
+</div></section>
+${quickContact({
+  eyebrow: 'Get in touch',
+  title: 'Let’s talk about your line',
+  text: 'Tell us a little about what you’re packaging and a WrapSense specialist will follow up to talk through machines, testing with your samples, and a quote.',
+  form: { location: 'about', title: 'Talk to a specialist', sub: 'Leave your details and we’ll follow up.' },
+})}`;
+  return layout({ path: '/about/', scripts: ['lead-mini.js'], footerCta: false, title: 'About WrapSense Packaging', description: 'WrapSense Packaging designs, builds and services packaging machinery and turn-key lines for small and medium businesses. Based in Gaithersburg, Maryland.', body, jsonld: [bc.ld, orgLd] });
 }

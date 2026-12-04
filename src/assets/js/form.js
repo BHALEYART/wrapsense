@@ -147,7 +147,7 @@
   try {
     var draft = JSON.parse(sessionStorage.getItem('ws_lead_draft') || 'null');
     sessionStorage.removeItem('ws_lead_draft');
-    if (draft) ['first_name', 'last_name', 'email', 'phone', 'company', 'product'].forEach(function (k) { if (draft[k] && form.elements[k] && !form.elements[k].value) form.elements[k].value = String(draft[k]).slice(0, 300); });
+    if (draft) ['first_name', 'last_name', 'email', 'phone', 'company', 'product', 'machine_model'].forEach(function (k) { if (draft[k] && form.elements[k] && !form.elements[k].value) form.elements[k].value = String(draft[k]).slice(0, 300); });
   } catch (x) {}
 
   renderChips();

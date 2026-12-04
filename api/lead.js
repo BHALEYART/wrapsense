@@ -52,7 +52,7 @@ function validate(b) {
   if (!clean(b.last_name)) fields.last_name = 'Last name is required.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean(b.email))) fields.email = 'Enter a valid email address.';
   if (clean(b.phone).replace(/\D/g, '').length < 7) fields.phone = 'Enter a valid phone number.';
-  if (type === 'service') { if (!clean(b.machine_model)) fields.machine_model = 'Machine make / model is required.'; }
+  if (type === 'service') { if (b.detail !== 'basic' && !clean(b.machine_model)) fields.machine_model = 'Machine make / model is required.'; }
   else if (needsProduct && !clean(b.product, 300)) fields.product = 'Tell us what you’re packaging.';
   return { type, fields };
 }

@@ -10,15 +10,16 @@
     var more = form.querySelector('[data-mini-details]');
     var attempted = false, started = false;
     var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-    var KEYS = ['first_name', 'last_name', 'email', 'phone', 'product'];
+    var KEYS = ['first_name', 'last_name', 'email', 'phone', 'product', 'machine_model'];
+    var quickType = form.getAttribute('data-quick-type') || '';
 
     more.addEventListener('change', function () {
       if (!more.checked) return;
       var draft = {};
-      KEYS.forEach(function (k) { var v = (form.elements[k].value || '').trim(); if (v) draft[k] = v; });
+      KEYS.forEach(function (k) { var el = form.elements[k]; var v = el ? (el.value || '').trim() : ''; if (v) draft[k] = v; });
       try { sessionStorage.setItem('ws_lead_draft', JSON.stringify(draft)); } catch (x) {}
-      window.WS && WS.track('form_details_toggle', { on: true, form: 'home' });
-      location.href = '/contact/?details=1';
+      window.WS && WS.track('form_details_toggle', { on: true, form: form.elements.form_location.value });
+      location.href = '/contact/?details=1' + (quickType ? '&type=' + encodeURIComponent(quickType) : '');
     });
 
     var rules = {
@@ -38,7 +39,7 @@
     var visible = function () { return [].slice.call(form.querySelectorAll('.field input')); };
     form.addEventListener('blur', function (e) { if (attempted && e.target.matches('.field input')) check(e.target); }, true);
     form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') check(e.target); });
-    form.addEventListener('focusin', function () { if (!started) { started = true; window.WS && WS.track('form_start', { form: 'home_quick' }); } });
+    form.addEventListener('focusin', function () { if (!started) { started = true; window.WS && WS.track('form_start', { form: form.elements.form_location.value + '_quick' }); } });
 
     function showAlert(type, html) {
       alertBox.className = 'form-alert form-alert--' + type;
@@ -77,7 +78,7 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
         .then(function (res) {
           if (!res.ok) throw res.body;
-          if (window.WS) WS.track('generate_lead', { lead_type: 'quick', form: 'home', source: attr.ft_utm_source || attr.ft_source || '', medium: attr.ft_utm_medium || '' });
+          if (window.WS) WS.track('generate_lead', { lead_type: quickType || 'quick', form: form.elements.form_location.value, source: attr.ft_utm_source || attr.ft_source || '', medium: attr.ft_utm_medium || '' });
           try { sessionStorage.setItem('ws_lead_sent', '1'); } catch (x) {}
           showAlert('success', 'Thanks — your details were sent. Taking you to the confirmation page…');
           setTimeout(function () { location.href = '/thank-you/'; }, 600);
@@ -88,7 +89,7 @@
           var fieldErrs = err && err.fields;
           if (fieldErrs) Object.keys(fieldErrs).forEach(function (k) { var el = form.elements[k]; if (el && el.id) { var er = d.getElementById(el.id + '-err'); if (er) { er.textContent = fieldErrs[k]; er.hidden = false; } el.setAttribute('aria-invalid', 'true'); } });
           showAlert('error', (err && err.error ? esc(err.error) + ' ' : '') + 'Sorry — we couldn’t send that just now. Please try again, or call <a href="tel:+13012000048">301-200-0048</a>.');
-          window.WS && WS.track('form_error', { form: 'home_quick' });
+          window.WS && WS.track('form_error', { form: form.elements.form_location.value + '_quick' });
         });
       }
     });

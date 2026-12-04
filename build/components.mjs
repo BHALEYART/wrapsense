@@ -143,4 +143,54 @@ export function ctaBand({ title = 'Talk to a packaging specialist', text = 'Tell
   </section>`;
 }
 
+/**
+ * Quick contact form: name, email, phone + one optional field. Submits to the lead endpoint as a
+ * basic request; "give more details" opens the full quote form with what's been typed.
+ * Behaviour: src/assets/js/lead-mini.js. `type` presets the request type (e.g. 'service').
+ */
+export function quickForm({ prefix = 'qf-', location, title, sub = '', type = '', extra = { id: 'product', label: 'What are you packaging?', placeholder: 'e.g. ground coffee, 12 oz bags' }, button = 'Send' } = {}) {
+  const f = (id, label, { type: t = 'text', ac = '', req = true, attrs = '', full = false, placeholder = '' } = {}) => `<div class="field${full ? ' field--full' : ''}">
+          <label for="${prefix}${id}">${esc(label)} ${req ? '<span class="req" aria-hidden="true">*</span>' : '<span class="opt-label">(optional)</span>'}</label>
+          <input id="${prefix}${id}" name="${id}" type="${t}"${ac ? ` autocomplete="${ac}"` : ''}${req ? ' required aria-required="true"' : ''}${placeholder ? ` placeholder="${esc(placeholder)}"` : ''} aria-describedby="${prefix}${id}-err" ${attrs}>
+          <p class="field__error" id="${prefix}${id}-err" hidden></p>
+        </div>`;
+  return html`<form class="lead-mini" action="${site.leadEndpoint}" method="post" novalidate data-lead-mini${type ? ` data-quick-type="${type}"` : ''} aria-labelledby="${prefix}title">
+      <p id="${prefix}title" class="lead-mini__title">${esc(title)}</p>
+      ${sub ? `<p class="lead-mini__sub">${esc(sub)}</p>` : ''}
+      <div class="form-alert" role="alert" tabindex="-1" hidden data-form-alert></div>
+      <div class="lead-mini__grid">
+        ${f('first_name', 'First name', { ac: 'given-name', attrs: 'maxlength="80"' })}
+        ${f('last_name', 'Last name', { ac: 'family-name', attrs: 'maxlength="80"' })}
+        ${f('email', 'Email', { type: 'email', ac: 'email', attrs: 'maxlength="200"' })}
+        ${f('phone', 'Phone', { type: 'tel', ac: 'tel', attrs: 'inputmode="tel" maxlength="40"' })}
+        ${f(extra.id, extra.label, { req: false, full: true, placeholder: extra.placeholder, attrs: 'maxlength="300"' })}
+      </div>
+      <label class="check-card check-card--mini" for="${prefix}more">
+        <input type="checkbox" id="${prefix}more" data-mini-details>
+        <span><strong>Give more details to save time</strong>
+        <span class="check-card__hint">Opens the full ${type === 'service' ? 'request' : 'quote'} form with what you’ve typed so far.</span></span>
+      </label>
+      <div class="hp" aria-hidden="true"><label for="${prefix}website">Website</label><input id="${prefix}website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="_e" value="" data-form-elapsed>
+      <input type="hidden" name="detail" value="basic">
+      <input type="hidden" name="form_location" value="${esc(location)}">
+      ${type ? `<input type="hidden" name="type" value="${esc(type)}">` : ''}
+      <button class="btn btn--primary btn--block" type="submit" data-submit>${esc(button)} ${icon('arrow')}</button>
+      <p class="fine">By sending this form you agree that WrapSense may contact you about your request. See our <a href="/privacy/">privacy policy</a>.</p>
+    </form>`;
+}
+
+/** Page section: short copy + phone on the left, quick form on the right. Replaces the footer CTA on its page. */
+export function quickContact({ eyebrow, title, text, form }) {
+  return html`<section class="section section--alt quick-contact" aria-labelledby="qc-title"><div class="container quick-contact__inner">
+  <div class="quick-contact__copy">
+    <p class="eyebrow">${esc(eyebrow)}</p>
+    <h2 id="qc-title" class="section-title">${esc(title)}</h2>
+    <p class="section-lead">${esc(text)}</p>
+    <p class="quick-contact__call">${icon('phone')}<span>Prefer to talk? Call <a href="${site.phoneHref}" data-track="phone_click" data-cta="quick_contact">${esc(site.phone)}</a></span></p>
+  </div>
+  ${quickForm(form)}
+</div></section>`;
+}
+
 export { img };

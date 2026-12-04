@@ -1339,3 +1339,13 @@ body.search-open { overflow: hidden; }
 .check-card--mini .check-card__hint { font-size: .85rem; }
 .lead-mini .btn--block { width: 100%; justify-content: center; }
 .lead-mini .fine { margin: .75rem 0 0; font-size: .8rem; color: var(--muted); }
+
+/* quick form as a standalone card (services/about) + its section */
+.lead-mini { background: #fff; color: var(--ink); border-radius: 12px; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 30px 60px -30px rgba(14, 30, 60, .35); border: 1px solid var(--line); }
+.fin-home .lead-mini { border: 0; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
+.lead-mini__title { margin: 0 0 1rem; font-family: var(--display); text-transform: uppercase; font-size: 1.4rem; letter-spacing: .01em; color: var(--ink); }
+.quick-contact__inner { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+@media (max-width: 900px) { .quick-contact__inner { grid-template-columns: 1fr; } }
+.quick-contact__call { display: flex; gap: .55rem; align-items: center; font-weight: 600; }
+.quick-contact__call .icon { color: var(--brand); width: 1.2em; height: 1.2em; }
+.quick-contact__call a { color: var(--brand-text); }
