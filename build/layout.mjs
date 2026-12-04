@@ -106,12 +106,14 @@ function megaMenu() {
   return html`<div class="mega" id="mega-machines" hidden>
     <div class="container mega__inner">
       <div class="mega__grid">${cols}</div>
-      <aside class="mega__cta">
-        <p class="mega__cta-title">Not sure which machine you need?</p>
-        <p>Answer four quick questions and we’ll match you with machines for your product, package and output.</p>
-        <a class="btn btn--primary" href="/machine-finder/" data-track="nav_finder">Find your machine ${icon('arrow')}</a>
-        <a class="mega__all" href="/machines/">Browse all machines ${icon('arrow')}</a>
-      </aside>
+      <div class="mega__side">
+        <a class="btn btn--navy btn--lg mega__all" href="/machines/" data-track="nav_all_machines">Browse all machines ${icon('arrow')}</a>
+        <aside class="mega__cta">
+          <p class="mega__cta-title">Not sure which machine you need?</p>
+          <p>Answer four quick questions and we’ll match you with machines for your product, package and output.</p>
+          <a class="btn btn--primary" href="/machine-finder/" data-track="nav_finder">Find your machine ${icon('arrow')}</a>
+        </aside>
+      </div>
     </div>
   </div>`;
 }
