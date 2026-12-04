@@ -124,7 +124,10 @@ export function modelsTable(p) {
 
 /** Primary "call for a consult" button: states the action and shows the number. `where` tags analytics. */
 export function callBtn(where, { cls = 'btn--primary', label = 'Call for a consult' } = {}) {
-  return `<a class="btn btn--call ${cls}" href="${site.phoneHref}" data-track="phone_click" data-cta="${where}">${icon('phone')}<span class="btn__stack"><span class="btn__label">${esc(label)}</span><span class="btn__num">${esc(site.phone)}</span></span></a>`;
+  const text = label
+    ? `<span class="btn__stack"><span class="btn__label">${esc(label)}</span><span class="btn__num">${esc(site.phone)}</span></span>`
+    : `<span class="btn__num">${esc(site.phone)}</span>`; // number only (header)
+  return `<a class="btn btn--call ${cls}" href="${site.phoneHref}" data-track="phone_click" data-cta="${where}"${label ? '' : ` aria-label="Call WrapSense at ${esc(site.phone)}"`}>${icon('phone')}${text}</a>`;
 }
 
 export function ctaBand({ title = 'Talk to a packaging specialist', text = 'Tell us about your product and we’ll recommend the right machine — or set up a test run with your samples.', interest = '', financing = true } = {}) {
