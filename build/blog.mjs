@@ -142,6 +142,12 @@ export function blogIndexPage() {
     ${topics.map((t) => `<a class="chip-link" href="#topic-${t.id}">${esc(t.name)}</a>`)}
   </nav>
   <div class="blog-lead">${postCard(lead, { headingLevel: 2, lead: true })}</div>
+</div></section>
+<section class="cta-band"><div class="container cta-band__inner">
+  <div><h2 class="cta-band__title">Have a question we haven’t covered?</h2><p>Call a packaging specialist for a consult — or let the Machine Finder narrow down your options.</p></div>
+  <div class="cta-band__actions">${callBtn('blog_index')}<a class="btn btn--outline" href="/contact/" data-track="blog_quote">Ask us online ${icon('arrow')}</a><a class="cta-band__alt" href="/machine-finder/">Or use the Machine Finder ${icon('arrow')}</a></div>
+</div></section>
+<section class="section section--tight"><div class="container">
   ${topics.map((t) => {
     const list = rest.filter((p) => p.topic === t.id);
     if (!list.length) return '';
@@ -150,10 +156,6 @@ export function blogIndexPage() {
       <ul class="grid grid--blog" role="list">${list.map((p) => `<li>${postCard(p)}</li>`)}</ul>
     </section>`;
   })}
-</div></section>
-<section class="cta-band"><div class="container cta-band__inner">
-  <div><h2 class="cta-band__title">Have a question we haven’t covered?</h2><p>Call a packaging specialist for a consult — or let the Machine Finder narrow down your options.</p></div>
-  <div class="cta-band__actions">${callBtn('blog_index')}<a class="btn btn--outline" href="/contact/" data-track="blog_quote">Ask us online ${icon('arrow')}</a><a class="cta-band__alt" href="/machine-finder/">Or use the Machine Finder ${icon('arrow')}</a></div>
 </div></section>`;
   return layout({
     path: '/blog/',

@@ -31,6 +31,8 @@
     document.querySelectorAll('[data-cat-group]').forEach(function (g) { g.hidden = !g.querySelector('[data-card]:not([hidden])'); });
     document.querySelectorAll('[data-group]').forEach(function (g) { g.hidden = !g.querySelector('[data-cat-group]:not([hidden])'); });
     empty.hidden = n > 0;
+    var brk = document.querySelector('[data-filter-break]'); // mid-list call band: hide while filtering
+    if (brk) brk.hidden = !!(f.stage || f.forms || f.packages || f.industries);
     clearTimeout(timer);
     timer = setTimeout(function () { count.textContent = n === total ? 'Showing all ' + total + ' machines' : 'Showing ' + n + ' of ' + total + ' machines'; }, 250);
     if (push) {

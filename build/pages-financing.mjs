@@ -88,6 +88,11 @@ export function financingPage() {
   <p class="fine" id="calc-note">Estimates only, based on the numbers you enter. Not a financing offer or quote; rates, terms and approval are set by the lender.</p>
 </div></section>
 
+<section class="cta-band"><div class="container cta-band__inner">
+  <div><h2 class="cta-band__title">Ready to run the numbers for real?</h2><p>Tell us what you’re packaging and we’ll quote the equipment you can finance.</p></div>
+  <div class="cta-band__actions">${callBtn('financing_band')}<a class="btn btn--outline" href="/contact/?type=financing" data-track="financing_band_quote">Request a quote online ${icon('arrow')}</a></div>
+</div></section>
+
 <section class="section" aria-labelledby="how-title"><div class="container">
   <h2 id="how-title" class="section-title">How it works</h2>
   <ol class="timeline" role="list">
@@ -104,11 +109,6 @@ export function financingPage() {
   <details class="faq__item"><summary>Do I need a quote before applying?</summary><p>It helps. Applying with your WrapSense quote makes sure the approved amount matches the equipment you need.</p></details>
   <details class="faq__item"><summary>How does financing work with deposits and build time?</summary><p>It depends on the lender and program. Ask us which terms apply to your quote — some programs keep our standard payment terms during the build.</p></details>
   <details class="faq__item"><summary>Who decides my rate and approval?</summary><p>The lender. The calculator on this page is for planning only.</p></details>
-</div></section>
-
-<section class="cta-band"><div class="container cta-band__inner">
-  <div><h2 class="cta-band__title">Ready to run the numbers for real?</h2><p>Tell us what you’re packaging and we’ll quote the equipment you can finance.</p></div>
-  <div class="cta-band__actions">${callBtn('financing_band')}<a class="btn btn--outline" href="/contact/?type=financing" data-track="financing_band_quote">Request a quote online ${icon('arrow')}</a></div>
 </div></section>`;
   return layout({
     path: '/financing/',
