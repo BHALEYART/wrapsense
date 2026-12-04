@@ -156,8 +156,6 @@ export function homePage() {
 
 ${familyShowcase()}
 
-${ctaBand({ title: 'Send us your product. We’ll show you how it runs.', text: 'We can set up testing with your products and packaging so you can see results before you invest.', financing: false })}
-
 <section class="section section--dark pkg-sec mq-m" aria-labelledby="pkg-title" data-reveal data-mq>
   <div class="container">
     <div class="section-head section-head--row">
@@ -252,7 +250,7 @@ ${homeGuides()}
   </div>
 </section>
 
-
+${ctaBand({ title: 'Send us your product. We’ll show you how it runs.', text: 'We can set up testing with your products and packaging so you can see results before you invest.', financing: false })}
 `;
   return layout({
     path: '/',
@@ -297,7 +295,7 @@ export function machinesPage() {
       </div>
       <p class="filters__count" role="status" aria-live="polite" data-filter-count>Showing all ${products.length} machines</p>
     </form>
-    ${stages.map((s, n) => {
+    ${stages.map((s) => {
       const cats = categories.filter((c) => c.stage === s.id);
       return html`<section class="machine-group" data-group aria-labelledby="g-${s.id}">
         <h2 class="machine-group__title" id="g-${s.id}">${esc(s.name)}</h2>
@@ -305,16 +303,12 @@ export function machinesPage() {
           <div class="machine-cat__head"><h3 class="machine-cat__title"><a href="${categoryUrl(c)}">${esc(c.name)}</a></h3><a class="link-arrow" href="${categoryUrl(c)}">Overview ${icon('arrow')}</a></div>
           <ul class="grid grid--products" role="list">${productsIn(c.slug).map((p) => `<li data-card>${productCard(p, { headingLevel: 4, showCategory: false })}</li>`)}</ul>
         </div>`)}
-      </section>${n === 1 ? `
-  </div>
-</section>
-<div data-filter-break>${ctaBand()}</div>
-<section class="section section--tight">
-  <div class="container">` : ''}`;
+      </section>`;
     })}
     <p class="empty" hidden data-filter-empty>No machines match those filters. <button type="button" class="btn btn--text" data-filter-reset>Reset filters</button> or <a href="/contact/">ask us</a> — we also build custom machines.</p>
   </div>
-</section>`;
+</section>
+${ctaBand()}`;
   return layout({
     path: '/machines/',
     title: 'Packaging Machines: VFFS, Stick Pack, Pouch & More',
@@ -380,8 +374,6 @@ export function categoryPage(c) {
   </div>
 </section>
 
-${ctaBand({ title: `Not sure which ${c.short.replace(/s$/, '')} fits?`, text: 'Tell us about your product, package size and target output. We’ll recommend a model — and can test with your samples.' })}
-
 ${pairs.length ? html`<section class="section" aria-labelledby="pairs-title">
   <div class="container">
     <h2 id="pairs-title" class="section-title">Complete the line</h2>
@@ -398,7 +390,7 @@ ${related.length ? html`<section class="section section--tight" aria-labelledby=
   <ul class="tag-list" role="list">${related.map((r) => `<li><a class="tag" href="${categoryUrl(r)}">${esc(r.name)}</a></li>`)}</ul>
 </div></section>` : ''}
 
-
+${ctaBand({ title: `Not sure which ${c.short.replace(/s$/, '')} fits?`, text: 'Tell us about your product, package size and target output. We’ll recommend a model — and can test with your samples.' })}
 `;
   return layout({
     path: categoryUrl(c),
@@ -680,7 +672,6 @@ export function industriesPage() {
   <h1 class="page-hero__title">Industries we serve</h1>
   <p class="page-hero__lead">WrapSense machines package food, beverage, supplements, pharmaceuticals, cosmetics, cannabis and non-food products. Pick your industry to see the machines for each stage of your line — weighing and filling, primary packaging, inspection, labeling and end of line.</p>
 </div></section>
-${ctaBand()}
 <section class="section"><div class="container">
   <ul class="grid grid--ind" role="list">
     ${industries.map((i) => {
@@ -692,7 +683,8 @@ ${ctaBand()}
       </article></li>`;
     })}
   </ul>
-</div></section>`;
+</div></section>
+${ctaBand()}`;
   return layout({ path: '/industries/', title: 'Packaging Machinery by Industry', description: 'Packaging machines by industry: snack food, candy, coffee, supplements, pharma, bakery, dairy, frozen, produce, pet food, spices, beverage, cosmetics, cannabis.', body, jsonld: [bc.ld] });
 }
 
@@ -764,8 +756,7 @@ ${groups.map((g, n) => html`<section class="section ind-stage${n % 2 ? ' section
     </div>
   </div>
   <ul class="grid grid--products" role="list">${g.items.map((p) => `<li>${productCard(p)}</li>`)}</ul>
-</div></section>${n === Math.min(1, groups.length - 1) ? `
-${ctaBand({ title: `Packaging ${lc}? Let’s talk.`, text: 'Send us your product details or samples and we’ll recommend a machine or full line.' })}` : ''}`)}
+</div></section>`)}
 
 <section class="section section--dark" id="line" aria-labelledby="tl-title"><div class="container">
   <p class="eyebrow eyebrow--light">Example setup</p>
@@ -790,7 +781,7 @@ ${relatedGuides(guides, { title: `${i.name} guides & answers` })}
   <ul class="tag-list" role="list">${others.map((x) => `<li><a class="tag" href="/industries/${x.slug}/">${esc(x.name)}</a></li>`)}</ul>
 </div></section>
 
-`;
+${ctaBand({ title: `Packaging ${lc}? Let’s talk.`, text: 'Send us your product details or samples and we’ll recommend a machine or full line.' })}`;
   const heroImg = img(i.image);
   return layout({
     path: `/industries/${i.slug}/`,
@@ -830,7 +821,6 @@ export function servicesPage() {
     ${services.map((s) => html`<li><article class="scard" id="${s.id}"><span class="scard__icon">${icon(icons[s.id])}</span><h2 class="scard__title">${esc(s.name)}</h2><p>${esc(s.text)}</p></article></li>`)}
   </ul>
 </div></section>
-${ctaBand()}
 <section class="section section--alt" aria-labelledby="proc-title"><div class="container">
   <div class="section-head"><p class="eyebrow">Business process</p><h2 id="proc-title" class="section-title">How we work</h2></div>
   <ol class="timeline" role="list">
@@ -844,7 +834,8 @@ ${ctaBand()}
     <p>WrapSense machines are backed by a warranty, and we stock spare parts for the machines we sell — so a worn part doesn’t turn into weeks of downtime. Service contracts are available for planned maintenance.</p>
     <a class="btn btn--primary" href="/contact/?type=service">Ask about parts or service ${icon('arrow')}</a>
   </div>
-</div></section>`;
+</div></section>
+${ctaBand()}`;
   return layout({ path: '/services/', title: 'Installation, Training & Machine Service', description: 'WrapSense installs, trains and services packaging machinery: set-up, operator training, preventive maintenance, spare parts, custom builds and product testing.', body, jsonld: [bc.ld, { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Packaging machinery installation, training and maintenance', provider: { '@id': site.url + '/#organization' }, areaServed: 'US' }] });
 }
 
@@ -884,7 +875,6 @@ export function aboutPage() {
     <li><article class="scard"><span class="scard__icon">${icon('wrench')}</span><h3 class="scard__title">Service</h3><p>Project planning, installation, integration, training and service contracts to reduce downtime.</p></article></li>
   </ul>
 </div></section>
-${ctaBand()}
 <section class="section section--alt"><div class="container">
   <div class="section-head"><h2 class="section-title">What automation can do for your line</h2></div>
   <ul class="grid grid--4 benefits" role="list">
@@ -893,6 +883,7 @@ ${ctaBand()}
     <li><strong>Increase productivity</strong><span>More output from the same floor space and shifts.</span></li>
     <li><strong>Custom-designed machines</strong><span>Equipment adapted to your product when standard won’t do.</span></li>
   </ul>
-</div></section>`;
+</div></section>
+${ctaBand()}`;
   return layout({ path: '/about/', title: 'About WrapSense Packaging', description: 'WrapSense Packaging designs, builds and services packaging machinery and turn-key lines for small and medium businesses. Based in Gaithersburg, Maryland.', body, jsonld: [bc.ld, orgLd] });
 }
