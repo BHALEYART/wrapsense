@@ -192,12 +192,15 @@ export function machinesPage() {
     <p class="page-hero__lead">Our full range — from VFFS baggers and stick-pack machines to labelers, cartoners and palletizers. Filter by what you’re packaging, or <a href="/machine-finder/">let the Machine Finder narrow it down</a>.</p>
   </div>
 </section>
-<section class="section section--tight line-fx" aria-labelledby="line-title" data-line-fx>
+<section class="section section--tight line-fx mq-m" aria-labelledby="line-title" data-line-fx data-mq>
   <canvas class="line-fx__canvas" aria-hidden="true"></canvas>
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">From feeding to pallet</p>
-      <h2 id="line-title" class="section-title">Build a complete packaging line</h2>
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">From feeding to pallet</p>
+        <h2 id="line-title" class="section-title">Build a complete packaging line</h2>
+      </div>
+      <div class="mq-head-actions">${mqPause('packaging line stages')}</div>
     </div>
     ${lineDiagram()}
   </div>

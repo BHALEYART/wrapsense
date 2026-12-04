@@ -91,8 +91,8 @@ export function wheel({ id = 'wheel', compact = false, legendTag = 'h2', stepLab
 /** Horizontal "your line" stage diagram used on home + category pages. */
 export function lineDiagram({ highlight = null, link = true } = {}) {
   const shown = stages.filter((s) => s.id !== 'specialty');
-  return html`<ol class="line" role="list">
-    ${shown.map((s, i) => {
+  // Phones: an auto-scrolling, swipeable strip (same .mq-m system as the home strips); a hidden copy makes the loop seamless.
+  const items = shown.map((s, i) => {
       const cats = categories.filter((c) => c.stage === s.id);
       const active = highlight === s.id;
       const n = String(i + 1).padStart(2, '0');
@@ -102,8 +102,9 @@ export function lineDiagram({ highlight = null, link = true } = {}) {
         <p class="line__name">${esc(s.name)}</p>
         ${link ? html`<ul class="line__cats" role="list">${cats.map((c) => `<li><a href="${categoryUrl(c)}">${esc(c.short)}</a></li>`)}</ul>` : ''}
       </li>`;
-    })}
-  </ol>`;
+    }).join('');
+  const dup = items.replace(/<li class="line__stage/g, '<li aria-hidden="true" class="mq-dup line__stage').replace(/ data-colors="[^"]*"/g, '').replace(/<a\b/g, '<a tabindex="-1"');
+  return html`<div class="mq-m__viewport" data-mq-auto="30"><ol class="line mq-m__track" role="list">${items}${dup}</ol></div>`;
 }
 
 export function specTable(rows, caption) {

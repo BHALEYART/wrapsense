@@ -1360,3 +1360,5 @@ body.search-open { overflow: hidden; }
 @media (min-width: 1200px) { .grid--fams { grid-template-columns: repeat(5, 1fr); } }
 .fam .grid--fams { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .fam .mq-head-actions { align-self: end; }
+/* Machines page: line stages become a strip on phones */
+@media (max-width: 700px) { .mq-m .line { display: flex; } .mq-m .line > li { width: 210px; } }
