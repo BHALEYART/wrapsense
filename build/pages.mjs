@@ -80,24 +80,10 @@ export function homePage() {
       <h1 id="hero-title" class="hero__title">${hero.title.split(' ').map((w, i) => `<span class="hw" style="--w:${i}">${esc(w)}</span>`).join(' ')} <span class="hl">${hero.highlight.split(' ').map((w, i) => `<span class="hr"><span style="--w:${i}">${esc(w)}</span></span>`).join(' ')}</span></h1>
       <p class="hero__lead">${esc(hero.lead)}</p>
       <ul class="hero__values" role="list" aria-label="Our values">${site.values.map((v) => `<li>${icon('check')}${esc(v)}</li>`)}</ul>
+      <div class="hero__actions hero__cta">
+        <a class="btn btn--primary btn--lg" href="/machine-finder/" data-track="hero_finder">Machine Finder ${icon('arrow')}</a>
+      </div>
     </div>
-    <form class="hero__finder card-glass" action="/machine-finder/" method="get" data-wheel-launch data-finder-gate>
-      <div class="finder-gate" data-gate-cover style="--ring:conic-gradient(${forms.map((f, k) => `${f.color} ${k * 12.5}% ${(k + 1) * 12.5}%`).join(', ')})">
-        <span class="finder-gate__ring" aria-hidden="true"></span>
-        <p class="eyebrow">Machine Finder</p>
-        <p class="finder-gate__title">Not sure which machine you need?</p>
-        <p class="finder-gate__text">Tell us what you’re packaging, the package and your output, and we’ll match you with machines that fit.</p>
-        <button type="button" class="btn btn--primary btn--lg" data-gate-open data-track="hero_finder_open">Design your packaging line ${icon('arrow')}</button>
-        <p class="finder-gate__alt">or <a href="/machines/">browse all machines</a> · call <a href="${site.phoneHref}" data-track="phone_click" data-cta="home_hero">${esc(site.phone)}</a></p>
-      </div>
-      <div class="finder-gate__body" data-gate-body inert>
-      ${wheel({ id: 'home-wheel', stepLabel: 'Design your packaging line' })}
-      <div class="hero__finder-foot">
-        <p>Pick what you’re packaging to see machines that fit.</p>
-        <button class="btn btn--primary" type="submit" data-track="hero_finder_continue">Continue ${icon('arrow')}</button>
-      </div>
-      </div>
-    </form>
   </div>
 </section>
 
