@@ -76,7 +76,7 @@ export function homePage() {
   <div class="hero__bg" aria-hidden="true"><img src="/assets/img/photos/hero-flow-wrapper-1280.webp" srcset="/assets/img/photos/hero-flow-wrapper-800.webp 800w, /assets/img/photos/hero-flow-wrapper-1280.webp 1280w, /assets/img/photos/hero-flow-wrapper-2400.webp 2400w" sizes="100vw" width="2400" height="800" alt="" fetchpriority="high" decoding="async"></div>
   <div class="container hero__inner">
     <div class="hero__copy">
-      <p class="eyebrow eyebrow--light">${esc(hero.eyebrow)}</p>
+      <p class="visually-hidden">${esc(hero.eyebrow)}</p>
       <h1 id="hero-title" class="hero__title">${hero.title.split(' ').map((w, i) => `<span class="hw" style="--w:${i}">${esc(w)}</span>`).join(' ')} <span class="hl">${hero.highlight.split(' ').map((w, i) => `<span class="hr"><span style="--w:${i}">${esc(w)}</span></span>`).join(' ')}</span></h1>
       <p class="hero__lead">${esc(hero.lead)}</p>
       <ul class="hero__values" role="list" aria-label="Our values">${site.values.map((v) => `<li>${icon('check')}${esc(v)}</li>`)}</ul>

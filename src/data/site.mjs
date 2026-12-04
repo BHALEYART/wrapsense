@@ -136,8 +136,8 @@ export const services = [
 export const hero = {
   eyebrow: 'Packaging machinery · Design your line',
   title: 'Packaging machines,',
-  highlight: 'matched to your product.',
-  lead: 'Turn-key machines and complete lines for small and medium-size businesses — built on value, quality and service.',
+  highlight: 'matched to your product line.',
+  lead: 'Turn-key machines and complete lines for small and medium-size businesses — designed to meet your product needs.',
   promptLabel: 'What are you packaging?',
   promptPlaceholder: 'e.g. 150 bags/min of snack chips',
 };
