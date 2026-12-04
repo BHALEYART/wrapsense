@@ -6,7 +6,7 @@ import { products } from '../src/data/products.mjs';
 import { industries } from '../src/data/industries.mjs';
 import {
   catBySlug, productUrl, categoryUrl, productsIn, categoryImage, accentStyle, speedLabel,
-  productCard, categoryCard, wheel, lineDiagram, specTable, modelsTable, ctaBand,
+  productCard, categoryCard, wheel, lineDiagram, specTable, modelsTable, ctaBand, callBtn,
 } from './components.mjs';
 import { relatedGuides, postsFor, homeGuides } from './blog.mjs';
 import { caseStrip, casesFor, homeCases } from './case-studies.mjs';
@@ -112,7 +112,7 @@ export function homePage() {
           <input type="hidden" name="from" value="hero">
           <button class="btn btn--primary" type="submit" data-track="hero_prompt">Get a setup quote ${icon('arrow')}</button>
         </div>
-        <p class="hero__prompt-alt">or call <a href="${site.phoneHref}" data-track="phone_click">${esc(site.phone)}</a> · <a href="/machines/">browse machines</a></p>
+        <p class="hero__prompt-alt">or call <a href="${site.phoneHref}" data-track="phone_click" data-cta="home_hero">${esc(site.phone)}</a> for a consult · <a href="/machines/">browse machines</a></p>
       </form>
     </div>
     <form class="hero__finder card-glass" action="/machine-finder/" method="get" data-wheel-launch>
@@ -336,8 +336,8 @@ export function categoryPage(c) {
       <h1 class="cat-hero__title">${esc(c.name)}</h1>
       <p class="cat-hero__lead">${esc(c.intro)}</p>
       <div class="cat-hero__actions">
-        <a class="btn btn--light" href="#models">Compare ${list.length} ${list.length === 1 ? 'machine' : 'machines'}</a>
-        <a class="btn btn--ghost-light" href="/contact/?category=${c.slug}" data-track="category_quote">Request a quote</a>
+        ${callBtn('category_hero', { cls: 'btn--light' })}
+        <a class="btn btn--ghost-light" href="#models">Compare ${list.length} ${list.length === 1 ? 'machine' : 'machines'}</a>
       </div>
     </div>
     <div class="cat-hero__media">${imgTag(categoryImage(c), `${c.name} by WrapSense`, { eager: true, fetchpriority: 'high' })}</div>
@@ -449,11 +449,11 @@ export function productPage(p) {
       <p>${esc(p.summary)}</p>
       ${keyFacts.length ? html`<dl class="facts">${keyFacts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)}</dl>` : ''}
       <div class="product-hero__actions">
-        <a class="btn btn--primary" href="/contact/?interest=${p.slug}" data-track="product_quote" data-product="${p.slug}">Request a quote ${icon('arrow')}</a>
-        <a class="btn btn--outline" href="/contact/?interest=${p.slug}&amp;samples=yes" data-track="product_test" data-product="${p.slug}">${icon('flask')} Test my product</a>
+        ${callBtn('product_hero', { label: 'Call for a consult & quote' })}
+        <a class="btn btn--outline" href="/contact/?interest=${p.slug}" data-track="product_quote" data-product="${p.slug}">Request a quote online ${icon('arrow')}</a>
       </div>
       <ul class="product-hero__links" role="list">
-        <li><a href="${site.phoneHref}" data-track="phone_click">${icon('phone')} Call ${esc(site.phone)}</a></li>
+        <li><a href="/contact/?interest=${p.slug}&amp;samples=yes" data-track="product_test" data-product="${p.slug}">${icon('flask')} Test my product</a></li>
         <li><a href="/financing/" data-track="product_financing" data-product="${p.slug}">${icon('box')} Financing available</a></li>
       </ul>
     </div>
@@ -491,8 +491,8 @@ export function productPage(p) {
       <p>Bag sizes, fill ranges and the right model depend on your product. Tell us what you’re packaging and we’ll send the full specifications with your quote${p.note ? ' — additional sizes are available' : ''}.</p>
     </div>
     <div class="spec-cta__actions">
-      <a class="btn btn--primary" href="/contact/?interest=${p.slug}" data-track="product_specs" data-product="${p.slug}">Get specs &amp; a quote ${icon('arrow')}</a>
-      <a class="btn btn--outline" href="${site.phoneHref}" data-track="phone_click">${icon('phone')} ${esc(site.phone)}</a>
+      ${callBtn('product_specs', { label: 'Call for specs & a quote' })}
+      <a class="btn btn--outline" href="/contact/?interest=${p.slug}" data-track="product_specs" data-product="${p.slug}">Email me the specs ${icon('arrow')}</a>
     </div>
   </div>
 </section>
@@ -515,7 +515,7 @@ export function productPage(p) {
           <li><strong>Test with your samples</strong> — we can run your product and packaging before you commit.</li>
           <li><strong>Quote, build &amp; install</strong> — we deliver, install and train your team.</li>
         </ol>
-        <a class="btn btn--primary" href="/contact/?interest=${p.slug}" data-track="product_quote_lower" data-product="${p.slug}">Start with a quote ${icon('arrow')}</a>
+        <div class="btn-row">${callBtn('product_buying')}<a class="btn btn--outline" href="/contact/?interest=${p.slug}" data-track="product_quote_lower" data-product="${p.slug}">Start online ${icon('arrow')}</a></div>
       </div>
     </div>` : ''}
   </div>
@@ -539,13 +539,10 @@ ${siblings.length ? html`<section class="section" aria-labelledby="sib-title">
   </div>
 </section>` : ''}
 
-<div class="sticky-cta" data-sticky-cta>
-  <span class="sticky-cta__name">${esc(p.name)}</span>
-  <a class="btn btn--primary btn--sm" href="/contact/?interest=${p.slug}" data-track="product_sticky_quote" data-product="${p.slug}">Get a quote</a>
-</div>
 `;
   return layout({
     path: productUrl(p),
+    quoteHref: `/contact/?interest=${p.slug}`,
     title: `${p.fullName} | ${c.name}`.length + 12 <= 60 ? `${p.fullName} | ${c.name}` : p.fullName,
     ogTitle: p.fullName,
     description: desc,
@@ -720,8 +717,8 @@ export function industryPage(i) {
     <p class="ind-hero__lead">${esc(i.intro)}</p>
     <p>${esc(i.intro2)}</p>
     <div class="hero__actions">
-      <a class="btn btn--light" href="/machine-finder/?form=${INDUSTRY_FORM[i.slug]}" data-track="industry_finder">Find my machine ${icon('arrow')}</a>
-      <a class="btn btn--ghost-light" href="/contact/?industry=${i.slug}" data-track="industry_quote">Request a quote</a>
+      ${callBtn('industry_hero', { cls: 'btn--light' })}
+      <a class="btn btn--ghost-light" href="/machine-finder/?form=${INDUSTRY_FORM[i.slug]}" data-track="industry_finder">Find my machine ${icon('arrow')}</a>
     </div>
   </div>
   <div class="ind-hero__media">${imgTag(i.image, '', { eager: true, fetchpriority: 'high' })}</div>
@@ -768,7 +765,7 @@ ${groups.map((g, n) => html`<section class="section ind-stage${n % 2 ? ' section
   <ol class="ind-line" role="list">
     ${line.map((p, n) => html`<li><a class="ind-line__item" href="${productUrl(p)}"><span class="ind-line__n">${n + 1}</span><span class="ind-line__img">${imgTag(p.image, '')}</span><span class="ind-line__name">${esc(p.name)}</span><span class="ind-line__cat">${esc(catBySlug[p.category].short)}</span></a></li>`)}
   </ol>
-  <div class="hero__actions"><a class="btn btn--light" href="/contact/?industry=${i.slug}&amp;interest=${i.typicalLine.join(',')}" data-track="industry_line_quote">Quote this line ${icon('arrow')}</a></div>
+  <div class="hero__actions">${callBtn('industry_line', { cls: 'btn--light', label: 'Call to plan this line' })}<a class="btn btn--ghost-light" href="/contact/?industry=${i.slug}&amp;interest=${i.typicalLine.join(',')}" data-track="industry_line_quote">Quote this line online ${icon('arrow')}</a></div>
 </div></section>
 
 <section class="section" id="faq" aria-labelledby="faq-title"><div class="container narrow">

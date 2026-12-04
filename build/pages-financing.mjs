@@ -1,5 +1,6 @@
 import { esc, html, icon, imgTag } from './lib.mjs';
 import { layout, breadcrumbs } from './layout.mjs';
+import { callBtn } from './components.mjs';
 import { site, financing } from '../src/data/site.mjs';
 
 const applyHref = () => financing.applyUrl || '/contact/?type=financing';
@@ -107,7 +108,7 @@ export function financingPage() {
 
 <section class="cta-band"><div class="container cta-band__inner">
   <div><h2 class="cta-band__title">Ready to run the numbers for real?</h2><p>Tell us what you’re packaging and we’ll quote the equipment you can finance.</p></div>
-  <div class="cta-band__actions"><a class="btn btn--primary" href="/contact/?type=financing" data-track="financing_band_quote">Request a quote ${icon('arrow')}</a><a class="btn btn--outline" href="${site.phoneHref}" data-track="phone_click">${icon('phone')} ${esc(site.phone)}</a></div>
+  <div class="cta-band__actions">${callBtn('financing_band')}<a class="btn btn--outline" href="/contact/?type=financing" data-track="financing_band_quote">Request a quote online ${icon('arrow')}</a></div>
 </div></section>`;
   return layout({
     path: '/financing/',

@@ -1,5 +1,5 @@
 import { esc, html, icon, img, imgTag } from './lib.mjs';
-import { forms, stages } from '../src/data/site.mjs';
+import { forms, stages, site } from '../src/data/site.mjs';
 import { categories } from '../src/data/categories.mjs';
 import { products } from '../src/data/products.mjs';
 
@@ -122,13 +122,19 @@ export function modelsTable(p) {
   </table></div>`;
 }
 
+/** Primary "call for a consult" button: states the action and shows the number. `where` tags analytics. */
+export function callBtn(where, { cls = 'btn--primary', label = 'Call for a consult' } = {}) {
+  return `<a class="btn btn--call ${cls}" href="${site.phoneHref}" data-track="phone_click" data-cta="${where}">${icon('phone')}<span class="btn__stack"><span class="btn__label">${esc(label)}</span><span class="btn__num">${esc(site.phone)}</span></span></a>`;
+}
+
 export function ctaBand({ title = 'Talk to a packaging specialist', text = 'Tell us about your product and we’ll recommend the right machine — or set up a test run with your samples.', interest = '', financing = true } = {}) {
   return html`<section class="cta-band" aria-labelledby="cta-band-title">
     <div class="container cta-band__inner">
-      <div><h2 id="cta-band-title" class="cta-band__title">${esc(title)}</h2><p>${esc(text)}</p>${financing ? `<p class="cta-band__fin">${icon('gauge')}<span><strong>Financing available.</strong> <a href="/financing/#calculator" data-track="cta_band_financing">Estimate your monthly payment and payback</a></span></p>` : ''}</div>
+      <div><h2 id="cta-band-title" class="cta-band__title">${esc(title)}</h2><p>${esc(text)}</p><p class="cta-band__call-note">${icon('phone')}<span>Call for a consult and custom quote. A specialist can help you narrow down the right machine for your product, output and budget.</span></p>${financing ? `<p class="cta-band__fin">${icon('gauge')}<span><strong>Financing available.</strong> <a href="/financing/#calculator" data-track="cta_band_financing">Estimate your monthly payment and payback</a></span></p>` : ''}</div>
       <div class="cta-band__actions">
-        <a class="btn btn--primary" href="/contact/${interest ? `?interest=${encodeURIComponent(interest)}` : ''}" data-track="cta_band_quote">Request a Quote ${icon('arrow')}</a>
-        <a class="btn btn--outline" href="/machine-finder/" data-track="cta_band_finder">Use the Machine Finder</a>
+        ${callBtn('cta_band')}
+        <a class="btn btn--outline" href="/contact/${interest ? `?interest=${encodeURIComponent(interest)}` : ''}" data-track="cta_band_quote">Request a quote online ${icon('arrow')}</a>
+        <a class="cta-band__alt" href="/machine-finder/" data-track="cta_band_finder">Or use the Machine Finder ${icon('arrow')}</a>
       </div>
     </div>
   </section>`;

@@ -4,7 +4,7 @@ import { site } from '../src/data/site.mjs';
 import { products } from '../src/data/products.mjs';
 import { industries } from '../src/data/industries.mjs';
 import { visibleCaseStudies } from '../src/data/case-studies.mjs';
-import { productCard } from './components.mjs';
+import { productCard, callBtn } from './components.mjs';
 import { renderMarkdown, postsFor, relatedGuides } from './blog.mjs';
 
 const P = Object.fromEntries(products.map((p) => [p.slug, p]));
@@ -71,7 +71,7 @@ ${anyDraft ? html`<div class="draft-banner" role="note"><div class="container"><
 </div></section>
 <section class="cta-band"><div class="container cta-band__inner">
   <div><h2 class="cta-band__title">Want results like these?</h2><p>Send us your product and we’ll show you how it runs on our machines.</p></div>
-  <div class="cta-band__actions"><a class="btn btn--primary" href="/contact/" data-track="cases_quote">Request a quote ${icon('arrow')}</a><a class="btn btn--outline" href="/machine-finder/">Machine Finder</a></div>
+  <div class="cta-band__actions">${callBtn('cases_band')}<a class="btn btn--outline" href="/contact/" data-track="cases_quote">Request a quote online ${icon('arrow')}</a></div>
 </div></section>`;
   return layout({
     path: '/case-studies/',
@@ -125,7 +125,8 @@ ${draftBanner(c)}
       <div class="aside-cta">
         <p class="aside-cta__title">Want a similar line?</p>
         <p>We’ll spec it for your product — and test your samples first.</p>
-        <a class="btn btn--primary btn--sm" href="/contact/?industry=${ind.slug}&amp;interest=${c.products.join(',')}" data-track="case_quote">Quote this line ${icon('arrow')}</a>
+        ${callBtn('case_aside', { cls: 'btn--primary btn--sm' })}
+        <a class="aside-cta__alt" href="/contact/?industry=${ind.slug}&amp;interest=${c.products.join(',')}" data-track="case_quote">Or quote this line online ${icon('arrow')}</a>
       </div>
     </aside>
   </div>

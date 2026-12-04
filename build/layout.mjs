@@ -3,6 +3,7 @@ import { categories } from '../src/data/categories.mjs';
 import { industries } from '../src/data/industries.mjs';
 import { visibleCaseStudies } from '../src/data/case-studies.mjs';
 import { esc, html, icon, img, imgTag } from './lib.mjs';
+import { callBtn } from './components.mjs';
 
 export const assetVersion = { css: '', js: '', search: '' };
 // Fingerprinted file names (site.3f2a9c1b.css) so no cache can ever pair new HTML with an old asset.
@@ -140,7 +141,7 @@ function header(p) {
   <div class="container topbar__inner">
     <p class="topbar__tag">${esc(site.tagline)}</p>
     <ul class="topbar__contact" role="list">
-      <li><a href="${site.phoneHref}" data-track="phone_click">${icon('phone')}<span>${esc(site.phone)}</span></a></li>
+      <li><a href="${site.phoneHref}" data-track="phone_click" data-cta="topbar">${icon('phone')}<span>Call for a consult: <strong>${esc(site.phone)}</strong></span></a></li>
       <li><a href="mailto:${site.email}" data-track="email_click">${icon('mail')}<span>${esc(site.email)}</span></a></li>
     </ul>
   </div>
@@ -168,9 +169,11 @@ function header(p) {
         <li><a class="site-nav__link" href="/services/"${cur('/services/')}>Service</a></li>
         <li><a class="site-nav__link" href="/financing/"${cur('/financing/')}>Financing</a></li>
         <li><a class="site-nav__link" href="/about/"${cur('/about/')}>About</a></li>
-        <li class="site-nav__phone"><a class="site-nav__link" href="${site.phoneHref}" data-track="phone_click">${icon('phone')} ${esc(site.phone)}</a></li>
       </ul>
-      <a class="btn btn--primary site-nav__cta" href="/contact/" data-track="nav_quote">Get a Quote</a>
+      <div class="site-nav__ctas">
+        ${callBtn('header', { cls: 'btn--primary btn--sm site-nav__call' })}
+        <a class="btn btn--outline btn--sm site-nav__cta" href="/contact/" data-track="nav_quote">Get a Quote</a>
+      </div>
     </nav>
   </div>
 </header>`;
@@ -186,11 +189,11 @@ function footer(p) {
       <div>
         <p class="eyebrow eyebrow--light">If you have an idea, we can design it. Manufacture it. Service it.</p>
         <h2 class="footer-cta__title">Let’s package your product.</h2>
-        <p>We can set up testing for your products and talk through your application.</p>
+        <p>Call to talk through your application and set up a consult for a custom quote. We can also set up testing with your products.</p>
       </div>
       <div class="footer-cta__actions">
-        <a class="btn btn--light" href="/contact/" data-track="footer_quote">Request a Quote ${icon('arrow')}</a>
-        <a class="btn btn--ghost-light" href="${site.phoneHref}" data-track="phone_click">${icon('phone')} ${esc(site.phone)}</a>
+        ${callBtn('footer', { cls: 'btn--light' })}
+        <a class="btn btn--ghost-light" href="/contact/" data-track="footer_quote">Request a quote online ${icon('arrow')}</a>
       </div>
     </div>
   </div>`}
@@ -242,6 +245,10 @@ ${header(p)}
 <main id="main" tabindex="-1">
 ${p.body}
 </main>
+<aside class="call-bar" data-call-bar aria-label="Call or request a quote">
+  <a class="btn btn--primary call-bar__call" href="${site.phoneHref}" data-track="phone_click" data-cta="mobile_bar">${icon('phone')} Call for a consult</a>
+  <a class="btn btn--outline call-bar__quote" href="${esc(p.quoteHref || '/contact/')}" data-track="mobile_bar_quote">Quote</a>
+</aside>
 ${footer(p)}
 <dialog class="search-dialog" id="site-search" aria-labelledby="search-title" data-index="/assets/search-index.json?v=${assetVersion.search}">
   <form class="search-form" role="search" action="/search/" method="get" data-search-form>

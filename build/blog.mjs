@@ -5,7 +5,7 @@ import { products } from '../src/data/products.mjs';
 import { categories } from '../src/data/categories.mjs';
 import { industries } from '../src/data/industries.mjs';
 import { posts as rawPosts, topics } from '../src/data/blog.mjs';
-import { productUrl, categoryUrl, productCard } from './components.mjs';
+import { productUrl, categoryUrl, productCard, callBtn } from './components.mjs';
 
 const P = Object.fromEntries(products.map((p) => [p.slug, p]));
 const C = Object.fromEntries(categories.map((c) => [c.slug, c]));
@@ -152,8 +152,8 @@ export function blogIndexPage() {
   })}
 </div></section>
 <section class="cta-band"><div class="container cta-band__inner">
-  <div><h2 class="cta-band__title">Have a question we haven’t covered?</h2><p>Ask a packaging specialist — or let the Machine Finder narrow down your options.</p></div>
-  <div class="cta-band__actions"><a class="btn btn--primary" href="/contact/" data-track="blog_quote">Ask us ${icon('arrow')}</a><a class="btn btn--outline" href="/machine-finder/">Machine Finder</a></div>
+  <div><h2 class="cta-band__title">Have a question we haven’t covered?</h2><p>Call a packaging specialist for a consult — or let the Machine Finder narrow down your options.</p></div>
+  <div class="cta-band__actions">${callBtn('blog_index')}<a class="btn btn--outline" href="/contact/" data-track="blog_quote">Ask us online ${icon('arrow')}</a><a class="cta-band__alt" href="/machine-finder/">Or use the Machine Finder ${icon('arrow')}</a></div>
 </div></section>`;
   return layout({
     path: '/blog/',
@@ -204,8 +204,8 @@ export function blogPostPage(p) {
         ${p.faqs.map(([q, a]) => html`<details class="faq__item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)}
       </section>` : ''}
       <div class="post-cta">
-        <div><p class="post-cta__title">Talk it through with a specialist</p><p>Tell us about your product and we’ll recommend a setup — or test your samples on our machines.</p></div>
-        <a class="btn btn--primary" href="/contact/${machines.length ? `?interest=${machines.slice(0, 2).map((m) => m.slug).join(',')}` : ''}" data-track="blog_post_quote">Request a quote ${icon('arrow')}</a>
+        <div><p class="post-cta__title">Talk it through with a specialist</p><p>Call for a consult and custom quote — or test your samples on our machines.</p></div>
+        <div class="btn-row">${callBtn('blog_post')}<a class="btn btn--outline" href="/contact/${machines.length ? `?interest=${machines.slice(0, 2).map((m) => m.slug).join(',')}` : ''}" data-track="blog_post_quote">Request a quote online ${icon('arrow')}</a></div>
       </div>
     </div>
   </div>

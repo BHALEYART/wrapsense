@@ -3,7 +3,7 @@ import { layout, breadcrumbs, orgLd } from './layout.mjs';
 import { site, forms, packages, speedBands } from '../src/data/site.mjs';
 import { products } from '../src/data/products.mjs';
 import { categories } from '../src/data/categories.mjs';
-import { productUrl } from './components.mjs';
+import { productUrl, callBtn } from './components.mjs';
 
 const field = ({ id, label, type = 'text', required = false, hint = '', autocomplete = '', attrs = '', full = false, inputmode = '' }) => html`
 <div class="field${full ? ' field--full' : ''}">
@@ -42,6 +42,10 @@ export function contactPage() {
   ${bc.html}
   <h1 class="page-hero__title">Request a quote</h1>
   <p class="page-hero__lead">Tell us what you’re packaging and how you want it packed. A WrapSense packaging specialist will follow up to talk through your application — and set up a test with your samples if you’d like.</p>
+  <div class="contact-call">
+    ${callBtn('contact_hero', { label: 'Prefer to talk? Call for a consult' })}
+    <p>A specialist can help you choose the right machine and scope a custom quote over the phone.</p>
+  </div>
 </div></section>
 
 <section class="section section--tight"><div class="container contact-layout">
