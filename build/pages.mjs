@@ -58,7 +58,7 @@ function familyShowcase() {
         <h2 id="fam-title" class="section-title section-title--xl">Machines designed for modularity <span class="hl">and expansion — not just single machines.</span></h2>
         <p class="fam__lead">Vetted, integrated and supported for the long haul. Pick a family to see what’s inside.</p>
       </div>
-      <a class="btn btn--ghost-light" href="/machines/">All ${products.length} machines ${icon('arrow')}</a>
+      <a class="btn btn--ghost-light" href="/machines/">View all machines ${icon('arrow')}</a>
     </div>
     <div class="fam__body" data-tabs>
       <div class="fam__list" role="tablist" aria-label="Machine families" aria-orientation="vertical">
@@ -143,17 +143,6 @@ export function homePage() {
   </div>
 </section>
 
-<section class="section line-fx" aria-labelledby="line-title" data-line-fx>
-  <canvas class="line-fx__canvas" aria-hidden="true"></canvas>
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">From feeding to pallet</p>
-      <h2 id="line-title" class="section-title">Build a complete packaging line</h2>
-    </div>
-    ${lineDiagram()}
-  </div>
-</section>
-
 ${familyShowcase()}
 
 <section class="section section--dark pkg-sec mq-m" aria-labelledby="pkg-title" data-reveal data-mq>
@@ -183,7 +172,7 @@ ${familyShowcase()}
   <div class="container">
     <div class="section-head section-head--row">
       <div><p class="eyebrow">Our automated solutions</p><h2 id="cats-title" class="section-title">Machines for every stage</h2></div>
-      <div class="mq-head-actions"><a class="link-arrow" href="/machines/">See all ${products.length} machines ${icon('arrow')}</a>${mqPause('machine categories')}</div>
+      <div class="mq-head-actions"><a class="link-arrow" href="/machines/">See all machines ${icon('arrow')}</a>${mqPause('machine categories')}</div>
     </div>
     <div class="mq-m__viewport" data-mq-auto="34"><ul class="grid grid--cats mq-m__track" role="list">${(() => { const items = packCats.map((c, i) => `<li style="--i:${i}" data-colors="${c.accent.join(' ')}">${categoryCard(c)}</li>`).join(''); return items + mqDup(items.replace(/ data-colors="[^"]*"/g, '')); })()}</ul></div>
   </div>
@@ -255,7 +244,17 @@ export function machinesPage() {
   <div class="container">
     ${bc.html}
     <h1 class="page-hero__title">Packaging machines</h1>
-    <p class="page-hero__lead">${products.length} machines across ${categories.length} categories — from VFFS baggers and stick-pack machines to labelers, cartoners and palletizers. Filter by what you’re packaging, or <a href="/machine-finder/">let the Machine Finder narrow it down</a>.</p>
+    <p class="page-hero__lead">Our full range — from VFFS baggers and stick-pack machines to labelers, cartoners and palletizers. Filter by what you’re packaging, or <a href="/machine-finder/">let the Machine Finder narrow it down</a>.</p>
+  </div>
+</section>
+<section class="section section--tight line-fx" aria-labelledby="line-title" data-line-fx>
+  <canvas class="line-fx__canvas" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">From feeding to pallet</p>
+      <h2 id="line-title" class="section-title">Build a complete packaging line</h2>
+    </div>
+    ${lineDiagram()}
   </div>
 </section>
 <section class="section section--tight">
@@ -273,7 +272,7 @@ export function machinesPage() {
         ${sel('f-industries', 'Industry', industries.map((i) => [i.slug, i.name]))}
         <button class="btn btn--text" type="reset" data-filter-reset>${icon('restart')} Reset</button>
       </div>
-      <p class="filters__count" role="status" aria-live="polite" data-filter-count>Showing all ${products.length} machines</p>
+      <p class="filters__count" role="status" aria-live="polite" data-filter-count>Showing all machines</p>
     </form>
     ${stages.map((s) => {
       const cats = categories.filter((c) => c.stage === s.id);
@@ -291,9 +290,9 @@ export function machinesPage() {
   return layout({
     path: '/machines/',
     title: 'Packaging Machines: VFFS, Stick Pack, Pouch & More',
-    description: `Browse ${products.length} WrapSense packaging machines — VFFS baggers, stick pack, premade pouch, flow wrappers, weighers, labelers, cartoners and case packers.`,
+    description: `Browse WrapSense packaging machines — VFFS baggers, stick pack, premade pouch, flow wrappers, weighers, labelers, cartoners and case packers.`,
     body,
-    scripts: ['filters.js'],
+    scripts: ['filters.js', 'line-fx.js'],
     jsonld: [bc.ld],
   });
 }

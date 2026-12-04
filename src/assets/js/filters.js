@@ -32,7 +32,7 @@
     document.querySelectorAll('[data-group]').forEach(function (g) { g.hidden = !g.querySelector('[data-cat-group]:not([hidden])'); });
     empty.hidden = n > 0;
     clearTimeout(timer);
-    timer = setTimeout(function () { count.textContent = n === total ? 'Showing all ' + total + ' machines' : 'Showing ' + n + ' of ' + total + ' machines'; }, 250);
+    timer = setTimeout(function () { count.textContent = n === total ? 'Showing all machines' : 'Showing ' + n + (n === 1 ? ' machine' : ' machines'); }, 250);
     if (push) {
       var q = new URLSearchParams();
       Object.keys(f).forEach(function (k) { if (f[k]) q.set(k, f[k]); });
