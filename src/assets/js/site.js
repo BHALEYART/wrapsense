@@ -92,16 +92,6 @@
     if (name) WS.track(name, { link_url: href, product: a.getAttribute('data-product') || undefined, cta: a.getAttribute('data-cta') || undefined, page: location.pathname });
   });
 
-  /* Home hero contact form: always open on desktop, collapsible (starts closed) on phones/tablets. */
-  var heroContact = d.querySelector('[data-hero-contact]');
-  if (heroContact) {
-    var wide = window.matchMedia('(min-width: 981px)');
-    var syncHC = function () { if (wide.matches) heroContact.open = true; };
-    syncHC();
-    wide.addEventListener ? wide.addEventListener('change', syncHC) : wide.addListener(syncHC);
-    heroContact.querySelector('summary').addEventListener('click', function (e) { if (wide.matches) e.preventDefault(); });
-  }
-
   /* Mobile call bar: slide in once the visitor scrolls past the top of the page. */
   var callBar = d.querySelector('[data-call-bar]');
   if (callBar) {

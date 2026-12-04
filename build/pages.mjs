@@ -84,10 +84,6 @@ export function homePage() {
         <a class="btn btn--primary btn--lg" href="/machine-finder/" data-track="hero_finder">Machine Finder ${icon('arrow')}</a>
       </div>
     </div>
-    <details class="hero-contact" data-hero-contact>
-      <summary class="hero-contact__toggle"><span>${icon('phone')} Talk to a specialist</span>${icon('chevron', 'icon hero-contact__chev')}</summary>
-      ${quickForm({ prefix: 'hc-', location: 'home_hero', title: 'Talk to a specialist', sub: 'Leave your details and we’ll follow up to talk through your application.' })}
-    </details>
   </div>
 </section>
 
@@ -127,7 +123,7 @@ ${familyShowcase()}
         <a class="btn btn--ghost-light" href="/financing/" data-track="home_fin_page">Financing options</a>
       </div>
     </div>
-    ${quickForm({ prefix: 'lm-', location: 'home', title: 'Ask about financing', sub: 'Leave your details and we’ll follow up about financing options and a quote.' })}
+    ${quickForm({ prefix: 'lm-', location: 'home', title: 'Talk to a specialist', sub: 'Leave your details and we’ll follow up about machines, quotes and financing.' })}
   </div>
 </section>
 
