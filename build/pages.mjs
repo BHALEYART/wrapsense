@@ -128,7 +128,7 @@ export function homePage() {
 <section class="ind-marquee" aria-labelledby="im-label">
   <div class="container ind-marquee__head">
     <div>
-      <p class="eyebrow">Shop by package</p>
+      <p class="eyebrow">Package by type</p>
       <h2 id="im-label" class="ind-marquee__label">Or search by package</h2>
     </div>
     <div class="ind-marquee__actions">
