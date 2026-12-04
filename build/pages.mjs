@@ -122,6 +122,11 @@ ${familyShowcase()}
 
 
 
+
+${homeGuides()}
+
+${homeCases()}
+
 <section class="section section--dark bgv qvs-sec" aria-labelledby="qvs-title" data-reveal>
   <div class="bgv__media" aria-hidden="true">
     <video muted loop playsinline preload="none" poster="/assets/video/weigher-poster.webp" data-bg-video data-src-sm="/assets/video/weigher-720.mp4" data-src-lg="/assets/video/weigher-1440.mp4"></video>
@@ -140,10 +145,6 @@ ${familyShowcase()}
     <div class="qvs-dots" role="group" aria-label="Show card" hidden>${['Quality', 'Value', 'Service'].map((n, k) => `<button type="button" aria-label="${n}"${k ? '' : ' aria-current="true"'} data-qvs-dot="${k}"></button>`).join('')}</div>
   </div>
 </section>
-
-${homeCases()}
-
-${homeGuides()}
 
 <section class="section fin-home" aria-labelledby="fin-home-title">
   <div class="container fin-home__inner">
