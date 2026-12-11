@@ -87,21 +87,21 @@ export function homePage() {
   </div>
 </section>
 
-<section class="ind-marquee" aria-labelledby="im-label">
-  <div class="container ind-marquee__head">
-    <div>
-      <p class="eyebrow">Select by type</p>
-      <h2 id="im-label" class="ind-marquee__label">Package type</h2>
+<section class="ind-marquee pkg-sel" aria-labelledby="im-label">
+  <div class="container">
+    <div class="ind-marquee__head pkg-sel__head">
+      <div>
+        <p class="eyebrow">Select by type</p>
+        <h2 id="im-label" class="ind-marquee__label">Package type</h2>
+      </div>
+      <div class="ind-marquee__actions">
+        <a class="link-arrow" href="/machines/">All machine categories ${icon('arrow')}</a>
+      </div>
     </div>
-    <div class="ind-marquee__actions">
-      <a class="link-arrow" href="/machines/">All machine categories ${icon('arrow')}</a>
-      <button type="button" class="ind-marquee__pause" aria-pressed="false" data-marquee-toggle>${icon('pause', 'icon icon--pause')}${icon('play', 'icon icon--play')}<span class="visually-hidden">Pause scrolling package types</span></button>
-    </div>
-  </div>
-  <div class="ind-marquee__viewport" data-marquee data-mq-auto="40">
-    <ul class="ind-marquee__track" role="list">
-      ${[0, 1].map((copy) => Object.entries(PACKAGE_LINKS).map(([pk, cat]) => { const P = pkgById[pk]; return html`<li${copy ? ' aria-hidden="true"' : ''}><a class="ind-card" href="${categoryUrl(cat)}${pk === 'pallet' ? '#casemaster-palletstakr-palletizer' : ''}"${copy ? ' tabindex="-1"' : ''} data-track="home_package_strip"><span class="ind-card__img">${imgTag(P.image, '')}</span><span class="ind-card__name"><span>${esc(P.name)}<span class="ind-card__sub">${esc(catBySlug[cat].short)}</span></span> ${icon('arrow')}</span></a></li>`; }).join('')).join('')}
+    <ul class="pkg-grid" id="pkg-grid" role="list" data-pkg-grid>
+      ${Object.entries(PACKAGE_LINKS).map(([pk, cat]) => { const P = pkgById[pk]; return html`<li><a class="ind-card" href="${categoryUrl(cat)}${pk === 'pallet' ? '#casemaster-palletstakr-palletizer' : ''}" data-track="home_package_grid"><span class="ind-card__img">${imgTag(P.image, '')}</span><span class="ind-card__name"><span>${esc(P.name)}<span class="ind-card__sub">${esc(catBySlug[cat].short)}</span></span> ${icon('arrow')}</span></a></li>`; }).join('')}
     </ul>
+    <button type="button" class="btn btn--outline pkg-grid__more" aria-expanded="false" aria-controls="pkg-grid" data-pkg-more hidden><span data-more-label>Show more package types</span> ${icon('chevron')}</button>
   </div>
 </section>
 

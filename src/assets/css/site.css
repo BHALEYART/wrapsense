@@ -1344,3 +1344,21 @@ body.search-open { overflow: hidden; }
 .hero .hero__inner { grid-template-columns: minmax(0, 760px); }
 .hero__copy .hero__cta { margin-top: 2rem; }
 @media (prefers-reduced-motion: no-preference) { .hero__cta { animation: hero-up .9s ease 1.05s backwards; } }
+
+/* ───── home: package types as a 5×2 grid; phones show 2 + 'Show more' ───── */
+.pkg-sel .pkg-sel__head { padding-inline: 0; }
+.pkg-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.pkg-grid .ind-card { width: auto; }
+.pkg-grid__more { display: none; }
+@media (max-width: 1000px) and (min-width: 700px) {
+  .pkg-grid { gap: .75rem; }
+  .pkg-grid .ind-card__img { height: 104px; }
+  .pkg-grid .ind-card__name { padding: .6rem .65rem; font-size: .84rem; }
+}
+@media (max-width: 699px) {
+  .pkg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .pkg-grid.is-collapsed > li:nth-child(n+3) { display: none; }
+  .pkg-grid__more:not([hidden]) { display: inline-flex; width: 100%; justify-content: center; margin-top: 1rem; background: rgba(255, 255, 255, .85); }
+  .pkg-grid__more[aria-expanded='true'] .icon { transform: rotate(180deg); }
+  .pkg-grid .ind-card__name { padding: .65rem .7rem; font-size: .88rem; }
+}

@@ -78,6 +78,21 @@
     });
   }
 
+  /* Home package grid: on phones show the first two tiles, 'Show more' reveals the rest. */
+  var pkgGrid = d.querySelector('[data-pkg-grid]');
+  var pkgMore = d.querySelector('[data-pkg-more]');
+  if (pkgGrid && pkgMore) {
+    pkgGrid.classList.add('is-collapsed');
+    pkgMore.hidden = false;
+    pkgMore.addEventListener('click', function () {
+      var open = pkgGrid.classList.toggle('is-collapsed') === false;
+      pkgMore.setAttribute('aria-expanded', String(open));
+      pkgMore.querySelector('[data-more-label]').textContent = open ? 'Show less' : 'Show more package types';
+      if (open) { var third = pkgGrid.children[2]; var a = third && third.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+      window.WS && WS.track('home_package_more', { open: open });
+    });
+  }
+
   // click tracking: [data-track] plus tel:/mailto:/pdf links
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a, button');
