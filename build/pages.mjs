@@ -13,6 +13,25 @@ import { caseStrip, casesFor, homeCases } from './case-studies.mjs';
 const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]));
 const indBySlug = Object.fromEntries(industries.map((i) => [i.slug, i]));
 const pkgById = Object.fromEntries(packages.map((p) => [p.id, p]));
+// Package types a machine (or a category's machines) makes or works with — image tiles.
+// madeBy: optional map pkgId -> model names (category pages, when not every model makes it).
+const PKG_MAKES = new Set(['pack', 'end']);
+function packageTypes(ids, { id, lead, madeBy } = {}) {
+  const list = [...new Set(ids)].map((x) => pkgById[x]).filter(Boolean);
+  if (!list.length) return '';
+  return html`<section class="section section--tight pkg-types" id="${id}" aria-labelledby="${id}-title">
+  <div class="container">
+    <h2 id="${id}-title" class="section-title">Package types</h2>
+    <p class="section-lead">${esc(lead)}</p>
+    <ul class="pkg-types__grid" role="list">${list.map((P) => html`<li class="ptype">
+      <span class="ptype__img">${P.image ? imgTag(P.image, '') : ''}</span>
+      <span class="ptype__name">${esc(P.name)}</span>
+      <span class="ptype__note">${esc(P.note)}</span>
+      ${madeBy?.[P.id] ? `<span class="ptype__by">${esc(madeBy[P.id])}</span>` : ''}
+    </li>`)}</ul>
+  </div>
+</section>`;
+}
 
 // Machines commonly paired with each category, for "complete your line" sections.
 const PAIRS = {
@@ -236,6 +255,13 @@ export function categoryPage(c) {
   </div>
 </section>
 
+${(() => {
+  const ids = list.flatMap((p) => p.packages);
+  const makes = PKG_MAKES.has(c.stage);
+  const madeBy = Object.fromEntries([...new Set(ids)].map((k) => { const m = list.filter((p) => p.packages.includes(k)); return [k, list.length > 1 && m.length < list.length ? m.map((p) => p.name).join(', ') : '']; }));
+  return packageTypes(ids, { id: 'packages', madeBy, lead: makes ? 'Package formats these machines make.' : 'Package formats these machines work with.' });
+})()}
+
 <section class="section section--alt" id="models" aria-labelledby="models-title">
   <div class="container">
     <h2 id="models-title" class="section-title">${esc(c.name)} models</h2>
@@ -359,6 +385,7 @@ export function productPage(p) {
 <nav class="subnav" aria-label="On this page">
   <div class="container"><ul role="list">
     <li><a href="#overview">Overview</a></li>
+    ${p.packages.length ? '<li><a href="#packages">Package types</a></li>' : ''}
     <li><a href="#specs">Specs &amp; sizing</a></li>
     <li><a href="#applications">Applications</a></li>
     ${pairs.length ? '<li><a href="#line">Complete the line</a></li>' : ''}
@@ -379,6 +406,8 @@ export function productPage(p) {
   </div>
 </section>
 
+${packageTypes(p.packages, { id: 'packages', lead: PKG_MAKES.has(productStage(p)) ? `Package formats the ${p.name} makes.` : `Package formats the ${p.name} works with.` })}
+
 <section class="section section--alt section--tight" id="specs" aria-labelledby="spec-title">
   <div class="container spec-cta">
     <div>
@@ -397,8 +426,6 @@ export function productPage(p) {
     <div>
       <h2 id="app-title" class="section-title">What it packages</h2>
       <ul class="pill-list" role="list">${p.uses.map((u) => `<li>${esc(u)}</li>`)}</ul>
-      ${p.packages.length ? html`<h3 class="h3 mt">Package formats</h3>
-      <ul class="pkg-mini" role="list">${p.packages.map((x) => pkgById[x]).filter(Boolean).map((P) => html`<li>${P.image ? imgTag(P.image, '') : ''}<span>${esc(P.name)}</span></li>`)}</ul>` : ''}
     </div>
     ${inds.length ? html`<div>
       <h2 class="h3">Industries</h2>
