@@ -1363,3 +1363,11 @@ body.search-open { overflow: hidden; }
   .pkg-grid__more[aria-expanded='true'] .icon { transform: rotate(180deg); }
   .pkg-grid .ind-card__name { padding: .65rem .7rem; font-size: .88rem; }
 }
+
+/* home package types: blue gradient band instead of the photo; header text in white */
+.ind-marquee.pkg-sel { background: linear-gradient(100deg, #0e1e3c 0%, #15295a 45%, #1e4fa0 100%); border-bottom: 0; }
+.pkg-sel .eyebrow, .pkg-sel .ind-marquee__label, .pkg-sel .link-arrow { color: #fff; }
+.pkg-sel .link-arrow:hover { color: #cfe1ff; }
+.pkg-sel .ind-card { border-color: transparent; }
+.pkg-sel .ind-card:hover { border-color: #fff; box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .55); }
+@media (max-width: 699px) { .pkg-sel .pkg-grid__more:not([hidden]) { background: transparent; border-color: rgba(255, 255, 255, .75); color: #fff; } .pkg-sel .pkg-grid__more:hover { background: rgba(255, 255, 255, .1); } }
