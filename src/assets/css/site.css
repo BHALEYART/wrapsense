@@ -1396,3 +1396,4 @@ body.search-open { overflow: hidden; }
 }
 @media (max-width: 460px) { .foot-form__row { grid-template-columns: 1fr; } }
 .footer-cta .foot-form .form-alert a { color: inherit; }
+.footer-cta__hl { color: var(--brand-2); }
