@@ -232,7 +232,7 @@
   function autoDose(s, top) {
     if (!top || s.add.indexOf('dose') > -1) return null;
     if (['vertical-form-fill-seal', 'premade-pouch-machines'].indexOf(top.category) === -1) return null;
-    var slug = { snacks: 'sensiweigh-pro-multihead-weigher', granular: 'sensiweigh-linear-net-weigher', cannabis: 'sensiweigh-pro-mini', solid: 'sensiweigh-pro-multihead-weigher', powder: 'exactdose-auger-filler' }[s.form];
+    var slug = { snacks: 'sensiweigh-pro-multihead-weigher', granular: 'sensiweigh-linear-net-weigher', solid: 'sensiweigh-pro-multihead-weigher', powder: 'exactdose-auger-filler' }[s.form];
     return slug ? PBYSLUG[slug] : null;
   }
 

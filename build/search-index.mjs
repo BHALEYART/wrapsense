@@ -27,8 +27,7 @@ const ALIASES = {
   'case-erectors-sealers': 'case former box erector carton erector taper case sealer box sealer tape palletizer palletizing pallet',
   'case-packing': 'case packer robot pick and place packing boxes',
   'conveyors-elevators': 'conveyor elevator incline bucket feeder take away',
-  'specialty-machines': 'pre roll preroll cone joint cake cutter slicer custom',
-  'packaging-film': 'rollstock roll stock printed film laminate packaging material',
+  'bakery-processing': 'cake cutter slicer bakery layer cake',
 };
 
 const clip = (s, n) => (s.length > n ? s.slice(0, n) : s);

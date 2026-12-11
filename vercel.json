@@ -57,7 +57,7 @@
     },
     {
       "source": "/packaging-machines/carton-box-erectors/box-erector-carton-erector-automatic",
-      "destination": "/machines/case-erectors-sealers/ws-300-carton-erector/",
+      "destination": "/machines/case-erectors-sealers/",
       "permanent": true
     },
     {
@@ -72,12 +72,12 @@
     },
     {
       "source": "/packaging-machines/cannabis-packaging-specialty-packaging/automatic-preroll-cone-filling-and-sealing-machine",
-      "destination": "/machines/specialty-machines/automatic-preroll-cone-filling-machine/",
+      "destination": "/machines/",
       "permanent": true
     },
     {
       "source": "/packaging-machines/cannabis-packaging-specialty-packaging/bakesense-horizontal-cake-cutting-slicer-machine-for-layer-cakes",
-      "destination": "/machines/specialty-machines/bakesense-horizontal-cake-slicer/",
+      "destination": "/machines/bakery-processing/bakesense-horizontal-cake-slicer/",
       "permanent": true
     },
     {
@@ -97,7 +97,7 @@
     },
     {
       "source": "/packaging-machines/custom-packaging-film",
-      "destination": "/machines/packaging-film/",
+      "destination": "/machines/",
       "permanent": true
     },
     {
@@ -117,7 +117,7 @@
     },
     {
       "source": "/packaging-machines/cannabis-packaging-preroll-and-specialty-packaging-lines",
-      "destination": "/machines/specialty-machines/",
+      "destination": "/machines/",
       "permanent": true
     },
     {
@@ -142,7 +142,7 @@
     },
     {
       "source": "/machinery/custom-packaging-film",
-      "destination": "/machines/packaging-film/",
+      "destination": "/machines/",
       "permanent": true
     },
     {
@@ -162,7 +162,7 @@
     },
     {
       "source": "/machinery/cannabis-packaging-preroll-and-specialty-packaging-lines",
-      "destination": "/machines/specialty-machines/",
+      "destination": "/machines/",
       "permanent": true
     },
     {
@@ -192,7 +192,7 @@
     },
     {
       "source": "/packaging-machines/cannabis-packaging-specialty-packaging/:path*",
-      "destination": "/machines/specialty-machines/",
+      "destination": "/machines/",
       "permanent": true
     },
     {

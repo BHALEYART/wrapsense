@@ -33,7 +33,6 @@ export function contactPage() {
     ['line', 'A complete packaging line', 'gear'],
     ['custom', 'A custom machine', 'sparkle'],
     ['service', 'Service, parts or support', 'wrench'],
-    ['film', 'Packaging film', 'doc'],
     ['financing', 'Equipment financing', 'flask'],
   ];
   const machineOptions = categories.map((c) => ({ c, list: products.filter((p) => p.category === c.slug) }));
@@ -99,7 +98,7 @@ export function contactPage() {
           <input type="hidden" name="interest" value="" data-interest-input>
         </div>
 
-        <div class="form-grid" data-show-for="new-machine line custom film financing">
+        <div class="form-grid" data-show-for="new-machine line custom financing">
           ${select({ id: 'form', label: 'Product type', options: forms.map((f) => [f.id, f.name]) })}
           ${select({ id: 'pkg', label: 'Package format', options: packages.map((p) => [p.id, p.name]) })}
           ${select({ id: 'speed', label: 'Target output', options: speedBands.map((s) => [s.id, s.name]) })}

@@ -17,7 +17,7 @@ const pkgById = Object.fromEntries(packages.map((p) => [p.id, p]));
 // Machines commonly paired with each category, for "complete your line" sections.
 const PAIRS = {
   'vertical-form-fill-seal': ['sensiweigh-pro-multihead-weigher', 'exactdose-auger-filler', 'bucket-elevator-conveyor', 'take-away-exit-conveyor', 'food-metal-detector', 'pickn-pack-casepacker-3'],
-  'stick-pack-sachet-machines': ['high-precision-checkweigher', 'cartomate-h-horizontal-cartoner', 'food-metal-detector', 'custom-printed-packaging-film'],
+  'stick-pack-sachet-machines': ['high-precision-checkweigher', 'cartomate-h-horizontal-cartoner', 'food-metal-detector'],
   'premade-pouch-machines': ['sensiweigh-pro-multihead-weigher', 'exactdose-auger-filler', 'oxygen-sachet-inserter', 'food-metal-detector', 'pickn-pack-casepacker-3'],
   'flow-wrappers': ['food-metal-detector', 'high-precision-checkweigher', 'cartomate-h-horizontal-cartoner', 'casemaster-velocity-prime-case-erector'],
   'weighing-filling': ['fastpack-intermittent-motion-vffs', 'rapidbagger-compact', 'bucket-elevator-conveyor', 'capvantage-sdl-2-capping-machine'],
@@ -28,8 +28,6 @@ const PAIRS = {
   'case-erectors-sealers': ['pickn-pack-casepacker-3', 'pickn-pack-casepacker-2', 'casemaster-fastseal-case-sealer', 'casemaster-palletstakr-palletizer'],
   'case-packing': ['casemaster-velocity-ultra-case-erector', 'casemaster-fastseal-case-sealer', 'casemaster-palletstakr-palletizer'],
   'conveyors-elevators': ['sensiweigh-pro-multihead-weigher', 'fastpack-intermittent-motion-vffs', 'food-metal-detector'],
-  'specialty-machines': ['sensiweigh-pro-mini', 'labelease-cl2-cylindrical-labeler', 'triservo-33000-3sp-flow-wrapper'],
-  'packaging-film': ['fastpack-intermittent-motion-vffs', 'quickstick-eco', 'triservo-23000-3sp-flow-wrapper'],
 };
 
 for (const [k, list] of Object.entries(PAIRS)) for (const s of list) if (!bySlug[s]) throw new Error(`PAIRS ${k}: unknown product ${s}`);
@@ -181,7 +179,7 @@ export function machinesPage() {
       return html`<section class="machine-group" data-group aria-labelledby="g-${s.id}">
         <h2 class="machine-group__title" id="g-${s.id}">${esc(s.name)}</h2>
         ${cats.map((c) => html`<div class="machine-cat" data-cat-group>
-          <div class="machine-cat__head"><h3 class="machine-cat__title"><a href="${categoryUrl(c)}">${esc(c.name)}</a></h3><a class="link-arrow" href="${categoryUrl(c)}" aria-label="Learn more about ${esc(c.name)}">Learn more ${icon('arrow')}</a></div>
+          <div class="machine-cat__head">${c.hidden ? html`<h3 class="machine-cat__title">${esc(c.name)}</h3>` : html`<h3 class="machine-cat__title"><a href="${categoryUrl(c)}">${esc(c.name)}</a></h3><a class="link-arrow" href="${categoryUrl(c)}" aria-label="Learn more about ${esc(c.name)}">Learn more ${icon('arrow')}</a>`}</div>
           <ul class="grid grid--products" role="list">${productsIn(c.slug).map((p) => `<li data-card>${productCard(p, { headingLevel: 4, showCategory: false })}</li>`)}</ul>
         </div>`)}
       </section>`;
@@ -205,7 +203,7 @@ export function categoryPage(c) {
   const st = stages.find((s) => s.id === c.stage);
   const bc = breadcrumbs([['Home', '/'], ['Machines', '/machines/'], [c.name, categoryUrl(c)]]);
   const pairs = (PAIRS[c.slug] || []).map((s) => bySlug[s]).filter((p) => p && p.category !== c.slug);
-  const related = categories.filter((x) => x.stage === c.stage && x.slug !== c.slug);
+  const related = categories.filter((x) => x.stage === c.stage && x.slug !== c.slug && !x.hidden);
   const heroImg = img(categoryImage(c));
   const body = html`
 <section class="cat-hero" style="${accentStyle(c)}">
@@ -314,7 +312,7 @@ function financeContact(p) {
 
 export function productPage(p) {
   const c = catBySlug[p.category];
-  const bc = breadcrumbs([['Home', '/'], ['Machines', '/machines/'], [c.name, categoryUrl(c)], [p.name, productUrl(p)]]);
+  const bc = breadcrumbs([['Home', '/'], ['Machines', '/machines/'], ...(c.hidden ? [] : [[c.name, categoryUrl(c)]]), [p.name, productUrl(p)]]);
   const gallery = [p.image, ...(p.gallery || [])];
   const alts = gallery.map((g, i) => (i === 0 ? `${p.fullName}` : g.startsWith('photos/') ? `${p.name} in production` : g.startsWith('packages/') ? `Package format made with the ${p.name}` : `${p.name} — view ${i + 1}`));
   const siblings = productsIn(c.slug).filter((x) => x.slug !== p.slug);
@@ -342,7 +340,7 @@ export function productPage(p) {
       </div>` : ''}
     </div>
     <div class="product-hero__copy">
-      <p class="product-hero__cat"><a href="${categoryUrl(c)}">${esc(c.name)}</a>${p.series ? ` · ${esc(p.series)} series` : ''}</p>
+      <p class="product-hero__cat">${c.hidden ? esc(c.name) : `<a href="${categoryUrl(c)}">${esc(c.name)}</a>`}${p.series ? ` · ${esc(p.series)} series` : ''}</p>
       <h1 class="product-hero__title">${esc(p.fullName)}</h1>
       <p class="product-hero__tagline">${esc(p.tagline)}</p>
       <p>${esc(p.summary)}</p>
@@ -507,7 +505,7 @@ export function finderPage() {
       ${step(2, 'What package do you want to make?', 'Showing formats that suit your product. Not sure? Pick the closest.', html`<div class="opt-grid opt-grid--pkg" data-pkg-options>
         ${packages.map((P) => { const C = catBySlug[P.category]; return html`<div class="opt" data-pkg="${P.id}">
           <input class="visually-hidden" type="radio" name="pkg" id="pkg-${P.id}" value="${P.id}">
-          <label for="pkg-${P.id}" class="opt__card opt__card--pkg" style="${accentStyle(C)}">${P.image ? `<span class="opt__img">${imgTag(P.image, '')}</span>` : `<span class="opt__img opt__img--icon">${icon('cannabis', 'opt__icon')}</span>`}<span class="opt__name">${esc(P.name)}</span><span class="opt__note">${esc(P.note)}</span><span class="opt__made"><span class="opt__dot" aria-hidden="true"></span>Made on: ${esc(C.short)}</span></label>
+          <label for="pkg-${P.id}" class="opt__card opt__card--pkg" style="${accentStyle(C)}">${P.image ? `<span class="opt__img">${imgTag(P.image, '')}</span>` : `<span class="opt__img opt__img--icon">${icon('container', 'opt__icon')}</span>`}<span class="opt__name">${esc(P.name)}</span><span class="opt__note">${esc(P.note)}</span><span class="opt__made"><span class="opt__dot" aria-hidden="true"></span>Made on: ${esc(C.short)}</span></label>
         </div>`; })}
       </div>`)}
 
@@ -566,7 +564,7 @@ export function industriesPage() {
 <section class="page-hero"><div class="container">
   ${bc.html}
   <h1 class="page-hero__title">Industries we serve</h1>
-  <p class="page-hero__lead">WrapSense machines package food, beverage, supplements, pharmaceuticals, cosmetics, cannabis and non-food products. Pick your industry to see the machines for each stage of your line — weighing and filling, primary packaging, inspection, labeling and end of line.</p>
+  <p class="page-hero__lead">WrapSense machines package food, beverage, supplements, pharmaceuticals, cosmetics and non-food products. Pick your industry to see the machines for each stage of your line — weighing and filling, primary packaging, inspection, labeling and end of line.</p>
 </div></section>
 <section class="section"><div class="container">
   <ul class="grid grid--ind" role="list">
@@ -580,19 +578,19 @@ export function industriesPage() {
     })}
   </ul>
 </div></section>`;
-  return layout({ path: '/industries/', title: 'Packaging Machinery by Industry', description: 'Packaging machines by industry: snack food, candy, coffee, supplements, pharma, bakery, dairy, frozen, produce, pet food, spices, beverage, cosmetics, cannabis.', body, jsonld: [bc.ld] });
+  return layout({ path: '/industries/', title: 'Packaging Machinery by Industry', description: 'Packaging machines by industry: snack food, candy, coffee, supplements, pharma, bakery, dairy, frozen, produce, pet food, spices, beverage and cosmetics.', body, jsonld: [bc.ld] });
 }
 
-const INDUSTRY_FORM = { snacks: 'snacks', confectionery: 'snacks', 'coffee-tea': 'granular', nutrition: 'powder', pharmaceutical: 'powder', bakery: 'solid', dairy: 'solid', 'frozen-foods': 'snacks', produce: 'solid', 'pet-food': 'granular', spices: 'powder', beverage: 'powder', cosmetics: 'container', cannabis: 'cannabis', hardware: 'solid' };
+const INDUSTRY_FORM = { snacks: 'snacks', confectionery: 'snacks', 'coffee-tea': 'granular', nutrition: 'powder', pharmaceutical: 'powder', bakery: 'solid', dairy: 'solid', 'frozen-foods': 'snacks', produce: 'solid', 'pet-food': 'granular', spices: 'powder', beverage: 'powder', cosmetics: 'container', hardware: 'solid' };
 const IND_GROUPS = [
   { id: 'dose', title: 'Weighing, filling & feeding', stages: ['feed', 'dose'] },
   { id: 'pack', title: 'Primary packaging', stages: ['pack'] },
   { id: 'inspect', title: 'Inspection', stages: ['inspect'] },
   { id: 'finish', title: 'Labeling, capping & auxiliary', stages: ['finish'] },
   { id: 'end', title: 'Secondary packaging & end of line', stages: ['end'] },
-  { id: 'specialty', title: 'Processing & packaging materials', stages: ['specialty'] },
+  { id: 'specialty', title: 'Processing', stages: ['specialty'] },
 ];
-const productStage = (p) => (p.category === 'specialty-machines' && p.role === 'primary' ? 'pack' : p.stageRole || catBySlug[p.category].stage);
+const productStage = (p) => p.stageRole || catBySlug[p.category].stage;
 
 export function industryPage(i) {
   const bc = breadcrumbs([['Home', '/'], ['Industries', '/industries/'], [i.name, `/industries/${i.slug}/`]]);
@@ -770,7 +768,7 @@ export function aboutPage() {
 <section class="section"><div class="container two-col">
   <div class="prose">
     <h2>Built on value, quality and service</h2>
-    <p>Our engineering team focuses on packaging machinery for the food, beverage, pharmaceutical, dietary supplement and cannabis industries. We help businesses of every size automate their lines, reduce labor costs, increase productivity and — where it’s needed — run around the clock.</p>
+    <p>Our engineering team focuses on packaging machinery for the food, beverage, pharmaceutical, and dietary supplement industries. We help businesses of every size automate their lines, reduce labor costs, increase productivity and — where it’s needed — run around the clock.</p>
     <p>We can take a project from concept through manufacturing and service: recommending standard machines where they fit, and modifying or custom-building equipment when your product calls for it.</p>
   </div>
   <div class="panel">

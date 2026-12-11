@@ -40,7 +40,6 @@ const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 <symbol id="i-solid" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="17" width="36" height="14" rx="3"/><path d="M6 21h-2M6 27h-2M42 21h2M42 27h2M14 17v14M34 17v14" stroke-linecap="round"/></g></symbol>
 <symbol id="i-liquid" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M24 6s-12 13-12 22a12 12 0 0 0 24 0C36 19 24 6 24 6z"/><path d="M18 29a6 6 0 0 0 6 6" stroke-linecap="round"/></g></symbol>
 <symbol id="i-container" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="15" y="5" width="18" height="6" rx="1.5"/><path d="M14 11h20l1 4v25a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V15z"/><rect x="17" y="21" width="14" height="12" rx="1"/></g></symbol>
-<symbol id="i-cannabis" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 40 32 8l6 3-14 32z"/><path d="M32 8c2-2 5-1 6 3M20 30l7 3"/></g></symbol>
 <symbol id="i-cases" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 16 24 8l18 8v18l-18 8-18-8z"/><path d="M6 16l18 8 18-8M24 24v18M15 12l18 8"/></g></symbol>
 </defs></svg>`;
 
@@ -94,7 +93,7 @@ ${site.gtmId ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start
 function megaMenu() {
   const cols = stages
     .map((st) => {
-      const cats = categories.filter((c) => c.stage === st.id);
+      const cats = categories.filter((c) => c.stage === st.id && !c.hidden);
       if (!cats.length) return '';
       return html`<div class="mega__col">
         <p class="mega__stage">${esc(st.name)}</p>
@@ -234,7 +233,7 @@ function footer(p) {
       </address>
     </div>
     ${col('Packaging', categories.filter((c) => c.stage === 'pack' || c.stage === 'dose').map((c) => [`/machines/${c.slug}/`, c.name]))}
-    ${col('Line & end of line', categories.filter((c) => !['pack', 'dose'].includes(c.stage)).map((c) => [`/machines/${c.slug}/`, c.name]))}
+    ${col('Line & end of line', categories.filter((c) => !['pack', 'dose'].includes(c.stage) && !c.hidden).map((c) => [`/machines/${c.slug}/`, c.name]))}
     ${col('Industries', industries.map((i) => [`/industries/${i.slug}/`, i.name]))}
     ${col('Company', [
       ['/machine-finder/', 'Machine Finder'],
@@ -286,7 +285,7 @@ ${footer(p)}
   <div class="search-results" data-search-results>
     <div class="search-suggest">
       <p class="search-suggest__title">Popular searches</p>
-      <ul class="search-suggest__list" role="list">${['VFFS bagger', 'stick pack', 'stand-up pouch', 'multihead weigher', 'flow wrapper', 'labeler', 'case erector', 'coffee', 'cannabis', 'machine cost'].map((t) => `<li><button type="button" class="search-chip" data-search-term="${esc(t)}">${esc(t)}</button></li>`).join('')}</ul>
+      <ul class="search-suggest__list" role="list">${['VFFS bagger', 'stick pack', 'stand-up pouch', 'multihead weigher', 'flow wrapper', 'labeler', 'case erector', 'coffee', 'machine cost'].map((t) => `<li><button type="button" class="search-chip" data-search-term="${esc(t)}">${esc(t)}</button></li>`).join('')}</ul>
     </div>
   </div>
 </dialog>

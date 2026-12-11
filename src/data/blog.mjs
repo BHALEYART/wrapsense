@@ -15,7 +15,7 @@ export const posts = [
   // ───────────────────────────────────────────────────────────────
   {
     slug: 'vffs-vs-premade-pouch-machine',
-    industries: ['snacks', 'coffee-tea', 'pet-food', 'cannabis', 'nutrition'],
+    industries: ['snacks', 'coffee-tea', 'pet-food', 'nutrition'],
     title: 'VFFS vs. Premade Pouch Machines: Which Is Right for Your Product?',
     seoTitle: 'VFFS vs. Premade Pouch Machine: How to Choose',
     description: 'Vertical form fill seal or premade pouch? Compare speed, film cost, package look and changeovers to pick the right bagging machine for your product.',
@@ -59,7 +59,7 @@ A **premade pouch machine** picks up a pouch from a magazine, opens it (and the 
 
 ## Choose a premade pouch machine when…
 
-- **Shelf appeal drives the sale.** Stand-up zipper pouches are the norm for premium coffee, jerky, supplements, pet treats and cannabis.
+- **Shelf appeal drives the sale.** Stand-up zipper pouches are the norm for premium coffee, jerky, supplements and pet treats.
 - **You need a zipper, spout or special shape.** Those features come built into the pouch.
 - **You run many SKUs in smaller batches.** Switching pouch sizes on a [RapidBagger Compact](p:rapidbagger-compact) is a quick adjustment, and you don’t need a forming tube for each bag width.
 - **Volumes are moderate — or very high.** Compact models suit 6–15 bags per minute, while the multi-station [RapidBagger Model X](p:rapidbagger-model-x) reaches up to 100 per minute.
@@ -151,7 +151,7 @@ That’s exactly what our [quote form](/contact/) asks for. If you can ship samp
   // ───────────────────────────────────────────────────────────────
   {
     slug: 'multihead-weigher-vs-auger-filler-vs-linear-weigher',
-    industries: ['snacks', 'nutrition', 'spices', 'pet-food', 'coffee-tea', 'cannabis'],
+    industries: ['snacks', 'nutrition', 'spices', 'pet-food', 'coffee-tea'],
     title: 'Multihead Weigher vs. Auger Filler vs. Linear Weigher: Choosing the Right Filler',
     seoTitle: 'Multihead Weigher vs. Auger Filler vs. Linear Weigher',
     description: 'Which filler fits your product? Compare multihead weighers, linear net weighers and auger fillers by product type, accuracy, speed and cost.',
@@ -181,7 +181,7 @@ Your bagger or pouch machine forms and seals the package, but the **filler** dec
 
 A multihead weigher spreads product across a ring of small buckets, weighs each one, then calculates which combination of buckets comes closest to your target weight and releases them together. That makes it fast and accurate — even with irregular pieces where a single scoop would never land on target.
 
-**Best for:** snacks, confectionery, nuts, frozen foods, pet food, produce and cannabis flower.
+**Best for:** snacks, confectionery, nuts, frozen foods, pet food and produce.
 
 The [SensiWeigh Pro](p:sensiweigh-pro-multihead-weigher) comes in 10- and 14-head configurations covering 10 g to 3 kg, at up to 100 cycles per minute. For small, high-value doses, the [SensiWeigh Pro Mini](p:sensiweigh-pro-mini) handles 2–200 g.
 
@@ -400,7 +400,7 @@ Browse all [flow wrappers](c:flow-wrappers), or send us your product dimensions 
     date: '2026-09-09',
     image: 'products/fastpack.webp',
     imageAlt: 'FastPack vertical form fill and seal machine',
-    products: ['fastpack-intermittent-motion-vffs', 'custom-printed-packaging-film', 'sensiweigh-pro-multihead-weigher'],
+    products: ['fastpack-intermittent-motion-vffs', 'sensiweigh-pro-multihead-weigher'],
     faqs: [
       ['Why are my VFFS bag seals wrinkled?', 'Wrinkles usually come from uneven film tension, misaligned jaws, worn jaw faces, or too much heat causing the film to shrink. Check film tracking and jaw alignment first.'],
       ['How do I stop product getting caught in the seal?', 'Improve timing between the filler discharge and the jaw closing, reduce product drop distance, add settling or a stripper function, and make sure dust is controlled at the forming tube.'],
@@ -447,7 +447,7 @@ This is the most common cause on snack and powder lines. If product is still fal
 
 ## 5. Film problems
 
-The film’s sealant layer has its own ideal temperature window. If you’ve changed film suppliers or structures, your old settings may not apply. Wrinkles at the back seam often point to film tension or tracking problems. If you’re specifying new rollstock, our [custom printed packaging film](p:custom-printed-packaging-film) is specified to run on your machine.
+The film’s sealant layer has its own ideal temperature window. If you’ve changed film suppliers or structures, your old settings may not apply. Wrinkles at the back seam often point to film tension or tracking problems.
 
 ## 6. Worn parts
 

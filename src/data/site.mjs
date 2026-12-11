@@ -35,7 +35,7 @@ export const stages = [
   { id: 'inspect', name: 'Inspect', short: 'Inspect', blurb: 'Catch metal contamination and off-weight packs before they ship.', grad: ['#2b2280', '#5b6bd6'] },
   { id: 'finish', name: 'Label & cap', short: 'Label & cap', blurb: 'Cap, label and insert for jars, bottles and containers.', grad: ['#1c3a7c', '#5a2c99', '#9a4ec4'] },
   { id: 'end', name: 'End of line', short: 'End of line', blurb: 'Carton, case, seal and palletize finished goods.', grad: ['#1c2a8e', '#9a1d6b', '#e02626'] },
-  { id: 'specialty', name: 'Specialty & materials', short: 'Specialty', blurb: 'Custom machines, specialty processes and printed film.', grad: ['#2a3fb8', '#1fae6a'] },
+  { id: 'specialty', name: 'Processing', short: 'Processing', blurb: 'Processing equipment such as bakery slicers.', grad: ['#2a3fb8', '#1fae6a'] },
 ];
 
 // Product forms: step 1 of the machine finder ("What are you packaging?")
@@ -46,7 +46,6 @@ export const forms = [
   { id: 'solid', name: 'Single solid items', short: 'Solids', examples: 'Bars, cookies, baked goods, produce, soap', icon: 'solid', color: '#0f7f74' },
   { id: 'liquid', name: 'Liquids & pastes', short: 'Liquids', examples: 'Sauces, gels, oils, honey, liquid supplements', icon: 'liquid', color: '#7a3fc0' },
   { id: 'container', name: 'Jars & bottles', short: 'Jars', examples: 'Filled jars, bottles and tubs that need caps, labels or cartons', icon: 'container', color: '#3d4fb8' },
-  { id: 'cannabis', name: 'Cannabis & prerolls', short: 'Cannabis', examples: 'Prerolls, flower, edibles', icon: 'cannabis', color: '#b0237a' },
   { id: 'cases', name: 'Finished packs', short: 'Packs', examples: 'Bags, pouches or boxes that need cartoning, casing or palletizing', icon: 'cases', color: '#a85d00' },
 ];
 
@@ -64,7 +63,6 @@ export const packages = [
   { id: 'carton', name: 'Folding carton', note: 'Retail boxes', image: 'packages/carton.webp', category: 'cartoning-machines' },
   { id: 'case', name: 'Shipping case', note: 'Corrugated cases, erected and sealed', image: 'packages/case-erect.webp', category: 'case-erectors-sealers' },
   { id: 'pallet', name: 'Pallet', note: 'Stacked, ready for freight', image: 'packages/pallet.webp', category: 'case-erectors-sealers' },
-  { id: 'preroll', name: 'Preroll cone', note: 'Filled and closed cones', image: 'packages/preroll.webp', category: 'specialty-machines' },
 ];
 
 export const speedBands = [
@@ -82,7 +80,7 @@ export const addons = [
   { id: 'inspect', name: 'Metal detection & checkweighing', categories: ['metal-detectors-checkweighers'] },
   { id: 'finish', name: 'Labeling, capping & inserts', categories: ['labeling-machines', 'capping-auxiliary'] },
   { id: 'carton', name: 'Cartoning', categories: ['cartoning-machines'] },
-  { id: 'case', name: 'Case erecting & sealing', categories: ['case-erectors-sealers'], products: ['casemaster-velocity-prime-case-erector', 'casemaster-velocity-ultra-case-erector', 'casemaster-velocity-turbo-case-erector', 'casemaster-fastseal-case-sealer', 'ws-300-carton-erector'] },
+  { id: 'case', name: 'Case erecting & sealing', categories: ['case-erectors-sealers'], products: ['casemaster-velocity-prime-case-erector', 'casemaster-velocity-ultra-case-erector', 'casemaster-velocity-turbo-case-erector', 'casemaster-fastseal-case-sealer'] },
   { id: 'casepack', name: 'Case packing', categories: ['case-packing'] },
   { id: 'pallet', name: 'Palletizing', categories: [], products: ['casemaster-palletstakr-palletizer'] },
 ];

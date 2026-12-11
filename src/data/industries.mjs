@@ -25,7 +25,7 @@ export const industries = [
       finish: 'For jerky and other shelf-sensitive snacks, an oxygen-absorber inserter drops a sachet into each pouch.',
       end: 'Case erecting, packing and sealing remove some of the most repetitive work at the end of a snack line.',
     },
-    machines: ['bucket-elevator-conveyor', 'sensiweigh-pro-multihead-weigher', 'sensiweigh-pro-mini', 'fastpack-pro-continuous-motion-vffs', 'fastpack-intermittent-motion-vffs', 'rapidbagger-compact', 'rapidbagger-inline', 'rapidbagger-model-x', 'take-away-exit-conveyor', 'food-metal-detector', 'high-precision-checkweigher', 'oxygen-sachet-inserter', 'casemaster-velocity-ultra-case-erector', 'pickn-pack-casepacker-3', 'casemaster-fastseal-case-sealer', 'casemaster-palletstakr-palletizer', 'custom-printed-packaging-film'],
+    machines: ['bucket-elevator-conveyor', 'sensiweigh-pro-multihead-weigher', 'sensiweigh-pro-mini', 'fastpack-pro-continuous-motion-vffs', 'fastpack-intermittent-motion-vffs', 'rapidbagger-compact', 'rapidbagger-inline', 'rapidbagger-model-x', 'take-away-exit-conveyor', 'food-metal-detector', 'high-precision-checkweigher', 'oxygen-sachet-inserter', 'casemaster-velocity-ultra-case-erector', 'pickn-pack-casepacker-3', 'casemaster-fastseal-case-sealer', 'casemaster-palletstakr-palletizer'],
     typicalLine: ['bucket-elevator-conveyor', 'sensiweigh-pro-multihead-weigher', 'fastpack-pro-continuous-motion-vffs', 'food-metal-detector', 'pickn-pack-casepacker-3', 'casemaster-fastseal-case-sealer'],
     packages: ['pillow-bag', 'gusseted-bag', 'stand-up-pouch'],
     faqs: [
@@ -52,7 +52,7 @@ export const industries = [
       pack: 'Flow wrappers wrap individual bars and pieces; VFFS and premade pouch machines bag loose candy.',
       end: 'Horizontal cartoners load wrapped bars and multipacks into retail boxes before casing.',
     },
-    machines: ['sensiweigh-pro-multihead-weigher', 'sensiweigh-pro-mini', 'triservo-23000-3sp-flow-wrapper', 'triservo-33000-3sp-flow-wrapper', 'fastpack-intermittent-motion-vffs', 'fastpack-pro-continuous-motion-vffs', 'rapidbagger-compact', 'rapidbagger-inline', 'food-metal-detector', 'high-precision-checkweigher', 'cartomate-h-horizontal-cartoner', 'casemaster-velocity-prime-case-erector', 'pickn-pack-casepacker-3', 'casemaster-fastseal-case-sealer', 'custom-printed-packaging-film'],
+    machines: ['sensiweigh-pro-multihead-weigher', 'sensiweigh-pro-mini', 'triservo-23000-3sp-flow-wrapper', 'triservo-33000-3sp-flow-wrapper', 'fastpack-intermittent-motion-vffs', 'fastpack-pro-continuous-motion-vffs', 'rapidbagger-compact', 'rapidbagger-inline', 'food-metal-detector', 'high-precision-checkweigher', 'cartomate-h-horizontal-cartoner', 'casemaster-velocity-prime-case-erector', 'pickn-pack-casepacker-3', 'casemaster-fastseal-case-sealer'],
     typicalLine: ['triservo-23000-3sp-flow-wrapper', 'food-metal-detector', 'cartomate-h-horizontal-cartoner', 'casemaster-velocity-prime-case-erector', 'casemaster-fastseal-case-sealer'],
     packages: ['flow-wrap', 'pillow-bag', 'stand-up-pouch', 'carton'],
     faqs: [
@@ -78,7 +78,7 @@ export const industries = [
       dose: 'Whole beans weigh well on linear or multihead weighers; ground coffee behaves like a powder and is usually dosed with an auger filler.',
       pack: 'Stand-up zipper pouches run on RapidBagger premade pouch machines; gusseted bags run on FastPack VFFS baggers; single-serve sticks run on QuickStick machines.',
     },
-    machines: ['bucket-elevator-conveyor', 'sensiweigh-linear-net-weigher', 'sensiweigh-pro-multihead-weigher', 'sensiweigh-pro-mini', 'exactdose-auger-filler', 'rapidbagger-compact', 'rapidbagger-inline', 'rapidbagger-model-x', 'fastpack-intermittent-motion-vffs', 'fastpack-pro-continuous-motion-vffs', 'quickstick-eco', 'quickstick-pro', 'food-metal-detector', 'oxygen-sachet-inserter', 'pickn-pack-casepacker-3', 'casemaster-fastseal-case-sealer', 'custom-printed-packaging-film'],
+    machines: ['bucket-elevator-conveyor', 'sensiweigh-linear-net-weigher', 'sensiweigh-pro-multihead-weigher', 'sensiweigh-pro-mini', 'exactdose-auger-filler', 'rapidbagger-compact', 'rapidbagger-inline', 'rapidbagger-model-x', 'fastpack-intermittent-motion-vffs', 'fastpack-pro-continuous-motion-vffs', 'quickstick-eco', 'quickstick-pro', 'food-metal-detector', 'oxygen-sachet-inserter', 'pickn-pack-casepacker-3', 'casemaster-fastseal-case-sealer'],
     typicalLine: ['bucket-elevator-conveyor', 'sensiweigh-linear-net-weigher', 'rapidbagger-compact', 'food-metal-detector', 'casemaster-fastseal-case-sealer'],
     packages: ['stand-up-pouch', 'gusseted-bag', 'stick-pack'],
     faqs: [
@@ -160,7 +160,7 @@ export const industries = [
       pack: 'Standard TriServo wrappers handle firm items like cookies and bars; inverted models handle muffins, cakes and soft goods; large-format and reciprocating wrappers handle breads and trays.',
       end: 'Wrapped items go into retail cartons or shipping cases.',
     },
-    machines: ['bakesense-horizontal-cake-slicer', 'triservo-23000-3sp-flow-wrapper', 'triservo-33000-3sp-flow-wrapper', 'triservo-63000-3sp-flow-wrapper', 'triservo-inverted-33000-i3sp', 'triservo-inverted-63000-i3sp', 'reciprocating-jaw-flow-wrapper', 'fastpack-intermittent-motion-vffs', 'rapidbagger-sideload', 'food-metal-detector', 'labelease-tbl-top-bottom-labeler', 'cartomate-h-horizontal-cartoner', 'casemaster-velocity-prime-case-erector', 'casemaster-fastseal-case-sealer', 'custom-printed-packaging-film'],
+    machines: ['bakesense-horizontal-cake-slicer', 'triservo-23000-3sp-flow-wrapper', 'triservo-33000-3sp-flow-wrapper', 'triservo-63000-3sp-flow-wrapper', 'triservo-inverted-33000-i3sp', 'triservo-inverted-63000-i3sp', 'reciprocating-jaw-flow-wrapper', 'fastpack-intermittent-motion-vffs', 'rapidbagger-sideload', 'food-metal-detector', 'labelease-tbl-top-bottom-labeler', 'cartomate-h-horizontal-cartoner', 'casemaster-velocity-prime-case-erector', 'casemaster-fastseal-case-sealer'],
     typicalLine: ['triservo-inverted-33000-i3sp', 'food-metal-detector', 'cartomate-h-horizontal-cartoner', 'casemaster-fastseal-case-sealer'],
     packages: ['flow-wrap', 'pillow-bag', 'carton'],
     faqs: [
@@ -212,7 +212,7 @@ export const industries = [
       pack: 'Inverted TriServo wrappers handle loose and soft produce; VFFS and side-load pouch machines bag it.',
       end: 'Case erectors, packers and sealers prepare shipments for the cold chain.',
     },
-    machines: ['sensiweigh-pro-multihead-weigher', 'triservo-inverted-33000-i3sp', 'triservo-inverted-63000-i3sp', 'triservo-63000-3sp-flow-wrapper', 'reciprocating-jaw-flow-wrapper', 'fastpack-intermittent-motion-vffs', 'rapidbagger-sideload', 'food-metal-detector', 'labelease-tbl-top-bottom-labeler', 'ws-300-carton-erector', 'casemaster-velocity-ultra-case-erector', 'pickn-pack-casepacker-2', 'casemaster-fastseal-case-sealer'],
+    machines: ['sensiweigh-pro-multihead-weigher', 'triservo-inverted-33000-i3sp', 'triservo-inverted-63000-i3sp', 'triservo-63000-3sp-flow-wrapper', 'reciprocating-jaw-flow-wrapper', 'fastpack-intermittent-motion-vffs', 'rapidbagger-sideload', 'food-metal-detector', 'labelease-tbl-top-bottom-labeler', 'casemaster-velocity-ultra-case-erector', 'pickn-pack-casepacker-2', 'casemaster-fastseal-case-sealer'],
     typicalLine: ['triservo-inverted-33000-i3sp', 'labelease-tbl-top-bottom-labeler', 'casemaster-velocity-ultra-case-erector', 'casemaster-fastseal-case-sealer'],
     packages: ['flow-wrap', 'pillow-bag', 'case'],
     faqs: [
@@ -328,33 +328,6 @@ export const industries = [
   },
   // ─────────────────────────────────────────────
   {
-    slug: 'cannabis', name: 'Cannabis & Hemp', short: 'Cannabis & hemp', image: 'packages/jar.webp',
-    seoTitle: 'Cannabis Packaging Machines', seoDescription: 'Cannabis and hemp packaging machines: preroll filling, small-dose weighers, child-resistant pouch filling, flow wrapping, labeling and capping.',
-    intro: 'Prerolls, flower, edibles and concentrates are high-value products where fill accuracy and compliant, labeled packaging matter. WrapSense equipment helps licensed operators scale — from preroll filling and small-dose weighing to pouch filling, wrapping, labeling and capping.',
-    intro2: 'Packaging and labeling requirements vary by state; we’ll configure equipment around your formats and your compliance team’s requirements.',
-    examples: ['Prerolls', 'Flower in jars and pouches', 'Gummies and edibles', 'Chocolate bars', 'Vape cartridges in cartons', 'Hemp and CBD products'],
-    benefits: [
-      ['Precise small doses', 'The SensiWeigh Pro Mini weighs doses from 2 g.'],
-      ['Preroll automation', 'Automatic preroll machines weigh, fill and close cones.'],
-      ['Pouch and jar filling', 'Child-resistant pouches and jars filled consistently.'],
-      ['Labeled and sealed', 'Labeling and capping finish containers for retail.'],
-    ],
-    stageNotes: {
-      dose: 'Small-dose multihead weighers portion flower and edibles accurately.',
-      pack: 'Preroll machines fill cones; RapidBagger fills child-resistant pouches; TriServo wraps edibles and bars.',
-      finish: 'Containers are capped and labeled; oxygen absorbers can be inserted for freshness.',
-    },
-    machines: ['sensiweigh-pro-mini', 'sensiweigh-pro-multihead-weigher', 'automatic-preroll-cone-filling-machine', 'rapidbagger-compact', 'rapidbagger-inline', 'fastpack-intermittent-motion-vffs', 'triservo-23000-3sp-flow-wrapper', 'triservo-33000-3sp-flow-wrapper', 'high-precision-checkweigher', 'oxygen-sachet-inserter', 'capvantage-sdl-2-capping-machine', 'labelease-cl2-cylindrical-labeler', 'labelease-tbl-top-bottom-labeler', 'cartomate-h-horizontal-cartoner', 'custom-printed-packaging-film'],
-    typicalLine: ['sensiweigh-pro-mini', 'rapidbagger-compact', 'high-precision-checkweigher', 'labelease-tbl-top-bottom-labeler'],
-    packages: ['preroll', 'stand-up-pouch', 'container', 'flow-wrap'],
-    faqs: [
-      ['How do I automate preroll production?', 'An automatic preroll machine weighs, fills and closes cones in one process. Configuration depends on cone size and output.'],
-      ['What weigher is accurate enough for cannabis flower?', 'A small-bucket multihead weigher like the SensiWeigh Pro Mini handles doses from 2 g to 200 g.'],
-      ['Can you fill child-resistant pouches?', 'Yes. Premade pouch machines fill and seal child-resistant pouch styles; confirm your pouch specifications with us.'],
-    ],
-  },
-  // ─────────────────────────────────────────────
-  {
     slug: 'hardware', name: 'Hardware & Non-Food', short: 'Hardware & non-food', image: 'industries/hardware.webp',
     seoTitle: 'Hardware & Non-Food Packaging Machines', seoDescription: 'Packaging machines for hardware, small parts and non-food products: count and weigh fillers, VFFS baggers, flow wrappers, case erecting and sealing.',
     intro: 'Screws, fasteners, small parts, masks, air fresheners, cleaning products and household goods all benefit from the same automation as food. WrapSense weighers, baggers, flow wrappers, labelers and end-of-line equipment adapt well to non-food products.',
@@ -369,7 +342,7 @@ export const industries = [
     stageNotes: {
       pack: 'VFFS baggers with hole-punch options make pegboard bags; flow wrappers wrap individual items.',
     },
-    machines: ['sensiweigh-pro-multihead-weigher', 'sensiweigh-linear-net-weigher', 'fastpack-intermittent-motion-vffs', 'rapidbagger-sideload', 'triservo-33000-3sp-flow-wrapper', 'triservo-63000-3sp-flow-wrapper', 'reciprocating-jaw-flow-wrapper', 'labelease-combo-fbcl-front-back-labeler', 'labelease-tbl-top-bottom-labeler', 'cartomate-h-horizontal-cartoner', 'ws-300-carton-erector', 'casemaster-velocity-prime-case-erector', 'casemaster-fastseal-case-sealer'],
+    machines: ['sensiweigh-pro-multihead-weigher', 'sensiweigh-linear-net-weigher', 'fastpack-intermittent-motion-vffs', 'rapidbagger-sideload', 'triservo-33000-3sp-flow-wrapper', 'triservo-63000-3sp-flow-wrapper', 'reciprocating-jaw-flow-wrapper', 'labelease-combo-fbcl-front-back-labeler', 'labelease-tbl-top-bottom-labeler', 'cartomate-h-horizontal-cartoner', 'casemaster-velocity-prime-case-erector', 'casemaster-fastseal-case-sealer'],
     typicalLine: ['sensiweigh-pro-multihead-weigher', 'fastpack-intermittent-motion-vffs', 'casemaster-velocity-prime-case-erector', 'casemaster-fastseal-case-sealer'],
     packages: ['pillow-bag', 'flow-wrap', 'carton', 'case'],
     faqs: [

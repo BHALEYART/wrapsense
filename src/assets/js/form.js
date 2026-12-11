@@ -59,7 +59,7 @@
   function currentType() { var r = form.querySelector('input[name="type"]:checked'); return r ? r.value : ''; }
   function syncType() {
     var t = currentType();
-    var needProduct = detailsOn() && ['new-machine', 'line', 'custom', 'film'].indexOf(t) > -1;
+    var needProduct = detailsOn() && ['new-machine', 'line', 'custom'].indexOf(t) > -1;
     product.required = needProduct;
     product.setAttribute('aria-required', String(needProduct));
     form.querySelector('[data-req-mark]').hidden = !needProduct;

@@ -22,7 +22,7 @@ const label = (v) => NAME[v] || v;
 const PRODUCT = Object.fromEntries(products.map((p) => [p.slug, { name: p.fullName, url: `/machines/${p.category}/${p.slug}/` }]));
 const MAX = { short: 200, long: 4000 };
 const LABELS = {
-  type: { 'new-machine': 'A packaging machine', line: 'A complete packaging line', custom: 'A custom machine', service: 'Service, parts or support', film: 'Packaging film', financing: 'Equipment financing' },
+  type: { 'new-machine': 'A packaging machine', line: 'A complete packaging line', custom: 'A custom machine', service: 'Service, parts or support', financing: 'Equipment financing' },
   timeline: { asap: 'As soon as possible', '1-3': '1–3 months', '3-6': '3–6 months', '6+': '6+ months', research: 'Just researching' },
 };
 

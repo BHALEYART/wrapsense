@@ -78,7 +78,7 @@ const emit = (urlPath, htmlStr, { priority = 0.6, sitemap = true, lastmod = null
 emit('/', homePage(), { priority: 1.0 });
 emit('/machines/', machinesPage(), { priority: 0.9 });
 emit('/machine-finder/', finderPage(), { priority: 0.9 });
-for (const c of categories) emit(categoryUrl(c), categoryPage(c), { priority: 0.85 });
+for (const c of categories.filter((x) => !x.hidden)) emit(categoryUrl(c), categoryPage(c), { priority: 0.85 });
 for (const p of products) emit(productUrl(p), productPage(p), { priority: 0.8 });
 emit('/industries/', industriesPage(), { priority: 0.7 });
 for (const i of industries) emit(`/industries/${i.slug}/`, industryPage(i), { priority: 0.7 });
