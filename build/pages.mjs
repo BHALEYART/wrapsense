@@ -33,6 +33,21 @@ function packageTypes(ids, { id, lead, madeBy } = {}) {
 </section>`;
 }
 
+// "Complete the line" lead on category pages: "Machines commonly paired with <label>".
+const PAIR_LABEL = {
+  'vertical-form-fill-seal': 'VFFS bagging Machines',
+  'stick-pack-sachet-machines': 'stick pack & sachet Machines',
+  'premade-pouch-machines': 'premade pouch Machines',
+  'flow-wrappers': 'flow wrapping Machines',
+  'weighing-filling': 'weighing & filling Machines',
+  'metal-detectors-checkweighers': 'inspection Machines',
+  'labeling-machines': 'labeling Machines',
+  'capping-auxiliary': 'capping & inserting Machines',
+  'cartoning-machines': 'cartoning Machines',
+  'case-erectors-sealers': 'case erecting & sealing Machines',
+  'case-packing': 'case packing Machines',
+  'conveyors-elevators': 'conveying Machines',
+};
 // Machines commonly paired with each category, for "complete your line" sections.
 const PAIRS = {
   'vertical-form-fill-seal': ['sensiweigh-pro-multihead-weigher', 'exactdose-auger-filler', 'bucket-elevator-conveyor', 'take-away-exit-conveyor', 'food-metal-detector', 'pickn-pack-casepacker-3'],
@@ -281,7 +296,7 @@ ${(() => {
 ${pairs.length ? html`<section class="section" aria-labelledby="pairs-title">
   <div class="container">
     <h2 id="pairs-title" class="section-title">Complete the line</h2>
-    <p class="section-lead">Machines commonly paired with ${esc(c.short)}.</p>
+    <p class="section-lead">Machines commonly paired with ${esc(PAIR_LABEL[c.slug] || `${c.short} Machines`)}.</p>
     <ul class="grid grid--products" role="list">${pairs.map((p) => `<li>${productCard(p)}</li>`)}</ul>
   </div>
 </section>` : ''}
