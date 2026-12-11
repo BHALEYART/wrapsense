@@ -8,7 +8,6 @@ import {
   catBySlug, productUrl, categoryUrl, productsIn, categoryImage, accentStyle, speedLabel,
   productCard, categoryCard, wheel, lineDiagram, specTable, modelsTable, ctaBand, quickForm, quickContact,
 } from './components.mjs';
-import { relatedGuides, postsFor, homeGuides } from './blog.mjs';
 import { caseStrip, casesFor, homeCases } from './case-studies.mjs';
 
 const bySlug = Object.fromEntries(products.map((p) => [p.slug, p]));
@@ -113,9 +112,7 @@ ${familyShowcase()}
 
 
 ${homeCases()}
-
-
-${homeGuides()}`;
+`;
   return layout({
     path: '/',
     ogImage: '/assets/img/og/home.jpg',
@@ -259,7 +256,6 @@ ${pairs.length ? html`<section class="section" aria-labelledby="pairs-title">
 </section>` : ''}
 
 ${caseStrip(casesFor({ category: c.slug }), { title: 'Case studies' })}
-${relatedGuides(postsFor({ category: c.slug }), { title: `${c.short.charAt(0).toUpperCase() + c.short.slice(1)}: guides & answers` })}
 
 ${related.length ? html`<section class="section section--tight" aria-labelledby="rel-title"><div class="container">
   <h2 id="rel-title" class="h3">Related categories</h2>
@@ -424,7 +420,6 @@ ${pairs.length ? html`<section class="section section--alt" id="line" aria-label
 </section>` : ''}
 
 ${caseStrip(casesFor({ product: p.slug }), { title: 'Seen on a real line' })}
-${relatedGuides(postsFor({ product: p.slug }), { title: 'Guides & answers' })}
 
 ${financeContact(p)}
 
@@ -599,7 +594,6 @@ export function industryPage(i) {
   const lc = i.name.toLowerCase();
   const genericNote = { dose: 'Accurate dosing and steady product flow set the pace for the whole line.', pack: 'The core of the line — the machine that forms, fills and seals your package.', inspect: 'Catch contamination and off-weight packs before they leave your facility.', finish: 'Finish containers with caps, labels and inserts.', end: 'Carton, case, seal and palletize finished goods.', specialty: 'Processing equipment and the packaging materials that run on your machines.' };
   const line = i.typicalLine.map((s) => bySlug[s]);
-  const guides = postsFor({ industry: i.slug });
   const others = industries.filter((x) => x.slug !== i.slug);
   const body = html`
 <section class="ind-hero"><div class="container ind-hero__inner">
@@ -667,7 +661,6 @@ ${groups.map((g, n) => html`<section class="section ind-stage${n % 2 ? ' section
 </div></section>
 
 ${caseStrip(casesFor({ industry: i.slug }), { title: `${i.name} case studies` })}
-${relatedGuides(guides, { title: `${i.name} guides & answers` })}
 
 <section class="section section--tight" aria-labelledby="oi-title"><div class="container">
   <h2 id="oi-title" class="h3">Other industries</h2>
