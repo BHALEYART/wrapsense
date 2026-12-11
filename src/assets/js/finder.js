@@ -1,4 +1,4 @@
-/* WrapSense Machine Finder: radial product-type wheel + 4-step guided match. */
+/* WrapSense Machine Finder: 3-step guided match (package → output → add-ons) + results. */
 (function () {
   'use strict';
   var d = document;
@@ -83,37 +83,17 @@
   var status = finder.querySelector('[data-finder-status]');
   var progress = finder.querySelectorAll('[data-progress]');
   var current = 1;
+  // Product type isn't asked any more; an industry page can still pass ?form= as context (weigher suggestion).
+  var FORM0 = (function () { var f = new URLSearchParams(location.search).get('form'); return f && FORMS[f] ? f : ''; })();
 
   var state = function () {
     var g = function (n) { var el = finder.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ''; };
-    return { form: g('form'), pkg: g('pkg'), speed: g('speed'), add: [].map.call(finder.querySelectorAll('input[name="add"]:checked'), function (i) { return i.value; }) };
+    return { form: FORM0, pkg: g('pkg'), speed: g('speed'), add: [].map.call(finder.querySelectorAll('input[name="add"]:checked'), function (i) { return i.value; }) };
   };
   var setVal = function (name, val) {
     var el = finder.querySelector('input[name="' + name + '"][value="' + (window.CSS && CSS.escape ? CSS.escape(val) : val) + '"]');
     if (el) el.checked = true;
   };
-
-  function availablePackages(form) {
-    var set = {};
-    PRODUCTS.forEach(function (p) {
-      if (p.role !== 'primary') return;
-      if (p.forms.indexOf(form) > -1) p.packages.forEach(function (k) { set[k] = 1; });
-    });
-    if (form === 'cases') { set.carton = set['case'] = set.pallet = 1; }
-    if (form === 'container') { set.container = set.carton = 1; }
-    return set;
-  }
-
-  function filterPackages() {
-    var s = state(), avail = availablePackages(s.form);
-    finder.querySelectorAll('[data-pkg]').forEach(function (opt) {
-      var ok = !s.form || avail[opt.getAttribute('data-pkg')];
-      opt.classList.toggle('is-dim', !ok);
-      var input = opt.querySelector('input');
-      input.disabled = !ok;
-      if (!ok && input.checked) input.checked = false;
-    });
-  }
 
   function stepError(n, msg) {
     var step = steps[n - 1], el = step.querySelector('.fstep__error');
@@ -125,7 +105,7 @@
     opts = opts || {};
     current = n;
     steps.forEach(function (s, i) { s.classList.toggle('is-current', i + 1 === n); });
-    results.hidden = n !== 5;
+    results.hidden = n !== 4;
     progress.forEach(function (li, i) {
       li.classList.toggle('is-done', i + 1 < n);
       li.classList.toggle('is-current', i + 1 === n);
@@ -133,15 +113,14 @@
     });
     var backBtn = steps[n - 1] && steps[n - 1].querySelector('[data-back]');
     if (backBtn) backBtn.hidden = n === 1;
-    if (n === 2) filterPackages();
-    if (n === 5) renderResults();
+    if (n === 4) renderResults();
     if (!opts.silent) {
-      var target = n === 5 ? results : steps[n - 1];
+      var target = n === 4 ? results : steps[n - 1];
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
       var top = finder.getBoundingClientRect().top + window.scrollY - 110;
-      if (window.scrollY > top || n === 5) window.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      status.textContent = n === 5 ? 'Showing your machine matches.' : 'Step ' + n + ' of 4';
+      if (window.scrollY > top || n === 4) window.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      status.textContent = n === 4 ? 'Showing your machine matches.' : 'Step ' + n + ' of 3';
     }
     if (!opts.noHistory) pushUrl(n);
   }
@@ -149,19 +128,18 @@
   function pushUrl(n) {
     var s = state(), q = new URLSearchParams();
     if (s.form) q.set('form', s.form);
-    if (s.pkg && n > 2) q.set('pkg', s.pkg);
-    if (s.speed && n > 3) q.set('speed', s.speed);
-    if (s.add.length && n > 4) q.set('add', s.add.join(','));
-    if (n === 5) q.set('done', '1');
+    if (s.pkg && n > 1) q.set('pkg', s.pkg);
+    if (s.speed && n > 2) q.set('speed', s.speed);
+    if (s.add.length && n > 3) q.set('add', s.add.join(','));
+    if (n === 4) q.set('done', '1');
     q.set('step', String(n));
     history.pushState({ step: n }, '', location.pathname + '?' + q.toString());
   }
 
   function required(n) {
     var s = state();
-    if (n === 1 && !s.form) return 'Choose what you’re packaging to continue.';
-    if (n === 2 && !s.pkg) return 'Choose a package format to continue.';
-    if (n === 3 && !s.speed) return 'Choose a target output (or “Not sure yet”) to continue.';
+    if (n === 1 && !s.pkg) return 'Choose a package format to continue.';
+    if (n === 2 && !s.speed) return 'Choose a target output (or “Not sure yet”) to continue.';
     return '';
   }
 
@@ -169,7 +147,7 @@
     var err = required(current);
     stepError(current, err);
     if (err) { var first = steps[current - 1].querySelector('input:not(:disabled)'); if (first) first.focus(); return; }
-    if (current === 1 && window.WS) WS.track('finder_start', { form: state().form, from: 'finder' });
+    if (current === 1 && window.WS) WS.track('finder_start', { pkg: state().pkg, from: 'finder' });
     show(current + 1);
   }
 
@@ -178,13 +156,12 @@
     else if (e.target.closest('[data-back]')) { e.preventDefault(); show(Math.max(1, current - 1)); }
     else if (e.target.closest('[data-restart]')) {
       finder.querySelectorAll('input').forEach(function (i) { i.checked = false; });
-      d.querySelectorAll('[data-wheel]').forEach(syncWheel);
       show(1);
     } else if (e.target.closest('[data-goto]')) { show(+e.target.closest('[data-goto]').getAttribute('data-goto')); }
     else {
       // mouse/touch selection on single-choice steps advances automatically
       var label = e.target.closest('.wheel__label, .opt__card');
-      if (label && e.detail > 0 && current < 4) {
+      if (label && e.detail > 0 && current < 3) {
         setTimeout(function () { if (!required(current)) { stepError(current, ''); show(current + 1); } }, 320);
       }
     }
@@ -206,8 +183,7 @@
   function primaryMatches(s) {
     var band = BANDS[s.speed];
     var list = PRODUCTS.filter(function (p) {
-      if (p.role !== 'primary' || p.packages.indexOf(s.pkg) === -1) return false;
-      return p.forms.indexOf(s.form) > -1 || p.stageRole === 'end' || p.stageRole === 'finish';
+      return p.role === 'primary' && p.packages.indexOf(s.pkg) > -1;
     });
     return rank(list, band);
   }
@@ -221,8 +197,8 @@
         // an add-on lists either specific products or whole categories
         var inPool = a.products && a.products.length ? a.products.indexOf(p.slug) > -1 : a.categories.indexOf(p.category) > -1;
         if (!inPool) return false;
-        if (END_ADDONS[id]) return true;
-        return p.forms.indexOf(s.form) > -1 || (s.form === 'container' && p.forms.indexOf('container') > -1);
+        if (END_ADDONS[id] || !s.form) return true;
+        return p.forms.indexOf(s.form) > -1;
       });
       var picks = rank(pool, band).slice(0, 2).map(function (r) { return r.p; });
       out.push({ addon: a, picks: picks });
@@ -254,20 +230,19 @@
     var ranked = primaryMatches(s);
     var top = ranked[0] && ranked[0].p;
     var alts = ranked.slice(1, 4).map(function (r) { return r.p; });
-    var summary = [FORMS[s.form] && FORMS[s.form].name, PKGS[s.pkg] && PKGS[s.pkg].name, BANDS[s.speed] && BANDS[s.speed].name].filter(Boolean);
+    var summary = [PKGS[s.pkg] && PKGS[s.pkg].name, BANDS[s.speed] && BANDS[s.speed].name].filter(Boolean);
 
     finder.querySelector('[data-summary]').innerHTML =
-      [[1, 'Product', FORMS[s.form]], [2, 'Package', PKGS[s.pkg]], [3, 'Output', BANDS[s.speed]]].map(function (x) {
+      [[1, 'Package', PKGS[s.pkg]], [2, 'Output', BANDS[s.speed]]].map(function (x) {
         return x[2] ? '<button type="button" data-goto="' + x[0] + '"><span class="visually-hidden">Change </span>' + x[1] + ': <b>' + esc(x[2].name) + '</b> ' + ICON('back', 'icon visually-hidden') + '</button>' : '';
-      }).join('') + (s.add.length ? '<button type="button" data-goto="4"><span class="visually-hidden">Change </span>Add-ons: <b>' + s.add.length + '</b></button>' : '');
+      }).join('') + (s.add.length ? '<button type="button" data-goto="3"><span class="visually-hidden">Change </span>Add-ons: <b>' + s.add.length + '</b></button>' : '');
 
     var primaryEl = finder.querySelector('[data-primary]');
     if (!top) {
-      primaryEl.innerHTML = '<div class="results__empty"><h3 class="h3">Let’s talk about a custom setup</h3><p>We don’t have a standard machine for <b>' + esc(summary[0]) + '</b> in a <b>' + esc(summary[1]) + '</b> — but we modify and build machines for applications like yours. Send us your details and we’ll recommend an approach.</p><button type="button" class="btn btn--text" data-goto="2">' + ICON('back') + ' Try a different package</button></div>';
+      primaryEl.innerHTML = '<div class="results__empty"><h3 class="h3">Let’s talk about a custom setup</h3><p>We don’t have a standard machine for <b>' + esc(summary[0]) + '</b> packages — but we modify and build machines for applications like yours. Send us your details and we’ll recommend an approach.</p><button type="button" class="btn btn--text" data-goto="1">' + ICON('back') + ' Try a different package</button></div>';
     } else {
       var fit = ranked[0].ok;
       var why = [
-        FORMS[s.form] ? 'Handles ' + FORMS[s.form].name.toLowerCase() : null,
         PKGS[s.pkg] ? 'Makes ' + PKGS[s.pkg].name.toLowerCase() + ' packages' : null,
         top.speedLabel ? (fit ? 'Output fits your target: ' : 'Closest output to your target: ') + top.speedLabel : null,
       ].filter(Boolean);
@@ -298,7 +273,7 @@
     });
     finder.querySelector('[data-line]').innerHTML = cols.length > 1
       ? '<h3 class="results__line-title">Your line</h3><ol class="build-line" role="list">' + cols.join('') + '</ol>'
-      : (top ? '<p class="fine">Want to automate more of your line? <button type="button" class="btn btn--text" data-goto="4">Add weighing, inspection, cartoning or casing</button></p>' : '');
+      : (top ? '<p class="fine">Want to automate more of your line? <button type="button" class="btn btn--text" data-goto="3">Add weighing, inspection, cartoning or casing</button></p>' : '');
 
     // hand-off to the quote form
     var slugs = [];
@@ -315,14 +290,12 @@
 
   /* ───────── init from URL ───────── */
   var q = new URLSearchParams(location.search);
-  ['form', 'pkg', 'speed'].forEach(function (k) { if (q.get(k)) setVal(k, q.get(k)); });
+  ['pkg', 'speed'].forEach(function (k) { if (q.get(k)) setVal(k, q.get(k)); });
   (q.get('add') || '').split(',').forEach(function (a) { if (a) setVal('add', a); });
-  d.querySelectorAll('[data-wheel]').forEach(syncWheel);
-  filterPackages();
   var s0 = state();
-  var start = q.get('done') && s0.form && s0.pkg && s0.speed ? 5 : !s0.form ? 1 : !s0.pkg ? 2 : !s0.speed ? 3 : 4;
+  var start = q.get('done') && s0.pkg && s0.speed ? 4 : !s0.pkg ? 1 : !s0.speed ? 2 : 3;
   if (q.get('step')) start = Math.min(start, +q.get('step') || start);
   history.replaceState({ step: start }, '', location.href);
   show(start, { silent: start === 1, noHistory: true });
-  if (start > 1) { var t = start === 5 ? results : steps[start - 1]; t.setAttribute('tabindex', '-1'); }
+  if (start > 1) { var t = start === 4 ? results : steps[start - 1]; t.setAttribute('tabindex', '-1'); }
 })();

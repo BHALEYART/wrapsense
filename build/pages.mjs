@@ -511,12 +511,12 @@ export function finderData() {
 export function finderPage() {
   const bc = breadcrumbs([['Home', '/'], ['Machine Finder', '/machine-finder/']]);
   const step = (n, title, hint, inner, { multi = false } = {}) => html`<fieldset class="fstep" data-step="${n}" id="step-${n}">
-    <legend class="fstep__legend"><span class="fstep__n">Step ${n} of 4</span><span class="fstep__q">${title}</span></legend>
+    <legend class="fstep__legend"><span class="fstep__n">Step ${n} of 3</span><span class="fstep__q">${title}</span></legend>
     ${hint ? `<p class="fstep__hint">${hint}</p>` : ''}
     ${inner}
     <div class="fstep__nav">
       <button type="button" class="btn btn--text" data-back>${icon('back')} Back</button>
-      <button type="button" class="btn btn--primary" data-next>${n === 4 ? 'See my matches' : 'Next'} ${icon('arrow')}</button>
+      <button type="button" class="btn btn--primary" data-next>${n === 3 ? 'See my matches' : 'Next'} ${icon('arrow')}</button>
     </div>
   </fieldset>`;
 
@@ -525,7 +525,7 @@ export function finderPage() {
   <div class="container">
     ${bc.html}
     <h1 class="page-hero__title">Machine Finder</h1>
-    <p class="page-hero__lead">Four quick questions about your product and package. We’ll match you with machines — and show you how to build out the rest of your line.</p>
+    <p class="page-hero__lead">Three quick questions about your package and output. We’ll match you with machines — and show you how to build out the rest of your line.</p>
   </div>
 </section>
 <section class="section section--tight finder-section">
@@ -533,32 +533,25 @@ export function finderPage() {
     <noscript><p class="notice">The Machine Finder needs JavaScript. You can still <a href="/machines/">browse all machines</a> or <a href="/contact/">tell us about your product</a> and we’ll recommend a machine.</p></noscript>
     <form class="finder" data-finder action="/contact/" method="get" novalidate>
       <ol class="finder__progress" role="list" aria-label="Progress">
-        ${['Product', 'Package', 'Output', 'Add-ons', 'Matches'].map((t, i) => `<li data-progress="${i + 1}"><span class="finder__dot" aria-hidden="true">${i + 1}</span><span>${t}</span></li>`)}
+        ${['Package', 'Output', 'Add-ons', 'Matches'].map((t, i) => `<li data-progress="${i + 1}"><span class="finder__dot" aria-hidden="true">${i === 3 ? icon('check') : i + 1}</span><span>${t}</span></li>`)}
       </ol>
       <p class="visually-hidden" role="status" aria-live="polite" data-finder-status></p>
 
-      <div class="fstep" data-step="1" id="step-1">
-        ${wheel({ id: 'finder-wheel', legendTag: 'h2' })}
-        <div class="fstep__nav fstep__nav--center">
-          <button type="button" class="btn btn--primary" data-next>Next ${icon('arrow')}</button>
-        </div>
-      </div>
-
-      ${step(2, 'What package do you want to make?', 'Showing formats that suit your product. Not sure? Pick the closest.', html`<div class="opt-grid opt-grid--pkg" data-pkg-options>
+      ${step(1, 'What package do you want to make?', 'Not sure? Pick the closest format.', html`<div class="opt-grid opt-grid--pkg" data-pkg-options>
         ${packages.map((P) => { const C = catBySlug[P.category]; return html`<div class="opt" data-pkg="${P.id}">
           <input class="visually-hidden" type="radio" name="pkg" id="pkg-${P.id}" value="${P.id}">
           <label for="pkg-${P.id}" class="opt__card opt__card--pkg" style="${accentStyle(C)}">${P.image ? `<span class="opt__img">${imgTag(P.image, '')}</span>` : `<span class="opt__img opt__img--icon">${icon('container', 'opt__icon')}</span>`}<span class="opt__name">${esc(P.name)}</span><span class="opt__note">${esc(P.note)}</span><span class="opt__made"><span class="opt__dot" aria-hidden="true"></span>Made on: ${esc(C.short)}</span></label>
         </div>`; })}
       </div>`)}
 
-      ${step(3, 'How many packages per minute do you need?', 'A rough target is fine — it helps us size the machine.', html`<div class="opt-grid opt-grid--speed">
+      ${step(2, 'How many packages per minute do you need?', 'A rough target is fine — it helps us size the machine.', html`<div class="opt-grid opt-grid--speed">
         ${speedBands.map((s) => html`<div class="opt">
           <input class="visually-hidden" type="radio" name="speed" id="speed-${s.id}" value="${s.id}">
           <label for="speed-${s.id}" class="opt__card opt__card--text"><span class="opt__name">${esc(s.name)}</span><span class="opt__note">${esc(s.note)}</span></label>
         </div>`)}
       </div>`)}
 
-      ${step(4, 'What else would you like to automate?', 'Optional — choose any that apply and we’ll suggest machines to complete your line.', html`<div class="opt-grid opt-grid--addons">
+      ${step(3, 'What else would you like to automate?', 'Optional — choose any that apply and we’ll suggest machines to complete your line.', html`<div class="opt-grid opt-grid--addons">
         ${addons.map((a) => html`<div class="opt">
           <input class="visually-hidden" type="checkbox" name="add" id="add-${a.id}" value="${a.id}">
           <label for="add-${a.id}" class="opt__card opt__card--check">${icon('check', 'opt__tick')}<span class="opt__name">${esc(a.name)}</span></label>
@@ -569,7 +562,7 @@ export function finderPage() {
         <div class="results__head">
           <div>
             <p class="eyebrow">Your matches</p>
-            <h2 id="results-title" class="section-title">Machines that fit your product</h2>
+            <h2 id="results-title" class="section-title">Machines that fit your package</h2>
             <p class="results__summary" data-summary></p>
           </div>
           <button type="button" class="btn btn--text" data-restart>${icon('restart')} Start over</button>
@@ -591,7 +584,7 @@ export function finderPage() {
   return layout({
     path: '/machine-finder/',
     title: 'Machine Finder: Match a Machine to Your Product',
-    description: 'Answer four quick questions about your product, package and output to find the right WrapSense packaging machine — and the equipment to complete your line.',
+    description: 'Answer three quick questions about your package, output and line to find the right WrapSense packaging machine — and the equipment to complete your line.',
     body,
     scripts: ['finder.js'],
     jsonld: [bc.ld],

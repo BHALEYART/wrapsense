@@ -110,7 +110,7 @@ function megaMenu() {
         <a class="btn btn--navy btn--lg mega__all" href="/machines/" data-track="nav_all_machines">Browse all machines ${icon('arrow')}</a>
         <aside class="mega__cta">
           <p class="mega__cta-title">Not sure which machine you need?</p>
-          <p>Answer four quick questions and we’ll match you with machines for your product, package and output.</p>
+          <p>Answer three quick questions and we’ll match you with machines for your package and output.</p>
           <a class="btn btn--primary" href="/machine-finder/" data-track="nav_finder">Find your machine ${icon('arrow')}</a>
         </aside>
       </div>
