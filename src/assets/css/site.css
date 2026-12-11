@@ -1397,3 +1397,10 @@ body.search-open { overflow: hidden; }
 @media (max-width: 460px) { .foot-form__row { grid-template-columns: 1fr; } }
 .footer-cta .foot-form .form-alert a { color: inherit; }
 .footer-cta__hl { color: var(--brand-2); }
+
+/* ───── home: Machine Finder band ───── */
+.finder-band { background: linear-gradient(100deg, #0e1e3c 0%, #15295a 45%, #1e4fa0 100%); color: #fff; padding-block: clamp(2.5rem, 5vw, 3.75rem); }
+.finder-band__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; }
+.finder-band__title { color: #fff; margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.6rem); text-transform: uppercase; }
+.finder-band__title span { color: var(--brand-2); }
+@media (max-width: 699px) { .finder-band__inner { flex-direction: column; align-items: flex-start; } .finder-band__title span { display: block; } }

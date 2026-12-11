@@ -106,6 +106,13 @@ export function homePage() {
 
 ${familyShowcase()}
 
+<section class="finder-band" aria-labelledby="finder-band-title">
+  <div class="container finder-band__inner">
+    <h2 id="finder-band-title" class="finder-band__title">Unsure what you need? <span>Use the Machine Finder.</span></h2>
+    <a class="btn btn--white btn--lg" href="/machine-finder/" data-track="home_finder_band">Machine Finder ${icon('arrow')}</a>
+  </div>
+</section>
+
 
 
 
