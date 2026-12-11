@@ -112,7 +112,7 @@ export function homePage() {
       <p class="hero__lead">${esc(hero.lead)}</p>
       <ul class="hero__values" role="list" aria-label="Our values">${site.values.map((v) => `<li>${icon('check')}${esc(v)}</li>`)}</ul>
       <div class="hero__actions hero__cta">
-        <a class="btn btn--primary btn--lg" href="/machine-finder/" data-track="hero_finder">Machine Finder ${icon('arrow')}</a>
+        <a class="btn btn--primary btn--lg" href="/contact/" data-track="hero_contact">Contact us or request a quote ${icon('arrow')}</a>
       </div>
     </div>
   </div>
