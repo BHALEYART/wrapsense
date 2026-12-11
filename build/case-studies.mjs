@@ -4,7 +4,7 @@ import { site } from '../src/data/site.mjs';
 import { products } from '../src/data/products.mjs';
 import { industries } from '../src/data/industries.mjs';
 import { visibleCaseStudies } from '../src/data/case-studies.mjs';
-import { productCard, callBtn } from './components.mjs';
+import { productCard } from './components.mjs';
 import { renderMarkdown, postsFor, relatedGuides } from './blog.mjs';
 
 const P = Object.fromEntries(products.map((p) => [p.slug, p]));
@@ -121,8 +121,7 @@ ${draftBanner(c)}
       <div class="aside-cta">
         <p class="aside-cta__title">Want a similar line?</p>
         <p>We’ll spec it for your product — and test your samples first.</p>
-        ${callBtn('case_aside', { cls: 'btn--primary btn--sm' })}
-        <a class="aside-cta__alt" href="/contact/?industry=${ind.slug}&amp;interest=${c.products.join(',')}" data-track="case_quote">Or quote this line online ${icon('arrow')}</a>
+        <a class="btn btn--primary btn--sm" href="/contact/?industry=${ind.slug}&amp;interest=${c.products.join(',')}" data-track="case_quote">Quote this line ${icon('arrow')}</a>
       </div>
     </aside>
   </div>

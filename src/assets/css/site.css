@@ -1309,7 +1309,6 @@ body.search-open { overflow: hidden; }
 @media print { .call-bar { display: none !important; } }
 .btn--call .btn__stack, .site-nav__ctas .btn { white-space: nowrap; }
 @media (min-width: 1081px) and (max-width: 1380px) { .site-nav { gap: .6rem; } .site-nav__list .site-nav__link { padding-inline: .55rem; } .brand img { width: 196px; } }
-@media (min-width: 1081px) and (max-width: 1240px) { .site-nav__cta { display: none; } }
 @media (min-width: 1081px) { .site-header__inner { gap: 1rem; } .site-nav__ctas { gap: .4rem; } .site-nav__call { padding-inline: .95rem 1.1rem; } }
 @media (min-width: 1081px) and (max-width: 1180px) { .site-nav__list .site-nav__link { padding-inline: .42rem; font-size: .92rem; } .brand img { width: 176px; } }
 

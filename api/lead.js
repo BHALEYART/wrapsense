@@ -181,7 +181,7 @@ export default async function handler(req, res) {
     if (wantsJson) return res.status(status).json(body);
     if (status === 200) { res.statusCode = 303; res.setHeader('Location', '/thank-you/'); return res.end(); }
     res.status(status).setHeader('Content-Type', 'text/html; charset=utf-8');
-    return res.end(`<!doctype html><meta charset="utf-8"><title>Request not sent</title><p>${escHtml(body.error || 'Something went wrong.')}</p><p>Please go back and try again, or call 301-200-0048 / email sales@wrapsensepackaging.com.</p>`);
+    return res.end(`<!doctype html><meta charset="utf-8"><title>Request not sent</title><p>${escHtml(body.error || 'Something went wrong.')}</p><p>Please go back and try again, or email sales@wrapsensepackaging.com.</p>`);
   };
 
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return reply(405, { error: 'Method not allowed.' }); }

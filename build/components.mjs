@@ -123,21 +123,12 @@ export function modelsTable(p) {
   </table></div>`;
 }
 
-/** Primary "call for a consult" button: states the action and shows the number. `where` tags analytics. */
-export function callBtn(where, { cls = 'btn--primary', label = 'Call for a consult' } = {}) {
-  const text = label
-    ? `<span class="btn__stack"><span class="btn__label">${esc(label)}</span><span class="btn__num">${esc(site.phone)}</span></span>`
-    : `<span class="btn__num">${esc(site.phone)}</span>`; // number only (header)
-  return `<a class="btn btn--call ${cls}" href="${site.phoneHref}" data-track="phone_click" data-cta="${where}"${label ? '' : ` aria-label="Call WrapSense at ${esc(site.phone)}"`}>${icon('phone')}${text}</a>`;
-}
-
 export function ctaBand({ title = 'Talk to a packaging specialist', text = 'Tell us about your product and we’ll recommend the right machine — or set up a test run with your samples.', interest = '', financing = true } = {}) {
   return html`<section class="cta-band" aria-labelledby="cta-band-title">
     <div class="container cta-band__inner">
-      <div><h2 id="cta-band-title" class="cta-band__title">${esc(title)}</h2><p>${esc(text)}</p><p class="cta-band__call-note">${icon('phone')}<span>Call for a consult and custom quote. A specialist can help you narrow down the right machine for your product, output and budget.</span></p>${financing ? `<p class="cta-band__fin">${icon('gauge')}<span><strong>Financing available.</strong> <a href="/financing/#calculator" data-track="cta_band_financing">Estimate your monthly payment and payback</a></span></p>` : ''}</div>
+      <div><h2 id="cta-band-title" class="cta-band__title">${esc(title)}</h2><p>${esc(text)}</p>${financing ? `<p class="cta-band__fin">${icon('gauge')}<span><strong>Financing available.</strong> <a href="/financing/#calculator" data-track="cta_band_financing">Estimate your monthly payment and payback</a></span></p>` : ''}</div>
       <div class="cta-band__actions">
-        ${callBtn('cta_band')}
-        <a class="btn btn--outline" href="/contact/${interest ? `?interest=${encodeURIComponent(interest)}` : ''}" data-track="cta_band_quote">Request a quote online ${icon('arrow')}</a>
+        <a class="btn btn--primary" href="/contact/${interest ? `?interest=${encodeURIComponent(interest)}` : ''}" data-track="cta_band_quote">Request a quote ${icon('arrow')}</a>
         <a class="cta-band__alt" href="/machine-finder/" data-track="cta_band_finder">Or use the Machine Finder ${icon('arrow')}</a>
       </div>
     </div>
@@ -188,7 +179,6 @@ export function quickContact({ eyebrow, title, text, form }) {
     <p class="eyebrow">${esc(eyebrow)}</p>
     <h2 id="qc-title" class="section-title">${esc(title)}</h2>
     <p class="section-lead">${esc(text)}</p>
-    <p class="quick-contact__call">${icon('phone')}<span>Prefer to talk? Call <a href="${site.phoneHref}" data-track="phone_click" data-cta="quick_contact">${esc(site.phone)}</a></span></p>
   </div>
   ${quickForm(form)}
 </div></section>`;

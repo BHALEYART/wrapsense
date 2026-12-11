@@ -6,7 +6,7 @@ import { products } from '../src/data/products.mjs';
 import { industries } from '../src/data/industries.mjs';
 import {
   catBySlug, productUrl, categoryUrl, productsIn, categoryImage, accentStyle, speedLabel,
-  productCard, categoryCard, wheel, lineDiagram, specTable, modelsTable, ctaBand, callBtn, quickForm, quickContact,
+  productCard, categoryCard, wheel, lineDiagram, specTable, modelsTable, ctaBand, quickForm, quickContact,
 } from './components.mjs';
 import { relatedGuides, postsFor, homeGuides } from './blog.mjs';
 import { caseStrip, casesFor, homeCases } from './case-studies.mjs';
@@ -249,7 +249,7 @@ export function categoryPage(c) {
       <h1 class="cat-hero__title">${esc(c.name)}</h1>
       <p class="cat-hero__lead">${esc(c.intro)}</p>
       <div class="cat-hero__actions">
-        ${callBtn('category_hero', { cls: 'btn--light' })}
+        <a class="btn btn--light" href="/contact/?category=${c.slug}" data-track="category_quote">Request a quote ${icon('arrow')}</a>
         <a class="btn btn--ghost-light" href="#models">Compare ${list.length} ${list.length === 1 ? 'machine' : 'machines'}</a>
       </div>
     </div>
@@ -360,8 +360,7 @@ export function productPage(p) {
       <p>${esc(p.summary)}</p>
       ${keyFacts.length ? html`<dl class="facts">${keyFacts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)}</dl>` : ''}
       <div class="product-hero__actions">
-        ${callBtn('product_hero', { label: 'Call for a consult & quote' })}
-        <a class="btn btn--outline" href="/contact/?interest=${p.slug}" data-track="product_quote" data-product="${p.slug}">Request a quote online ${icon('arrow')}</a>
+        <a class="btn btn--primary" href="/contact/?interest=${p.slug}" data-track="product_quote" data-product="${p.slug}">Request a quote ${icon('arrow')}</a>
       </div>
       <ul class="product-hero__links" role="list">
         <li><a href="/contact/?interest=${p.slug}&amp;samples=yes" data-track="product_test" data-product="${p.slug}">${icon('flask')} Test my product</a></li>
@@ -402,8 +401,7 @@ export function productPage(p) {
       <p>Bag sizes, fill ranges and the right model depend on your product. Tell us what you’re packaging and we’ll send the full specifications with your quote${p.note ? ' — additional sizes are available' : ''}.</p>
     </div>
     <div class="spec-cta__actions">
-      ${callBtn('product_specs', { label: 'Call for specs & a quote' })}
-      <a class="btn btn--outline" href="/contact/?interest=${p.slug}" data-track="product_specs" data-product="${p.slug}">Email me the specs ${icon('arrow')}</a>
+      <a class="btn btn--primary" href="/contact/?interest=${p.slug}" data-track="product_specs" data-product="${p.slug}">Get specs &amp; a quote ${icon('arrow')}</a>
     </div>
   </div>
 </section>
@@ -426,7 +424,7 @@ export function productPage(p) {
           <li><strong>Test with your samples</strong> — we can run your product and packaging before you commit.</li>
           <li><strong>Quote, build &amp; install</strong> — we deliver, install and train your team.</li>
         </ol>
-        <div class="btn-row">${callBtn('product_buying')}<a class="btn btn--outline" href="/contact/?interest=${p.slug}" data-track="product_quote_lower" data-product="${p.slug}">Start online ${icon('arrow')}</a></div>
+        <a class="btn btn--primary" href="/contact/?interest=${p.slug}" data-track="product_quote_lower" data-product="${p.slug}">Start with a quote ${icon('arrow')}</a>
       </div>
     </div>` : ''}
   </div>
@@ -625,8 +623,8 @@ export function industryPage(i) {
     <p class="ind-hero__lead">${esc(i.intro)}</p>
     <p>${esc(i.intro2)}</p>
     <div class="hero__actions">
-      ${callBtn('industry_hero', { cls: 'btn--light' })}
-      <a class="btn btn--ghost-light" href="/machine-finder/?form=${INDUSTRY_FORM[i.slug]}" data-track="industry_finder">Find my machine ${icon('arrow')}</a>
+      <a class="btn btn--light" href="/machine-finder/?form=${INDUSTRY_FORM[i.slug]}" data-track="industry_finder">Find my machine ${icon('arrow')}</a>
+      <a class="btn btn--ghost-light" href="/contact/?industry=${i.slug}" data-track="industry_quote">Request a quote</a>
     </div>
   </div>
   <div class="ind-hero__media">${imgTag(i.image, '', { eager: true, fetchpriority: 'high' })}</div>
@@ -673,7 +671,7 @@ ${groups.map((g, n) => html`<section class="section ind-stage${n % 2 ? ' section
   <ol class="ind-line" role="list">
     ${line.map((p, n) => html`<li><a class="ind-line__item" href="${productUrl(p)}"><span class="ind-line__n">${n + 1}</span><span class="ind-line__img">${imgTag(p.image, '')}</span><span class="ind-line__name">${esc(p.name)}</span><span class="ind-line__cat">${esc(catBySlug[p.category].short)}</span></a></li>`)}
   </ol>
-  <div class="hero__actions">${callBtn('industry_line', { cls: 'btn--light', label: 'Call to plan this line' })}<a class="btn btn--ghost-light" href="/contact/?industry=${i.slug}&amp;interest=${i.typicalLine.join(',')}" data-track="industry_line_quote">Quote this line online ${icon('arrow')}</a></div>
+  <div class="hero__actions"><a class="btn btn--light" href="/contact/?industry=${i.slug}&amp;interest=${i.typicalLine.join(',')}" data-track="industry_line_quote">Quote this line ${icon('arrow')}</a></div>
 </div></section>
 
 <section class="section" id="faq" aria-labelledby="faq-title"><div class="container narrow">
@@ -718,7 +716,6 @@ export function servicesPage() {
     <p class="page-hero__lead">The right machine is only half the job. Our technicians install it, train your team and help keep it running — so you get the output you paid for.</p>
     <div class="hero__actions">
       <a class="btn btn--primary" href="/contact/?type=service" data-track="service_request">Request service ${icon('arrow')}</a>
-      <a class="btn btn--outline" href="${site.phoneHref}" data-track="phone_click">${icon('phone')} ${esc(site.phone)}</a>
     </div>
   </div>
   <div class="page-hero__img">${imgTag('photos/technician.webp', 'WrapSense technician servicing a packaging machine', { eager: true, cls: 'rounded' })}</div>

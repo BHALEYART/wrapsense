@@ -227,7 +227,7 @@
         submitBtn.removeAttribute('aria-disabled');
         var fieldErrs = err && err.fields;
         if (fieldErrs) Object.keys(fieldErrs).forEach(function (k) { var el = form.elements[k]; if (el && el.id) { var er = d.getElementById(el.id + '-err'); if (er) { er.textContent = fieldErrs[k]; er.hidden = false; } el.setAttribute('aria-invalid', 'true'); } });
-        var body = 'Sorry — we couldn’t send your request just now. Please try again, or call <a href="tel:+13012000048">301-200-0048</a> or email <a href="mailto:sales@wrapsensepackaging.com?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent((data.product || '') + '\n\n' + (data.message || '')) + '">sales@wrapsensepackaging.com</a>.';
+        var body = 'Sorry — we couldn’t send your request just now. Please try again, or email <a href="mailto:sales@wrapsensepackaging.com?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent((data.product || '') + '\n\n' + (data.message || '')) + '">sales@wrapsensepackaging.com</a>.';
         showAlert('error', (err && err.error ? esc(err.error) + ' ' : '') + body);
         window.WS && WS.track('form_error', { form: 'quote' });
       });

@@ -3,7 +3,7 @@ import { layout, breadcrumbs, orgLd } from './layout.mjs';
 import { site, forms, packages, speedBands } from '../src/data/site.mjs';
 import { products } from '../src/data/products.mjs';
 import { categories } from '../src/data/categories.mjs';
-import { productUrl, callBtn } from './components.mjs';
+import { productUrl } from './components.mjs';
 
 const field = ({ id, label, type = 'text', required = false, hint = '', autocomplete = '', attrs = '', full = false, inputmode = '' }) => html`
 <div class="field${full ? ' field--full' : ''}">
@@ -42,10 +42,6 @@ export function contactPage() {
   ${bc.html}
   <h1 class="page-hero__title">Request a quote</h1>
   <p class="page-hero__lead">Leave your details and a WrapSense packaging specialist will follow up to talk through your application — and set up a test with your samples if you’d like.</p>
-  <div class="contact-call">
-    ${callBtn('contact_hero', { label: 'Prefer to talk? Call for a consult' })}
-    <p>A specialist can help you choose the right machine and scope a custom quote over the phone.</p>
-  </div>
 </div></section>
 
 <section class="section section--tight"><div class="container contact-layout">
@@ -152,7 +148,7 @@ export function contactPage() {
 
   <aside class="contact-aside" aria-label="Other ways to reach us">
     <div class="panel panel--dark">
-      <h2 class="h3">Prefer to talk?</h2>
+      <h2 class="h3">Other ways to reach us</h2>
       <address class="contact-list">
         <a href="${site.phoneHref}" data-track="phone_click">${icon('phone')}<span>${esc(site.phone)}</span></a>
         <a href="mailto:${site.email}" data-track="email_click">${icon('mail')}<span>${esc(site.email)}</span></a>
@@ -279,7 +275,7 @@ export function thankYouPage() {
 <section class="page-hero page-hero--thanks"><div class="container narrow">
   <span class="thanks-icon" aria-hidden="true">${icon('check')}</span>
   <h1 class="page-hero__title">Thanks — your request is in.</h1>
-  <p class="page-hero__lead">A WrapSense packaging specialist will follow up to talk through your project. If it’s urgent, call us at <a href="${site.phoneHref}" data-track="phone_click">${esc(site.phone)}</a>.</p>
+  <p class="page-hero__lead">A WrapSense packaging specialist will follow up to talk through your project. If it’s urgent, email us at <a href="mailto:${site.email}" data-track="email_click">${esc(site.email)}</a>.</p>
   <div class="hero__actions">
     <a class="btn btn--primary" href="/machines/">Keep browsing machines</a>
     <a class="btn btn--outline" href="/services/">Service &amp; support</a>
