@@ -465,13 +465,6 @@ main:focus { outline: none; }
 .next-steps ol { padding-left: 1.2rem; display: grid; gap: .6rem; margin: 0 0 1.25rem; list-style: decimal; }
 .next-steps strong { color: #fff; }
 
-.sticky-cta { display: none; }
-@media (max-width: 760px) {
-  .page-product { padding-bottom: 72px; }
-  .sticky-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem var(--gutter); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -12px rgba(14, 30, 60, .25); transform: translateY(110%); transition: transform .25s; }
-  .sticky-cta.is-visible { transform: none; }
-  .sticky-cta__name { font-family: var(--display); text-transform: uppercase; color: var(--ink); font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-}
 
 /* ───── tables ───── */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
@@ -1296,17 +1289,6 @@ body.search-open { overflow: hidden; }
 .site-nav__ctas { display: flex; align-items: center; gap: .5rem; }
 @media (min-width: 1081px) { .site-nav__ctas { order: 5; } }
 @media (max-width: 1080px) { .site-nav__ctas { flex-direction: column; align-items: stretch; margin-top: 1.25rem; } .site-nav__ctas .btn { width: 100%; justify-content: center; } }
-/* mobile: sticky call bar on every page */
-.call-bar { display: none; }
-@media (max-width: 760px) {
-  body { padding-bottom: 74px; }
-  .call-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: .6rem; padding: .65rem var(--gutter) calc(.65rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -12px rgba(14, 30, 60, .25); transform: translateY(110%); transition: transform .25s; }
-  .call-bar.is-visible { transform: none; }
-  .call-bar__call { flex: 1; }
-  .call-bar__quote { flex: none; }
-  .page-product { padding-bottom: 0; }
-}
-@media print { .call-bar { display: none !important; } }
 .btn--call .btn__stack, .site-nav__ctas .btn { white-space: nowrap; }
 @media (min-width: 1081px) and (max-width: 1380px) { .site-nav { gap: .6rem; } .site-nav__list .site-nav__link { padding-inline: .55rem; } .brand img { width: 196px; } }
 @media (min-width: 1081px) { .site-header__inner { gap: 1rem; } .site-nav__ctas { gap: .4rem; } .site-nav__call { padding-inline: .95rem 1.1rem; } }

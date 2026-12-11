@@ -1,4 +1,4 @@
-/* Product page: image gallery, sub-navigation highlighting, mobile sticky CTA. */
+/* Product page: image gallery, sub-navigation highlighting. */
 (function () {
   'use strict';
   var gallery = document.querySelector('[data-gallery]');
@@ -36,11 +36,6 @@
     Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
-  var sticky = document.querySelector('[data-sticky-cta]');
-  var hero = document.querySelector('.product-hero__actions');
-  if (sticky && hero && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { sticky.classList.toggle('is-visible', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(hero);
-  }
 })();
 
 /* Blog: highlight the current section in the table of contents. */

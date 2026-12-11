@@ -243,9 +243,6 @@ ${header(p)}
 <main id="main" tabindex="-1">
 ${p.body}
 </main>
-<aside class="call-bar" data-call-bar aria-label="Request a quote">
-  <a class="btn btn--primary call-bar__call" href="${esc(p.quoteHref || '/contact/')}" data-track="mobile_bar_quote">Get a quote ${icon('arrow')}</a>
-</aside>
 ${footer(p)}
 <dialog class="search-dialog" id="site-search" aria-labelledby="search-title" data-index="/assets/search-index.json?v=${assetVersion.search}">
   <form class="search-form" role="search" action="/search/" method="get" data-search-form>

@@ -92,13 +92,6 @@
     if (name) WS.track(name, { link_url: href, product: a.getAttribute('data-product') || undefined, cta: a.getAttribute('data-cta') || undefined, page: location.pathname });
   });
 
-  /* Mobile call bar: slide in once the visitor scrolls past the top of the page. */
-  var callBar = d.querySelector('[data-call-bar]');
-  if (callBar) {
-    var onScroll = function () { callBar.classList.toggle('is-visible', window.scrollY > 280); };
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  }
-
   /* ───────────── Navigation ───────────── */
   var header = d.getElementById('site-header');
   var toggle = d.querySelector('.nav-toggle');
