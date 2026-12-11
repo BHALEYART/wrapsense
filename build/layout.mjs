@@ -178,21 +178,49 @@ function header(p) {
 </header>`;
 }
 
+// Slim footer contact form (every page that shows the footer CTA, unless the page has its own form).
+// Same behaviour/protections as the other quick forms: src/assets/js/lead-mini.js.
+function footerForm() {
+  const f = (id, label, type, ac, attrs = '') => `<div class="field">
+          <label for="ff-${id}">${label} <span class="req" aria-hidden="true">*</span></label>
+          <input id="ff-${id}" name="${id}" type="${type}" autocomplete="${ac}" required aria-required="true" aria-describedby="ff-${id}-err" ${attrs}>
+          <p class="field__error" id="ff-${id}-err" hidden></p>
+        </div>`;
+  return html`<form class="lead-mini foot-form" action="${site.leadEndpoint}" method="post" novalidate data-lead-mini aria-labelledby="ff-title">
+      <div class="form-alert" role="alert" tabindex="-1" hidden data-form-alert></div>
+      <div class="foot-form__row">
+        ${f('first_name', 'First name', 'text', 'given-name', 'maxlength="80"')}
+        ${f('last_name', 'Last name', 'text', 'family-name', 'maxlength="80"')}
+        ${f('email', 'Email', 'email', 'email', 'maxlength="200"')}
+        ${f('phone', 'Phone', 'tel', 'tel', 'inputmode="tel" maxlength="40"')}
+        <button class="btn btn--light foot-form__send" type="submit" data-submit>Send ${icon('arrow')}</button>
+      </div>
+      <div class="foot-form__foot">
+        <label class="foot-form__more" for="ff-more"><input type="checkbox" id="ff-more" data-mini-details> <span>Tell us about your packaging needs <span class="foot-form__hint">(opens the full form)</span></span></label>
+        <p class="foot-form__fine">By sending, you agree WrapSense may contact you about your request. <a href="/privacy/">Privacy policy</a></p>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="ff-website">Website</label><input id="ff-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="_e" value="" data-form-elapsed>
+      <input type="hidden" name="detail" value="basic">
+      <input type="hidden" name="form_location" value="footer">
+    </form>`;
+}
+
 function footer(p) {
   const col = (title, links) =>
     html`<div class="footer__col"><h2 class="footer__title">${title}</h2><ul role="list">${links.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`)}</ul></div>`;
   return html`
 <footer class="site-footer">
   ${p.footerCta === false ? '' : html`<div class="footer-cta">
-    <div class="container footer-cta__inner">
+    <div class="container footer-cta__inner${p.footerForm === false ? '' : ' footer-cta__inner--form'}">
       <div>
         <p class="eyebrow eyebrow--light">If you have an idea, we can design it. Manufacture it. Service it.</p>
-        <h2 class="footer-cta__title">Let’s package your product.</h2>
+        <h2 id="ff-title" class="footer-cta__title">Get a free consultation.</h2>
         <p>Tell us about your application and we’ll set up a consult for a custom quote. We can also set up testing with your products.</p>
       </div>
-      <div class="footer-cta__actions">
+      ${p.footerForm === false ? html`<div class="footer-cta__actions">
         <a class="btn btn--light" href="/contact/" data-track="footer_quote">Request a quote ${icon('arrow')}</a>
-      </div>
+      </div>` : footerForm()}
     </div>
   </div>`}
   <div class="container footer__main">
@@ -264,7 +292,7 @@ ${footer(p)}
 </dialog>
 <script src="/assets/js/${assetFile('site.js')}" defer></script>
 <script src="/assets/js/${assetFile('search.js')}" defer></script>
-${(p.scripts || []).map((s) => `<script src="/assets/js/${assetFile(s)}" defer></script>`).join('\n')}
+${[...new Set([...(p.scripts || []), ...(p.footerCta !== false && p.footerForm !== false ? ['lead-mini.js'] : [])])].map((s) => `<script src="/assets/js/${assetFile(s)}" defer></script>`).join('\n')}
 </body>
 </html>
 `;

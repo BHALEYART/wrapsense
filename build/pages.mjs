@@ -438,7 +438,7 @@ ${siblings.length ? html`<section class="section" aria-labelledby="sib-title">
     description: desc,
     body,
     bodyClass: 'page-product',
-    scripts: ['product.js', 'lead-mini.js'],
+    scripts: ['product.js', 'lead-mini.js'], footerForm: false,
     preloadImage: mainImg && !mainImg.remote ? mainImg.src : null,
     ogImage: `/assets/img/og/${p.slug}.jpg`,
     ogImageAlt: p.fullName,
