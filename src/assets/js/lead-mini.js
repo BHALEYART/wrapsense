@@ -12,6 +12,7 @@
     var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
     var KEYS = ['first_name', 'last_name', 'email', 'phone', 'product', 'machine_model'];
     var quickType = form.getAttribute('data-quick-type') || '';
+    var quickInterest = form.getAttribute('data-quick-interest') || '';
 
     more.addEventListener('change', function () {
       if (!more.checked) return;
@@ -19,7 +20,7 @@
       KEYS.forEach(function (k) { var el = form.elements[k]; var v = el ? (el.value || '').trim() : ''; if (v) draft[k] = v; });
       try { sessionStorage.setItem('ws_lead_draft', JSON.stringify(draft)); } catch (x) {}
       window.WS && WS.track('form_details_toggle', { on: true, form: form.elements.form_location.value });
-      location.href = '/contact/?details=1' + (quickType ? '&type=' + encodeURIComponent(quickType) : '');
+      location.href = '/contact/?details=1' + (quickType ? '&type=' + encodeURIComponent(quickType) : '') + (quickInterest ? '&interest=' + encodeURIComponent(quickInterest) : '');
     });
 
     var rules = {

@@ -107,25 +107,6 @@ export function homePage() {
 
 ${familyShowcase()}
 
-<section class="section fin-home" aria-labelledby="fin-home-title">
-  <div class="container fin-home__inner">
-    <div class="fin-home__copy">
-      <p class="eyebrow eyebrow--light">Equipment financing</p>
-      <h2 id="fin-home-title" class="section-title section-title--xl">Automate now. <span class="hl">Pay monthly.</span></h2>
-      <p class="fin-home__lead">Spread the cost of a machine or a complete line into monthly payments — and see how that payment compares with the labor it saves.</p>
-      <ul class="fin-home__points" role="list">
-        <li>${icon('check')} Finance a single machine or a full turn-key line</li>
-        <li>${icon('check')} Compare the payment with your labor savings</li>
-        <li>${icon('check')} Quick online application</li>
-      </ul>
-      <div class="fin-home__actions">
-        <a class="btn btn--light" href="/financing/#calculator" data-track="home_fin_calculator">Run the full savings calculator ${icon('arrow')}</a>
-        <a class="btn btn--ghost-light" href="/financing/" data-track="home_fin_page">Financing options</a>
-      </div>
-    </div>
-    ${quickForm({ prefix: 'lm-', location: 'home', title: 'Talk to a specialist', sub: 'Leave your details and we’ll follow up about machines, quotes and financing.' })}
-  </div>
-</section>
 
 
 
@@ -142,7 +123,7 @@ ${homeGuides()}`;
     title: 'Packaging Machines & Turn-Key Lines | WrapSense Packaging',
     description: 'Packaging machines and turn-key lines for small and medium businesses: VFFS, stick pack, pouch, flow wrap, weighing, labeling, cartoning and case packing.',
     body,
-    scripts: ['finder.js', 'line-fx.js', 'lead-mini.js'],
+    scripts: ['finder.js', 'line-fx.js'],
     jsonld: [orgLd, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site.url + '/#website', url: site.url + '/', name: site.name, publisher: { '@id': site.url + '/#organization' } }],
     bodyClass: 'page-home',
   });
@@ -306,6 +287,28 @@ const MEASURE = /\d[\d,.]*\s*(?:"|mm\b|cm\b|kg\b|g\b|lb\b|oz\b|ft\b|L\b|m\/min|f
 const SPEED = /per minute|\/min|\bbpm\b|\bcpm\b/i;
 export const publicHighlight = (h) => SPEED.test(h) || !MEASURE.test(h);
 
+// Financing pitch + quick contact form (machine pages, near the bottom). The lead carries the machine.
+function financeContact(p) {
+  return html`<section class="section fin-home" aria-labelledby="fin-home-title">
+  <div class="container fin-home__inner">
+    <div class="fin-home__copy">
+      <p class="eyebrow eyebrow--light">Equipment financing</p>
+      <h2 id="fin-home-title" class="section-title section-title--xl">Automate now. <span class="hl">Pay monthly.</span></h2>
+      <p class="fin-home__lead">Spread the cost of a machine or a complete line into monthly payments — and see how that payment compares with the labor it saves.</p>
+      <ul class="fin-home__points" role="list">
+        <li>${icon('check')} Finance a single machine or a full turn-key line</li>
+        <li>${icon('check')} Compare the payment with your labor savings</li>
+        <li>${icon('check')} Quick online application</li>
+      </ul>
+      <div class="fin-home__actions">
+        <a class="btn btn--ghost-light" href="/financing/" data-track="product_fin_page" data-product="${p.slug}">Financing options ${icon('arrow')}</a>
+      </div>
+    </div>
+    ${quickForm({ prefix: 'lm-', location: 'product', interest: p.slug, title: 'Talk to a specialist', sub: `Leave your details and we’ll follow up about the ${p.name}, quotes and financing.` })}
+  </div>
+</section>`;
+}
+
 export function productPage(p) {
   const c = catBySlug[p.category];
   const bc = breadcrumbs([['Home', '/'], ['Machines', '/machines/'], [c.name, categoryUrl(c)], [p.name, productUrl(p)]]);
@@ -423,6 +426,8 @@ ${pairs.length ? html`<section class="section section--alt" id="line" aria-label
 ${caseStrip(casesFor({ product: p.slug }), { title: 'Seen on a real line' })}
 ${relatedGuides(postsFor({ product: p.slug }), { title: 'Guides & answers' })}
 
+${financeContact(p)}
+
 ${siblings.length ? html`<section class="section" aria-labelledby="sib-title">
   <div class="container">
     <h2 id="sib-title" class="section-title">Other ${esc(c.name.toLowerCase())}</h2>
@@ -438,7 +443,7 @@ ${siblings.length ? html`<section class="section" aria-labelledby="sib-title">
     description: desc,
     body,
     bodyClass: 'page-product',
-    scripts: ['product.js'],
+    scripts: ['product.js', 'lead-mini.js'],
     preloadImage: mainImg && !mainImg.remote ? mainImg.src : null,
     ogImage: `/assets/img/og/${p.slug}.jpg`,
     ogImageAlt: p.fullName,

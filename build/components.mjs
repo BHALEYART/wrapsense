@@ -140,13 +140,13 @@ export function ctaBand({ title = 'Talk to a packaging specialist', text = 'Tell
  * basic request; "give more details" opens the full quote form with what's been typed.
  * Behaviour: src/assets/js/lead-mini.js. `type` presets the request type (e.g. 'service').
  */
-export function quickForm({ prefix = 'qf-', location, title, sub = '', type = '', extra = { id: 'product', label: 'What are you packaging?', placeholder: 'e.g. ground coffee, 12 oz bags' }, button = 'Send' } = {}) {
+export function quickForm({ prefix = 'qf-', location, title, sub = '', type = '', interest = '', extra = { id: 'product', label: 'What are you packaging?', placeholder: 'e.g. ground coffee, 12 oz bags' }, button = 'Send' } = {}) {
   const f = (id, label, { type: t = 'text', ac = '', req = true, attrs = '', full = false, placeholder = '' } = {}) => `<div class="field${full ? ' field--full' : ''}">
           <label for="${prefix}${id}">${esc(label)} ${req ? '<span class="req" aria-hidden="true">*</span>' : '<span class="opt-label">(optional)</span>'}</label>
           <input id="${prefix}${id}" name="${id}" type="${t}"${ac ? ` autocomplete="${ac}"` : ''}${req ? ' required aria-required="true"' : ''}${placeholder ? ` placeholder="${esc(placeholder)}"` : ''} aria-describedby="${prefix}${id}-err" ${attrs}>
           <p class="field__error" id="${prefix}${id}-err" hidden></p>
         </div>`;
-  return html`<form class="lead-mini" action="${site.leadEndpoint}" method="post" novalidate data-lead-mini${type ? ` data-quick-type="${type}"` : ''} aria-labelledby="${prefix}title">
+  return html`<form class="lead-mini" action="${site.leadEndpoint}" method="post" novalidate data-lead-mini${type ? ` data-quick-type="${type}"` : ''}${interest ? ` data-quick-interest="${esc(interest)}"` : ''} aria-labelledby="${prefix}title">
       <p id="${prefix}title" class="lead-mini__title">${esc(title)}</p>
       ${sub ? `<p class="lead-mini__sub">${esc(sub)}</p>` : ''}
       <div class="form-alert" role="alert" tabindex="-1" hidden data-form-alert></div>
@@ -167,6 +167,7 @@ export function quickForm({ prefix = 'qf-', location, title, sub = '', type = ''
       <input type="hidden" name="detail" value="basic">
       <input type="hidden" name="form_location" value="${esc(location)}">
       ${type ? `<input type="hidden" name="type" value="${esc(type)}">` : ''}
+      ${interest ? `<input type="hidden" name="interest" value="${esc(interest)}">` : ''}
       <button class="btn btn--primary btn--block" type="submit" data-submit>${esc(button)} ${icon('arrow')}</button>
       <p class="fine">By sending this form you agree that WrapSense may contact you about your request. See our <a href="/privacy/">privacy policy</a>.</p>
     </form>`;
