@@ -90,17 +90,19 @@ ${hubspotId ? `<script id="hs-script-loader" async defer src="https://js.hs-scri
 ${site.gtmId ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${site.gtmId}');</script>` : ''}`;
 }
 
+// Machines menu: Form & Seal leads; the smaller stages are stacked so the columns balance.
+const MEGA_GROUPS = [['pack'], ['dose', 'feed', 'inspect'], ['finish', 'end']];
 function megaMenu() {
-  const cols = stages
-    .map((st) => {
-      const cats = categories.filter((c) => c.stage === st.id && !c.hidden);
-      if (!cats.length) return '';
-      return html`<div class="mega__col">
+  const stageCol = (id) => {
+    const st = stages.find((x) => x.id === id);
+    const cats = categories.filter((c) => c.stage === id && !c.hidden);
+    if (!st || !cats.length) return '';
+    return html`<div class="mega__col">
         <p class="mega__stage">${esc(st.name)}</p>
         <ul role="list">${cats.map((c) => `<li><a href="/machines/${c.slug}/">${esc(c.name)}</a></li>`)}</ul>
       </div>`;
-    })
-    .join('');
+  };
+  const cols = MEGA_GROUPS.map((g) => `<div class="mega__group">${g.map(stageCol).join('')}</div>`).join('');
   return html`<div class="mega" id="mega-machines" hidden>
     <div class="container mega__inner">
       <div class="mega__grid">${cols}</div>
