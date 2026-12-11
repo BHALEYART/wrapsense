@@ -36,8 +36,8 @@ const PAIRS = {
 for (const [k, list] of Object.entries(PAIRS)) for (const s of list) if (!bySlug[s]) throw new Error(`PAIRS ${k}: unknown product ${s}`);
 
 const PACKAGE_LINKS = {
-  'pillow-bag': 'vertical-form-fill-seal', 'stick-pack': 'stick-pack-sachet-machines', sachet: 'stick-pack-sachet-machines',
-  'stand-up-pouch': 'premade-pouch-machines', 'spout-pouch': 'premade-pouch-machines', 'flow-wrap': 'flow-wrappers', container: 'labeling-machines', carton: 'cartoning-machines', case: 'case-erectors-sealers', pallet: 'case-erectors-sealers',
+  'pillow-bag': 'vertical-form-fill-seal', 'gusseted-bag': 'vertical-form-fill-seal', 'stick-pack': 'stick-pack-sachet-machines', sachet: 'stick-pack-sachet-machines',
+  'stand-up-pouch': 'premade-pouch-machines', 'flat-pouch': 'premade-pouch-machines', 'spout-pouch': 'premade-pouch-machines', 'flow-wrap': 'flow-wrappers', container: 'labeling-machines', carton: 'cartoning-machines', case: 'case-erectors-sealers', pallet: 'case-erectors-sealers',
 };
 
 const catalogLink = (page) => `${site.catalogPdf}#page=${page}`;

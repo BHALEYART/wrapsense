@@ -1346,13 +1346,13 @@ body.search-open { overflow: hidden; }
 .hero__copy .hero__cta { margin-top: 2rem; }
 @media (prefers-reduced-motion: no-preference) { .hero__cta { animation: hero-up .9s ease 1.05s backwards; } }
 
-/* ───── home: package types as a 5×2 grid; phones show 2 + 'Show more' ───── */
+/* ───── home: package types as a 6×2 grid (4×3 on tablets); phones show 2 + 'Show more' ───── */
 .pkg-sel .pkg-sel__head { padding-inline: 0; }
-.pkg-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.pkg-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
 .pkg-grid .ind-card { width: auto; }
 .pkg-grid__more { display: none; }
-@media (max-width: 1000px) and (min-width: 700px) {
-  .pkg-grid { gap: .75rem; }
+@media (max-width: 1100px) and (min-width: 700px) {
+  .pkg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
   .pkg-grid .ind-card__img { height: 104px; }
   .pkg-grid .ind-card__name { padding: .6rem .65rem; font-size: .84rem; }
 }
