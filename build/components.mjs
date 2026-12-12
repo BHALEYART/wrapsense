@@ -159,7 +159,7 @@ export function quickForm({ prefix = 'qf-', location, title, sub = '', type = ''
       </div>
       <label class="check-card check-card--mini" for="${prefix}more">
         <input type="checkbox" id="${prefix}more" data-mini-details>
-        <span><strong>Give more details to save time</strong>
+        <span><strong>Tell us about your packaging needs</strong>
         <span class="check-card__hint">Opens the full ${type === 'service' ? 'request' : 'quote'} form with what you’ve typed so far.</span></span>
       </label>
       <div class="hp" aria-hidden="true"><label for="${prefix}website">Website</label><input id="${prefix}website" name="website" type="text" tabindex="-1" autocomplete="off"></div>

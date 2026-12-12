@@ -66,7 +66,7 @@ export function contactPage() {
     <div class="details-toggle">
       <label class="check-card" for="more-details">
         <input type="checkbox" id="more-details" data-details-toggle aria-controls="lead-details">
-        <span><strong>Give more details to save time</strong> <span class="opt-label">(optional)</span>
+        <span><strong>Tell us about your packaging needs</strong> <span class="opt-label">(optional)</span>
         <span class="check-card__hint">Tell us about your package, output, timeline and the machines you’re looking at, so your specialist comes prepared.</span></span>
       </label>
     </div>
