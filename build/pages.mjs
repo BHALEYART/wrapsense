@@ -531,7 +531,7 @@ export function finderPage() {
   <div class="container">
     ${bc.html}
     <h1 class="page-hero__title">Machine Finder</h1>
-    <p class="page-hero__lead">Three quick questions about your package and output. We’ll match you with machines — and show you how to build out the rest of your line.</p>
+    <p class="page-hero__lead">Three quick steps about your product, package and output. We’ll match you with machines — and show you how to build out the rest of your line.</p>
   </div>
 </section>
 <section class="section section--tight finder-section">
@@ -539,11 +539,19 @@ export function finderPage() {
     <noscript><p class="notice">The Machine Finder needs JavaScript. You can still <a href="/machines/">browse all machines</a> or <a href="/contact/">tell us about your product</a> and we’ll recommend a machine.</p></noscript>
     <form class="finder" data-finder action="/contact/" method="get" novalidate>
       <ol class="finder__progress" role="list" aria-label="Progress">
-        ${['Package', 'Output', 'Add-ons', 'Matches'].map((t, i) => `<li data-progress="${i + 1}"><span class="finder__dot" aria-hidden="true">${i === 3 ? icon('check') : i + 1}</span><span>${t}</span></li>`)}
+        ${['Product &amp; package', 'Output', 'Add-ons', 'Matches'].map((t, i) => `<li data-progress="${i + 1}"><span class="finder__dot" aria-hidden="true">${i === 3 ? icon('check') : i + 1}</span><span>${t}</span></li>`)}
       </ol>
       <p class="visually-hidden" role="status" aria-live="polite" data-finder-status></p>
 
-      ${step(1, 'What package do you want to make?', 'Not sure? Pick the closest format.', html`<div class="opt-grid opt-grid--pkg" data-pkg-options>
+      ${step(1, 'What are you packaging, and in what?', 'Choose both to continue. Not sure? Pick the closest match.', html`<div class="field fstep__product">
+        <label for="finder-form">What are you packaging? <span class="req" aria-hidden="true">*</span></label>
+        <select id="finder-form" name="form" required aria-required="true">
+          <option value="">Choose a product type</option>
+          ${forms.map((F) => `<option value="${F.id}">${esc(F.name)} (e.g. ${esc(F.examples.split(', ').slice(0, 3).join(', '))})</option>`)}
+        </select>
+      </div>
+      <p class="fstep__sub" id="finder-pkg-label">Package type <span class="req" aria-hidden="true">*</span></p>
+      <div class="opt-grid opt-grid--pkg" data-pkg-options role="radiogroup" aria-labelledby="finder-pkg-label" aria-required="true">
         ${packages.map((P) => { const C = catBySlug[P.category]; return html`<div class="opt" data-pkg="${P.id}">
           <input class="visually-hidden" type="radio" name="pkg" id="pkg-${P.id}" value="${P.id}">
           <label for="pkg-${P.id}" class="opt__card opt__card--pkg" style="${accentStyle(C)}">${P.image ? `<span class="opt__img">${imgTag(P.image, '')}</span>` : `<span class="opt__img opt__img--icon">${icon('container', 'opt__icon')}</span>`}<span class="opt__name">${esc(P.name)}</span><span class="opt__note">${esc(P.note)}</span><span class="opt__made"><span class="opt__dot" aria-hidden="true"></span>Made on: ${esc(C.short)}</span></label>

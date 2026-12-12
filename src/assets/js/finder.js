@@ -83,12 +83,13 @@
   var status = finder.querySelector('[data-finder-status]');
   var progress = finder.querySelectorAll('[data-progress]');
   var current = 1;
-  // Product type isn't asked any more; an industry page can still pass ?form= as context (weigher suggestion).
+  // Product type preselected from ?form= (industry pages, older links).
   var FORM0 = (function () { var f = new URLSearchParams(location.search).get('form'); return f && FORMS[f] ? f : ''; })();
 
   var state = function () {
     var g = function (n) { var el = finder.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : ''; };
-    return { form: FORM0, pkg: g('pkg'), speed: g('speed'), add: [].map.call(finder.querySelectorAll('input[name="add"]:checked'), function (i) { return i.value; }) };
+    var sel = finder.querySelector('select[name="form"]');
+    return { form: (sel && sel.value) || '', pkg: g('pkg'), speed: g('speed'), add: [].map.call(finder.querySelectorAll('input[name="add"]:checked'), function (i) { return i.value; }) };
   };
   var setVal = function (name, val) {
     var el = finder.querySelector('input[name="' + name + '"][value="' + (window.CSS && CSS.escape ? CSS.escape(val) : val) + '"]');
@@ -138,7 +139,9 @@
 
   function required(n) {
     var s = state();
-    if (n === 1 && !s.pkg) return 'Choose a package format to continue.';
+    if (n === 1 && !s.form && !s.pkg) return 'Choose what you’re packaging and a package type to continue.';
+    if (n === 1 && !s.form) return 'Choose what you’re packaging to continue.';
+    if (n === 1 && !s.pkg) return 'Choose a package type to continue.';
     if (n === 2 && !s.speed) return 'Choose a target output (or “Not sure yet”) to continue.';
     return '';
   }
@@ -146,8 +149,8 @@
   function next() {
     var err = required(current);
     stepError(current, err);
-    if (err) { var first = steps[current - 1].querySelector('input:not(:disabled)'); if (first) first.focus(); return; }
-    if (current === 1 && window.WS) WS.track('finder_start', { pkg: state().pkg, from: 'finder' });
+    if (err) { var s1 = state(), first = current === 1 && !s1.form ? finder.querySelector('select[name="form"]') : steps[current - 1].querySelector('input:not(:disabled)'); if (first) first.focus(); return; }
+    if (current === 1 && window.WS) WS.track('finder_start', { form: state().form, pkg: state().pkg, from: 'finder' });
     show(current + 1);
   }
 
@@ -156,6 +159,7 @@
     else if (e.target.closest('[data-back]')) { e.preventDefault(); show(Math.max(1, current - 1)); }
     else if (e.target.closest('[data-restart]')) {
       finder.querySelectorAll('input').forEach(function (i) { i.checked = false; });
+      var fs = finder.querySelector('select[name="form"]'); if (fs) fs.value = '';
       show(1);
     } else if (e.target.closest('[data-goto]')) { show(+e.target.closest('[data-goto]').getAttribute('data-goto')); }
     else {
@@ -185,7 +189,9 @@
     var list = PRODUCTS.filter(function (p) {
       return p.role === 'primary' && p.packages.indexOf(s.pkg) > -1;
     });
-    return rank(list, band);
+    var r = rank(list, band);
+    if (s.form) r.forEach(function (x, i) { x.formOk = x.p.forms.indexOf(s.form) > -1 || x.p.stageRole === 'end' || x.p.stageRole === 'finish'; x.i = i; });
+    return s.form ? r.sort(function (a, b) { return (b.formOk - a.formOk) || (a.i - b.i); }) : r;
   }
   var END_ADDONS = { carton: 1, 'case': 1, casepack: 1, pallet: 1 };
   function addonPicks(s, exclude) {
@@ -230,19 +236,20 @@
     var ranked = primaryMatches(s);
     var top = ranked[0] && ranked[0].p;
     var alts = ranked.slice(1, 4).map(function (r) { return r.p; });
-    var summary = [PKGS[s.pkg] && PKGS[s.pkg].name, BANDS[s.speed] && BANDS[s.speed].name].filter(Boolean);
+    var summary = [FORMS[s.form] && FORMS[s.form].name, PKGS[s.pkg] && PKGS[s.pkg].name, BANDS[s.speed] && BANDS[s.speed].name].filter(Boolean);
 
     finder.querySelector('[data-summary]').innerHTML =
-      [[1, 'Package', PKGS[s.pkg]], [2, 'Output', BANDS[s.speed]]].map(function (x) {
+      [[1, 'Product', FORMS[s.form]], [1, 'Package', PKGS[s.pkg]], [2, 'Output', BANDS[s.speed]]].map(function (x) {
         return x[2] ? '<button type="button" data-goto="' + x[0] + '"><span class="visually-hidden">Change </span>' + x[1] + ': <b>' + esc(x[2].name) + '</b> ' + ICON('back', 'icon visually-hidden') + '</button>' : '';
       }).join('') + (s.add.length ? '<button type="button" data-goto="3"><span class="visually-hidden">Change </span>Add-ons: <b>' + s.add.length + '</b></button>' : '');
 
     var primaryEl = finder.querySelector('[data-primary]');
     if (!top) {
-      primaryEl.innerHTML = '<div class="results__empty"><h3 class="h3">Let’s talk about a custom setup</h3><p>We don’t have a standard machine for <b>' + esc(summary[0]) + '</b> packages — but we modify and build machines for applications like yours. Send us your details and we’ll recommend an approach.</p><button type="button" class="btn btn--text" data-goto="1">' + ICON('back') + ' Try a different package</button></div>';
+      primaryEl.innerHTML = '<div class="results__empty"><h3 class="h3">Let’s talk about a custom setup</h3><p>We don’t have a standard machine for <b>' + esc(PKGS[s.pkg] ? PKGS[s.pkg].name : '') + '</b> packages — but we modify and build machines for applications like yours. Send us your details and we’ll recommend an approach.</p><button type="button" class="btn btn--text" data-goto="1">' + ICON('back') + ' Try a different package</button></div>';
     } else {
       var fit = ranked[0].ok;
       var why = [
+        FORMS[s.form] && ranked[0].formOk ? 'Handles ' + FORMS[s.form].name.toLowerCase() : null,
         PKGS[s.pkg] ? 'Makes ' + PKGS[s.pkg].name.toLowerCase() + ' packages' : null,
         top.speedLabel ? (fit ? 'Output fits your target: ' : 'Closest output to your target: ') + top.speedLabel : null,
       ].filter(Boolean);
@@ -291,9 +298,10 @@
   /* ───────── init from URL ───────── */
   var q = new URLSearchParams(location.search);
   ['pkg', 'speed'].forEach(function (k) { if (q.get(k)) setVal(k, q.get(k)); });
+  var formSel = finder.querySelector('select[name="form"]'); if (formSel && FORM0) formSel.value = FORM0;
   (q.get('add') || '').split(',').forEach(function (a) { if (a) setVal('add', a); });
   var s0 = state();
-  var start = q.get('done') && s0.pkg && s0.speed ? 4 : !s0.pkg ? 1 : !s0.speed ? 2 : 3;
+  var start = q.get('done') && s0.form && s0.pkg && s0.speed ? 4 : !s0.form || !s0.pkg ? 1 : !s0.speed ? 2 : 3;
   if (q.get('step')) start = Math.min(start, +q.get('step') || start);
   history.replaceState({ step: start }, '', location.href);
   show(start, { silent: start === 1, noHistory: true });
