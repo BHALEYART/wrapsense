@@ -301,6 +301,8 @@ ${pairs.length ? html`<section class="section" aria-labelledby="pairs-title">
   </div>
 </section>` : ''}
 
+${financeContact(null, { cat: c })}
+
 ${caseStrip(casesFor({ category: c.slug }), { title: 'Case studies' })}
 
 ${related.length ? html`<section class="section section--tight" aria-labelledby="rel-title"><div class="container">
@@ -309,6 +311,8 @@ ${related.length ? html`<section class="section section--tight" aria-labelledby=
 </div></section>` : ''}
 `;
   return layout({
+    scripts: ['lead-mini.js'],
+    footerForm: false,
     path: categoryUrl(c),
     title: c.seoTitle,
     description: c.seoDescription,
@@ -330,7 +334,9 @@ const SPEED = /per minute|\/min|\bbpm\b|\bcpm\b/i;
 export const publicHighlight = (h) => SPEED.test(h) || !MEASURE.test(h);
 
 // Financing pitch + quick contact form (machine pages, near the bottom). The lead carries the machine.
-function financeContact(p) {
+// Financing pitch + quick contact form. Product pages pass the product; category pages pass { cat }.
+function financeContact(p, { cat } = {}) {
+  const subj = cat ? { slug: cat.slug, name: cat.name, location: 'category', interest: '' } : { slug: p.slug, name: p.name, location: 'product', interest: p.slug };
   return html`<section class="section fin-home" aria-labelledby="fin-home-title">
   <div class="container fin-home__inner">
     <div class="fin-home__copy">
@@ -343,10 +349,10 @@ function financeContact(p) {
         <li>${icon('check')} Quick online application</li>
       </ul>
       <div class="fin-home__actions">
-        <a class="btn btn--ghost-light" href="/financing/" data-track="product_fin_page" data-product="${p.slug}">Financing options ${icon('arrow')}</a>
+        <a class="btn btn--ghost-light" href="/financing/" data-track="${subj.location}_fin_page" data-product="${subj.slug}">Financing options ${icon('arrow')}</a>
       </div>
     </div>
-    ${quickForm({ prefix: 'lm-', location: 'product', interest: p.slug, title: 'Talk to a specialist', sub: `Leave your details and we’ll follow up about the ${p.name}, quotes and financing.` })}
+    ${quickForm({ prefix: 'lm-', location: subj.location, interest: subj.interest, title: 'Talk to a specialist', sub: `Leave your details and we’ll follow up about ${cat ? '' : 'the '}${subj.name}, quotes and financing.` })}
   </div>
 </section>`;
 }
