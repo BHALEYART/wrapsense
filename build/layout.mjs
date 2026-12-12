@@ -215,7 +215,6 @@ function footer(p) {
   ${p.footerCta === false ? '' : html`<div class="footer-cta">
     <div class="container footer-cta__inner${p.footerForm === false ? '' : ' footer-cta__inner--form'}">
       <div>
-        <p class="eyebrow eyebrow--light">If you have an idea, we can design it. Manufacture it. Service it.</p>
         <h2 id="ff-title" class="footer-cta__title">Get a <span class="footer-cta__hl">free consultation</span>.</h2>
         <p>Tell us about your application and we’ll set up a consult for a custom quote. We can also set up testing with your products.</p>
       </div>
