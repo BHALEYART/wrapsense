@@ -70,7 +70,7 @@ Both machine types need something to measure your product. For chips, candy, jer
 
 ## Still not sure?
 
-The fastest way to decide is to run your actual product. We can set up testing with your product and packaging so you can see real bags before you commit. Or try the [Machine Finder](/machine-finder/) — tell it what you’re packaging and the format you want, and it will suggest machines and the equipment around them.
+The fastest way to decide is to run your actual product. We can set up testing with your product and packaging so you can see real bags before you commit. Or [tell us](/contact/) what you’re packaging and the format you want, and a specialist will suggest machines and the equipment around them.
 `,
   },
 
@@ -104,7 +104,7 @@ The packaging format sets the starting point. An entry-level single-lane stick-p
 
 ## 2. Speed and output
 
-Faster machines need servo drives, heavier frames and more sophisticated controls. Before you ask for a quote, work out the output you *actually* need: daily volume ÷ hours of production ÷ 60 gives you packages per minute. Add headroom for growth, but be careful about paying for speed you won’t use for years. Our [Machine Finder](/machine-finder/) asks for a target range for exactly this reason.
+Faster machines need servo drives, heavier frames and more sophisticated controls. Before you ask for a quote, work out the output you *actually* need: daily volume ÷ hours of production ÷ 60 gives you packages per minute. Add headroom for growth, but be careful about paying for speed you won’t use for years.
 
 ## 3. How the product is measured
 
@@ -208,7 +208,7 @@ Our [ExactDose auger filler](p:exactdose-auger-filler) doses 5 g up to 4.5 kg at
 - **How accurate do you need to be?** Tighter accuracy reduces giveaway — see [How to reduce product giveaway](/blog/reduce-product-giveaway/).
 - **What’s it feeding?** Fillers pair with a [VFFS bagger](c:vertical-form-fill-seal), a [premade pouch machine](c:premade-pouch-machines) or a container line.
 
-Not sure which fits? Tell us about your product through our [quote form](/contact/), or start with the [Machine Finder](/machine-finder/).
+Not sure which fits? Tell us about your product through our [quote form](/contact/).
 `,
   },
 
@@ -263,7 +263,7 @@ Folding and taping cases by hand is slow, tiring and hard on wrists and backs. A
 
 You don’t need to automate everything at once. Start with your biggest bottleneck and choose equipment that can connect to the rest of a line later. Our guide to [planning your first packaging line](/blog/planning-your-first-packaging-line/) walks through the stages.
 
-If you’d like a second opinion, tell us about your product and current process through the [quote form](/contact/) — or use the [Machine Finder](/machine-finder/) to see which machines fit.
+If you’d like a second opinion, tell us about your product and current process through the [quote form](/contact/).
 `,
   },
 
@@ -553,7 +553,7 @@ Your package decides your core machine. If you’re torn between bags and pouche
 
 ## Step 2: Work out your output
 
-Daily volume ÷ production hours ÷ 60 = packages per minute. Then add headroom for changeovers, breaks and growth. This number sizes every machine in the line, and it’s the third question in our [Machine Finder](/machine-finder/).
+Daily volume ÷ production hours ÷ 60 = packages per minute. Then add headroom for changeovers, breaks and growth. This number sizes every machine in the line.
 
 ## Step 3: Choose the core packaging machine
 
@@ -758,7 +758,7 @@ Count your bags per week across all SKUs, divide by the hours you’ll pack, and
 
 ## Next steps
 
-See all of our [coffee and tea packaging machines](i:coffee-tea), run the [Machine Finder](/machine-finder/?form=granular), or [send us a few bags of coffee](/contact/?samples=yes) — we can test your beans and packaging before you buy.
+See all of our [coffee and tea packaging machines](i:coffee-tea), or [send us a few bags of coffee](/contact/?samples=yes) — we can test your beans and packaging before you buy.
 `,
   },
 ];

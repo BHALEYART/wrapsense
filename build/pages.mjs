@@ -138,12 +138,6 @@ export function homePage() {
 
 ${familyShowcase()}
 
-<section class="finder-band" aria-labelledby="finder-band-title">
-  <div class="container finder-band__inner">
-    <h2 id="finder-band-title" class="finder-band__title">Unsure what you need? <span>Use the Machine Finder.</span></h2>
-    <a class="btn btn--white btn--lg" href="/machine-finder/" data-track="home_finder_band">Machine Finder ${icon('arrow')}</a>
-  </div>
-</section>
 
 
 
@@ -175,7 +169,7 @@ export function machinesPage() {
   <div class="container">
     ${bc.html}
     <h1 class="page-hero__title">Packaging machines</h1>
-    <p class="page-hero__lead">Our full range — from VFFS baggers and stick-pack machines to labelers, cartoners and palletizers. Filter by what you’re packaging, or <a href="/machine-finder/">let the Machine Finder narrow it down</a>.</p>
+    <p class="page-hero__lead">Our full range — from VFFS baggers and stick-pack machines to labelers, cartoners and palletizers. Filter by what you’re packaging, or <a href="/contact/">ask a specialist to recommend one</a>.</p>
   </div>
 </section>
 <section class="section section--tight line-fx mq-m" aria-labelledby="line-title" data-line-fx data-mq>
@@ -597,6 +591,7 @@ export function finderPage() {
 <script type="application/json" id="finder-data">${JSON.stringify(finderData()).replace(/</g, '\\u003c')}</script>`;
   return layout({
     path: '/machine-finder/',
+    noindex: 'all',
     title: 'Machine Finder: Match a Machine to Your Product',
     description: 'Answer three quick questions about your package, output and line to find the right WrapSense packaging machine — and the equipment to complete your line.',
     body,
@@ -658,8 +653,7 @@ export function industryPage(i) {
     <p class="ind-hero__lead">${esc(i.intro)}</p>
     <p>${esc(i.intro2)}</p>
     <div class="hero__actions">
-      <a class="btn btn--light" href="/machine-finder/?form=${INDUSTRY_FORM[i.slug]}" data-track="industry_finder">Find my machine ${icon('arrow')}</a>
-      <a class="btn btn--ghost-light" href="/contact/?industry=${i.slug}" data-track="industry_quote">Request a quote</a>
+      <a class="btn btn--light" href="/contact/?industry=${i.slug}" data-track="industry_quote">Request a quote ${icon('arrow')}</a>
     </div>
   </div>
   <div class="ind-hero__media">${imgTag(i.image, '', { eager: true, fetchpriority: 'high' })}</div>

@@ -129,7 +129,6 @@ export function ctaBand({ title = 'Talk to a packaging specialist', text = 'Tell
       <div><h2 id="cta-band-title" class="cta-band__title">${esc(title)}</h2><p>${esc(text)}</p>${financing ? `<p class="cta-band__fin">${icon('gauge')}<span><strong>Financing available.</strong> <a href="/financing/#calculator" data-track="cta_band_financing">Estimate your monthly payment and payback</a></span></p>` : ''}</div>
       <div class="cta-band__actions">
         <a class="btn btn--primary" href="/contact/${interest ? `?interest=${encodeURIComponent(interest)}` : ''}" data-track="cta_band_quote">Request a quote ${icon('arrow')}</a>
-        <a class="cta-band__alt" href="/machine-finder/" data-track="cta_band_finder">Or use the Machine Finder ${icon('arrow')}</a>
       </div>
     </div>
   </section>`;

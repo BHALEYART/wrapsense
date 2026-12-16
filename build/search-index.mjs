@@ -57,7 +57,6 @@ export function buildSearchIndex() {
     out.push({ t: 'Case study', img: img(c.image).src, title: c.title, sub: 'Case study', url: caseUrl(c), desc: c.summary, kw: [c.product, c.stats.map((x) => x.label).join(' ')].join(' '), body: clip(strip([c.challenge, c.solution, c.result].join(' ')), 2000) });
   }
   const pages = [
-    ['Machine Finder', '/machine-finder/', 'Answer three questions to match a machine to your package.', 'finder quiz recommend which machine help choose wizard selector'],
     ['Request a quote', '/contact/', 'Tell us what you’re packaging and get a quote.', 'quote price pricing cost contact sales email phone call'],
     ['Equipment financing', '/financing/', 'Finance machines and lines; estimate labor savings and payback.', 'financing finance lease loan payment monthly payments roi payback cost analysis calculator labor savings credit apply'],
     ['Service & support', '/services/', 'Installation, training, maintenance, parts and custom machines.', 'service repair parts spare parts maintenance installation training technician support warranty'],

@@ -90,7 +90,7 @@
   function render(list, q, limitPer, hl) {
     hl = hl || 'h3';
     if (!list.length) {
-      return '<div class="search-empty"><p><strong>No results for “' + esc(q) + '”.</strong></p><p>Try a broader term like “pouch”, “weigher” or “labeler” — or <a href="/contact/">ask a packaging specialist</a>. The <a href="/machine-finder/">Machine Finder</a> can also help.</p></div>';
+      return '<div class="search-empty"><p><strong>No results for “' + esc(q) + '”.</strong></p><p>Try a broader term like “pouch”, “weigher” or “labeler” — or <a href="/contact/">ask a packaging specialist</a>.</p></div>';
     }
     var groups = {}, top = list[0];
     list.slice(1).forEach(function (e) { (groups[e.t] = groups[e.t] || []).push(e); });

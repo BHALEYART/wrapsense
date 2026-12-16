@@ -15,6 +15,7 @@ import {
 import { blogIndexPage, blogPostPage, posts } from './blog.mjs';
 import { caseIndexPage, casePage, cases, caseUrl } from './case-studies.mjs';
 import { buildSearchIndex } from './search-index.mjs';
+import { siteReviewPage } from './site-review.mjs';
 import { financingPage } from './pages-financing.mjs';
 import { contactPage, catalogPage, privacyPage, accessibilityPage, thankYouPage, notFoundPage, searchPage } from './pages-forms.mjs';
 
@@ -67,17 +68,19 @@ const ogExists = (f) => fs.existsSync(path.join(ogDir, f));
 
 // ── pages ──
 const pages = [];
+const built = []; // every emitted page, for the internal site review
 const emit = (urlPath, htmlStr, { priority = 0.6, sitemap = true, lastmod = null } = {}) => {
   let out = htmlStr;
   const m = out.match(/property="og:image" content="[^"]*\/assets\/img\/og\/([^"]+)"/);
   if (m && !ogExists(m[1])) out = out.replace(`/assets/img/og/${m[1]}`, '/assets/img/og/default.jpg');
   write(urlPath === '/404/' ? '404.html' : path.join(urlPath, 'index.html'), out);
   if (sitemap) pages.push({ loc: site.url + urlPath, priority, lastmod });
+  built.push({ path: urlPath, html: out, sitemap });
 };
 
 emit('/', homePage(), { priority: 1.0 });
 emit('/machines/', machinesPage(), { priority: 0.9 });
-emit('/machine-finder/', finderPage(), { priority: 0.9 });
+emit('/machine-finder/', finderPage(), { sitemap: false }); // internal tool: unlinked, noindex
 for (const c of categories.filter((x) => !x.hidden)) emit(categoryUrl(c), categoryPage(c), { priority: 0.85 });
 for (const p of products) emit(productUrl(p), productPage(p), { priority: 0.8 });
 emit('/industries/', industriesPage(), { priority: 0.7 });
@@ -98,6 +101,7 @@ emit('/accessibility/', accessibilityPage(), { priority: 0.2 });
 emit('/thank-you/', thankYouPage(), { sitemap: false });
 emit('/search/', searchPage(), { sitemap: false });
 emit('/404/', notFoundPage(), { sitemap: false });
+emit('/site-review/', siteReviewPage(built, { root: ROOT }), { sitemap: false }); // internal: unlinked, noindex
 
 // ── sitemap / robots / manifest ──
 const today = new Date().toISOString().slice(0, 10);
@@ -111,6 +115,8 @@ Allow: /
 Disallow: /api/
 Disallow: /thank-you/
 Disallow: /search/
+Disallow: /machine-finder/
+Disallow: /site-review/
 
 Sitemap: ${site.url}/sitemap.xml
 `);

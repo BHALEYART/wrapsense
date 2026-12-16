@@ -164,7 +164,7 @@ export function contactPage() {
     </div>
     <div class="panel panel--plain">
       <p class="h3">Not sure what to ask for?</p>
-      <p>The <a href="/machine-finder/">Machine Finder</a> walks you through it in three questions and fills in this form for you. Wondering about budget? Read <a href="/blog/packaging-machine-cost/">what drives packaging machine cost</a>.</p>
+      <p>Just describe your product and the package you want — a specialist will recommend machines. Wondering about budget? Read <a href="/blog/packaging-machine-cost/">what drives packaging machine cost</a>.</p>
     </div>
   </aside>
 </div></section>
@@ -187,7 +187,7 @@ export function catalogPage() {
 <section class="page-hero"><div class="container">
   ${bc.html}
   <h1 class="page-hero__title">2026 product catalog</h1>
-  <p class="page-hero__lead">Prefer a PDF? Download the full WrapSense catalog. Every machine in it also has its own page on this site with current specifications — <a href="/machines/">browse machines</a> or use the <a href="/machine-finder/">Machine Finder</a>.</p>
+  <p class="page-hero__lead">Prefer a PDF? Download the full WrapSense catalog. Every machine in it also has its own page on this site with current specifications — <a href="/machines/">browse machines</a>.</p>
   <div class="hero__actions">
     <a class="btn btn--primary" href="${site.catalogPdf}" download data-track="catalog_download">${icon('download')} Download PDF (1.9 MB)</a>
     <a class="btn btn--outline" href="${site.catalogPdf}" target="_blank" rel="noopener" data-track="catalog_open">Open in a new tab<span class="visually-hidden"> (PDF)</span></a>
@@ -212,7 +212,7 @@ export function privacyPage() {
   <h2>Information you give us</h2>
   <p>When you request a quote or contact us, we collect the details you enter — such as your name, company, email, phone number, ZIP code and information about your product and project — so we can respond and prepare a quote.</p>
   <h2>How we track where leads come from</h2>
-  <p>To understand which pages and campaigns help people find us, this site stores a small amount of information in your browser’s local storage (not a cookie): the page you first arrived on, the referring website, campaign tags in the link you followed (such as <code>utm_source</code> or ad click IDs), which machine pages you viewed and your Machine Finder answers. This information stays in your browser and is only sent to us if you submit a form, alongside your request.</p>
+  <p>To understand which pages and campaigns help people find us, this site stores a small amount of information in your browser’s local storage (not a cookie): the page you first arrived on, the referring website, campaign tags in the link you followed (such as <code>utm_source</code> or ad click IDs), which machine pages you viewed and any machine-matching answers you entered. This information stays in your browser and is only sent to us if you submit a form, alongside your request.</p>
   <p>If your browser sends a Global Privacy Control signal, we keep this information only for your current visit. You can also clear it at any time by clearing your browser’s site data.</p>
   <h2>Analytics, CRM and advertising</h2>
   <p>We use HubSpot to manage inquiries; quote requests you submit are stored in our HubSpot account, and HubSpot’s tracking code may set cookies to connect your visits with your request. We may also use analytics or advertising tools (for example, Google Analytics or Google Tag Manager) to measure site performance. These tools may set their own cookies. You can block or delete cookies through your browser settings; some site features may not work as intended without them.</p>
@@ -239,7 +239,7 @@ export function accessibilityPage() {
   <h2>What we’ve done</h2>
   <ul>
     <li>Semantic page structure with landmarks, headings and skip links</li>
-    <li>Full keyboard support, including menus, the Machine Finder and forms, with visible focus indicators</li>
+    <li>Full keyboard support, including menus and forms, with visible focus indicators</li>
     <li>Text alternatives for meaningful images; decorative images are hidden from assistive technology</li>
     <li>Color contrast that meets AA guidelines, and layouts that work when zoomed to 400%</li>
     <li>Form fields with visible labels, clear error messages and status announcements</li>
@@ -291,7 +291,6 @@ export function notFoundPage() {
   <p class="page-hero__lead">We’ve rebuilt our website, so some old links have moved. Try one of these instead:</p>
   <div class="hero__actions">
     <a class="btn btn--primary" href="/machines/">Browse machines</a>
-    <a class="btn btn--outline" href="/machine-finder/">Machine Finder</a>
     <a class="btn btn--outline" href="/contact/">Contact us</a>
   </div>
 </div></section>`;

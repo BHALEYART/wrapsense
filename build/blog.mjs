@@ -198,8 +198,8 @@ export function blogPostPage(p) {
       </nav>
       <div class="aside-cta">
         <p class="aside-cta__title">Not sure which machine fits?</p>
-        <p>Answer three quick questions and we’ll match machines to your package.</p>
-        <a class="btn btn--primary btn--sm" href="/machine-finder/" data-track="blog_finder">Machine Finder ${icon('arrow')}</a>
+        <p>Tell us what you’re packaging and a specialist will recommend the right machine.</p>
+        <a class="btn btn--primary btn--sm" href="/contact/" data-track="blog_specialist">Talk to a specialist ${icon('arrow')}</a>
       </div>
     </aside>
     <div class="post-body prose">

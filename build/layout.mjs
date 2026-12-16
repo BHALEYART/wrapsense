@@ -63,7 +63,7 @@ function headTags(p) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(p.description)}">
-${p.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
+${p.noindex === 'all' ? '<meta name="robots" content="noindex, nofollow, noarchive">' : p.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="${p.ogType || 'website'}">
 <meta property="og:site_name" content="${esc(site.name)}">
@@ -110,8 +110,8 @@ function megaMenu() {
         <a class="btn btn--navy btn--lg mega__all" href="/machines/" data-track="nav_all_machines">Browse all machines ${icon('arrow')}</a>
         <aside class="mega__cta">
           <p class="mega__cta-title">Not sure which machine you need?</p>
-          <p>Answer three quick questions and we’ll match you with machines for your package and output.</p>
-          <a class="btn btn--primary" href="/machine-finder/" data-track="nav_finder">Find your machine ${icon('arrow')}</a>
+          <p>Tell us what you’re packaging and a specialist will recommend the right machine — or a complete line.</p>
+          <a class="btn btn--primary" href="/contact/" data-track="nav_specialist">Talk to a specialist ${icon('arrow')}</a>
         </aside>
       </div>
     </div>
@@ -129,7 +129,6 @@ function megaIndustries() {
         <p class="mega__cta-title">Every industry, every stage</p>
         <p>See the weighing, packaging, inspection and end-of-line machines for your products — plus a typical line for your industry.</p>
         <a class="btn btn--primary" href="/industries/" data-track="nav_industries">All industries ${icon('arrow')}</a>
-        <a class="mega__all" href="/machine-finder/">Or use the Machine Finder ${icon('arrow')}</a>
       </aside>
     </div>
   </div>`;
@@ -162,7 +161,6 @@ function header(p) {
           <button type="button" class="site-nav__link site-nav__trigger" aria-expanded="false" aria-controls="mega-machines"${p.path.startsWith('/machines') ? ' data-current="true"' : ''}>Machines ${icon('chevron')}</button>
           ${megaMenu()}
         </li>
-        <li><a class="site-nav__link" href="/machine-finder/"${cur('/machine-finder/')}>Machine Finder</a></li>
         <li class="has-mega">
           <button type="button" class="site-nav__link site-nav__trigger" aria-expanded="false" aria-controls="mega-industries"${p.path.startsWith('/industries') ? ' data-current="true"' : ''}>Industries ${icon('chevron')}</button>
           ${megaIndustries()}
@@ -237,7 +235,6 @@ function footer(p) {
     ${col('Line & end of line', categories.filter((c) => !['pack', 'dose'].includes(c.stage) && !c.hidden).map((c) => [`/machines/${c.slug}/`, c.name]))}
     ${col('Industries', industries.map((i) => [`/industries/${i.slug}/`, i.name]))}
     ${col('Company', [
-      ['/machine-finder/', 'Machine Finder'],
       ['/machines/', 'All Machines'],
       ['/industries/', 'Industries'],
       ['/services/', 'Service & Support'],
