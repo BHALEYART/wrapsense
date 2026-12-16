@@ -10,7 +10,7 @@
     var more = form.querySelector('[data-mini-details]');
     var attempted = false, started = false;
     var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-    var KEYS = ['first_name', 'last_name', 'email', 'phone', 'product', 'machine_model'];
+    var KEYS = ['first_name', 'last_name', 'email', 'phone', 'product', 'machine_model', 'message'];
     var quickType = form.getAttribute('data-quick-type') || '';
     var quickInterest = form.getAttribute('data-quick-interest') || '';
 

@@ -61,6 +61,9 @@ export function contactPage() {
           <p class="field__error" id="product-err" hidden></p>
         </div>
       </div>
+      <div class="form-grid">
+          ${field({ id: 'message', label: 'Anything else we should know?', type: 'textarea', full: true, hint: 'Bag sizes, fill weights, current process, space constraints, budget — whatever helps.', attrs: 'maxlength="4000"' })}
+      </div>
     </fieldset>
 
     <div class="details-toggle">
@@ -119,7 +122,6 @@ export function contactPage() {
           ${field({ id: 'serial', label: 'Serial number', attrs: 'maxlength="100"' })}
         </div>
 
-        ${field({ id: 'message', label: 'Anything else we should know?', type: 'textarea', full: true, hint: 'Bag sizes, fill weights, current process, space constraints, budget — whatever helps.', attrs: 'maxlength="4000"' })}
         <div class="form-grid">
           ${field({ id: 'zip', label: 'ZIP / postal code', autocomplete: 'postal-code', attrs: 'maxlength="12"', hint: 'Helps us plan delivery and service.' })}
           <fieldset class="field choice-group">

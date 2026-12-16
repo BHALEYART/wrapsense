@@ -1378,13 +1378,16 @@ body.search-open { overflow: hidden; }
 .footer-cta__inner--form { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
 .footer-cta__inner--form > div:first-child p:last-child { max-width: 70ch; }
 .lead-mini.foot-form { background: none; border: 0; box-shadow: none; padding: 0; color: #fff; }
-.foot-form__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: .75rem; align-items: start; }
+.foot-form__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; align-items: start; }
+.foot-form__row2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: end; margin-top: .75rem; }
+.foot-form .field textarea { min-height: 46px; height: 46px; padding-block: .6rem; resize: vertical; }
+.foot-form__opt { font-weight: 400; opacity: .8; }
 .foot-form .field { margin: 0; }
 .foot-form .field label { color: #fff; font-size: .85rem; font-weight: 600; }
 .foot-form .req { color: #ffb8b8; }
 .foot-form .field input { min-height: 46px; }
 .foot-form .field__error { color: #ffd6d6; }
-.foot-form__send { margin-top: 1.55rem; min-height: 46px; white-space: nowrap; }
+.foot-form__send { min-height: 46px; min-width: 150px; justify-content: center; white-space: nowrap; }
 .foot-form__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; margin-top: .85rem; }
 .foot-form__more { display: inline-flex; align-items: flex-start; gap: .55rem; font-weight: 600; cursor: pointer; color: #fff; }
 .foot-form__more input { flex: none; margin-top: .2rem; width: 1.15rem; height: 1.15rem; accent-color: #fff; cursor: pointer; }
@@ -1394,7 +1397,8 @@ body.search-open { overflow: hidden; }
 .foot-form .form-alert { margin-bottom: 1rem; }
 @media (max-width: 900px) {
   .foot-form__row { grid-template-columns: 1fr 1fr; }
-  .foot-form__send { grid-column: 1 / -1; margin-top: .25rem; justify-content: center; }
+  .foot-form__row2 { grid-template-columns: 1fr; }
+  .foot-form .field textarea { height: auto; min-height: 84px; }
 }
 @media (max-width: 460px) { .foot-form__row { grid-template-columns: 1fr; } }
 .footer-cta .foot-form .form-alert a { color: inherit; }

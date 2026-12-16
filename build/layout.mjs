@@ -192,6 +192,12 @@ function footerForm() {
         ${f('last_name', 'Last name', 'text', 'family-name', 'maxlength="80"')}
         ${f('email', 'Email', 'email', 'email', 'maxlength="200"')}
         ${f('phone', 'Phone', 'tel', 'tel', 'inputmode="tel" maxlength="40"')}
+      </div>
+      <div class="foot-form__row2">
+        <div class="field">
+          <label for="ff-message">Comments <span class="foot-form__opt">(optional)</span></label>
+          <textarea id="ff-message" name="message" rows="2" maxlength="4000" placeholder="What you’re packaging, bag sizes, output — anything that helps."></textarea>
+        </div>
         <button class="btn btn--light foot-form__send" type="submit" data-submit>Send ${icon('arrow')}</button>
       </div>
       <div class="foot-form__foot">
