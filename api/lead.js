@@ -1,6 +1,7 @@
 // Vercel serverless function: POST /api/lead
 // Receives quote/contact requests (JSON from JS, or form-encoded when JS is off),
-// validates them, then delivers via email (Resend) and/or a webhook (CRM, Zapier, Make, GoHighLevel, HubSpot…).
+// validates them, then delivers to every channel that's configured — HubSpot, email (Resend) and/or a webhook —
+// with the same details in each.
 //
 // Environment variables (Vercel → Project → Settings → Environment Variables):
 //   RESEND_API_KEY     – enables email delivery through resend.com
@@ -25,6 +26,10 @@ const LABELS = {
   type: { 'new-machine': 'A packaging machine', line: 'A complete packaging line', custom: 'A custom machine', service: 'Service, parts or support', financing: 'Equipment financing' },
   timeline: { asap: 'As soon as possible', '1-3': '1–3 months', '3-6': '3–6 months', '6+': '6+ months', research: 'Just researching' },
 };
+
+// Which form the lead came from (form_location), in words for the email and the HubSpot summary.
+const FORM_NAMES = { footer: 'Footer quick form', product: 'Machine page form', category: 'Category page form', services: 'Service page form', about: 'About page form', finder: 'Machine Finder' };
+const formName = (L) => (L.form_location && FORM_NAMES[L.form_location]) || (L.detail === 'basic' ? 'Contact page (basic)' : 'Contact page (full form)');
 
 const MIN_FILL_MS = 3000; // forms sent sooner than this after the page loads are treated as bots
 const HUBSPOT_PORTAL = process.env.HUBSPOT_PORTAL_ID || '5816609'; // WrapSense HubSpot account (Hub ID)
@@ -84,11 +89,11 @@ function emailHtml(L) {
   const origin = src.ft_utm_source ? `${src.ft_utm_source} / ${src.ft_utm_medium || '—'}${src.ft_utm_campaign ? ' / ' + src.ft_utm_campaign : ''}` : src.ft_source || '';
   const site = 'https://www.wrapsensepackaging.com';
   return `<div style="font-family:Arial,sans-serif;font-size:15px;color:#0d1533;max-width:640px">
-  <h2 style="margin:0 0 4px">New ${escHtml(L.type_label.toLowerCase())} request</h2>
-  <p style="margin:0 0 16px;color:#5a6380">${escHtml(L.received_at)}</p>
+  <h2 style="margin:0 0 4px">New ${L.type === 'service' ? 'service' : 'quote'} request</h2>
+  <p style="margin:0 0 16px;color:#5a6380">${escHtml(new Date(L.received_at).toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short' }))} ET</p>
   <table cellpadding="0" cellspacing="0">
     ${row('Name', `${L.first_name} ${L.last_name}`)}${row('Company', L.company)}${row('Email', L.email)}${row('Phone', L.phone)}${row('ZIP', L.zip)}${row('Prefers', L.contact_pref)}
-    ${row('Form', L.detail === 'basic' ? `Quick contact (basic form${L.form_location ? ', ' + L.form_location : ''})` : '')}${row('Packaging', L.product)}${row('Product type', label(L.product_form))}${row('Package', label(L.package))}${row('Target output', label(L.speed))}${row('Timeline', L.timeline)}${row('Samples for testing', L.samples)}${row('Interested in financing', L.financing)}
+    ${row('Request', L.detail === 'basic' ? 'Quick contact request' : L.type_label)}${row('Form', formName(L))}${row('Packaging', L.product)}${row('Product type', label(L.product_form))}${row('Package', label(L.package))}${row('Target output', label(L.speed))}${row('Timeline', L.timeline)}${row('Samples for testing', L.samples)}${row('Interested in financing', L.financing)}
     ${row('Machine model', L.machine_model)}${row('Serial', L.serial)}
     ${row('Interested in', L.interest.map((s) => PRODUCT[s]?.name || s).join(', '))}${row('Category', L.category)}${row('Industry page', L.industry)}
   </table>
@@ -124,7 +129,7 @@ async function sendEmail(L) {
 function summaryText(L) {
   const a = L.attribution, line = (k, v) => (v ? `${k}: ${v}\n` : '');
   return [
-    line('Request', L.detail === 'basic' ? 'Quick contact request (basic form)' : L.type_label), line('Packaging', L.product), line('Product type', label(L.product_form)), line('Package', label(L.package)),
+    line('Request', L.detail === 'basic' ? 'Quick contact request' : L.type_label), line('Form', formName(L)), line('Packaging', L.product), line('Product type', label(L.product_form)), line('Package', label(L.package)),
     line('Target output', label(L.speed)), line('Timeline', L.timeline), line('Samples for testing', L.samples), line('Interested in financing', L.financing),
     line('Machine model', L.machine_model), line('Serial', L.serial),
     line('Interested in', L.interest.map((s) => PRODUCT[s]?.name || s).join(', ')), line('Category', L.category), line('Industry page', L.industry),

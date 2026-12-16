@@ -64,7 +64,7 @@ In Vercel → Project → Settings → Environment Variables:
 | `LEAD_WEBHOOK_URL` | Optional: POSTs the full lead as JSON (GoHighLevel, HubSpot, Zapier, Make…) |
 | `LEAD_WEBHOOK_SECRET` | Optional: sent as `X-Webhook-Secret` |
 
-HubSpot, email and webhook can be used together; a lead counts as delivered if any one succeeds. With neither set, the form shows a "call or email us" fallback and the lead is written to the function log, so set at least one before go-live.
+HubSpot, email and webhook can be used together, and each gets the same details (contact info, which form, project details, financing interest, comment, lead source). A lead counts as delivered if any one succeeds. For email: verify wrapsensepackaging.com in Resend (it adds DNS records), then set `LEAD_FROM_EMAIL` to an address on that domain; Resend's default test sender only delivers to the Resend account owner. With neither set, the form shows a "call or email us" fallback and the lead is written to the function log, so set at least one before go-live.
 
 ## Lead tracking
 
