@@ -1,8 +1,6 @@
 // Site review page (/site-review/): an internal map of the site for the client.
 // Unlinked, not in the sitemap, noindex + X-Robots-Tag (vercel.json) + robots.txt Disallow.
 // Everything here is computed from the pages the build just emitted, so it stays current.
-import fs from 'node:fs';
-import path from 'node:path';
 import { esc, html, icon } from './lib.mjs';
 import { layout } from './layout.mjs';
 
@@ -106,9 +104,6 @@ export function siteReviewPage(built, { root }) {
   for (const p of pages) for (const l of p.links) if (l.to !== p.path) (inbound[l.to] ||= new Map()).set(p.path, l.label);
   const exists = (u) => !!byPath[u];
 
-  let redirects = [];
-  try { redirects = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8')).redirects || []; } catch { /* none */ }
-
   const grouped = SECTIONS.map(([id, name]) => [id, name, pages.filter((p) => sectionOf(p) === id).sort((a, b) => a.path.localeCompare(b.path))]);
   const pub = pages.filter((p) => p.sitemap);
   const leadPages = (tag) => pages.filter((p) => p.forms.includes(tag) && !p.internal);
@@ -133,9 +128,8 @@ export function siteReviewPage(built, { root }) {
     <li><strong>${pages.filter((p) => sectionOf(p) === 'products').length}</strong><span>machine pages</span></li>
     <li><strong>${pages.filter((p) => sectionOf(p) === 'categories').length}</strong><span>machine categories</span></li>
     <li><strong>${Object.keys(FORM_INFO).length}</strong><span>lead forms</span></li>
-    <li><strong>${redirects.length}</strong><span>old-site redirects</span></li>
   </ul>
-  <nav class="sr-toc" aria-label="On this page"><a href="#structure">Structure</a><a href="#navigation">Menus</a><a href="#journeys">Visitor journeys</a><a href="#leads">Lead forms</a><a href="#directory">Page directory</a><a href="#redirects">Redirects</a><a href="#hidden">Hidden pages</a></nav>
+  <nav class="sr-toc" aria-label="On this page"><a href="#structure">Structure</a><a href="#navigation">Menus</a><a href="#journeys">Visitor journeys</a><a href="#leads">Lead forms</a><a href="#directory">Page directory</a><a href="#hidden">Hidden pages</a></nav>
 </div></section>
 
 <section class="section" id="structure" aria-labelledby="sr-structure"><div class="container">
@@ -217,15 +211,6 @@ export function siteReviewPage(built, { root }) {
     })}
   </div>`)}
   ${orphans.length ? html`<p class="sr-warn">${orphans.length} public page${orphans.length > 1 ? 's are' : ' is'} not linked from any other page or the menu: ${orphans.map((p) => link(p.path, p.title)).join(', ')}.</p>` : '<p class="sr-ok">Every public page is linked from at least one other page or the menu.</p>'}
-</div></section>
-
-<section class="section section--alt" id="redirects" aria-labelledby="sr-redir"><div class="container">
-  <h2 id="sr-redir" class="section-title">Old website addresses</h2>
-  <p class="section-lead">${redirects.length} addresses from the old WordPress site forward visitors (and Google) to the matching new page, so old links and bookmarks keep working.</p>
-  <details class="sr-page"><summary><span class="sr-page__title">Show all ${redirects.length} redirects</span></summary>
-    <div class="table-wrap"><table class="sr-table"><thead><tr><th scope="col">Old address</th><th scope="col">Now goes to</th></tr></thead>
-    <tbody>${redirects.map((r) => html`<tr><td><code>${esc(r.source)}</code></td><td>${exists(r.destination.split('#')[0]) ? link(r.destination, nameOf(r.destination.split('#')[0])) : `<code>${esc(r.destination)}</code>`}</td></tr>`)}</tbody></table></div>
-  </details>
 </div></section>
 
 <section class="section" id="hidden" aria-labelledby="sr-hidden"><div class="container">
