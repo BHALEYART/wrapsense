@@ -823,14 +823,7 @@ export function aboutPage() {
     </address>
   </div>
 </div>
-<div class="container">
-  <h2 class="section-title mt-lg">Why customers choose WrapSense</h2>
-  <ul class="grid grid--3" role="list">
-    <li><article class="scard"><span class="scard__icon">${icon('shield')}</span><h3 class="scard__title">Quality</h3><p>Machines backed by a warranty, with spare parts kept in stock for the equipment we sell.</p></article></li>
-    <li><article class="scard"><span class="scard__icon">${icon('sparkle')}</span><h3 class="scard__title">Value</h3><p>Performance you need at a price that makes automation realistic for growing businesses.</p></article></li>
-    <li><article class="scard"><span class="scard__icon">${icon('wrench')}</span><h3 class="scard__title">Service</h3><p>Project planning, installation, integration, training and service contracts to reduce downtime.</p></article></li>
-  </ul>
-</div></section>
+</section>
 <section class="section section--alt"><div class="container">
   <div class="section-head"><h2 class="section-title">What automation can do for your line</h2></div>
   <ul class="grid grid--4 benefits" role="list">
