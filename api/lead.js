@@ -33,6 +33,7 @@ const formName = (L) => (L.form_location && FORM_NAMES[L.form_location]) || (L.d
 
 const MIN_FILL_MS = 3000; // forms sent sooner than this after the page loads are treated as bots
 const HUBSPOT_PORTAL = process.env.HUBSPOT_PORTAL_ID || '5816609'; // WrapSense HubSpot account (Hub ID)
+const HUBSPOT_FORM = process.env.HUBSPOT_FORM_GUID || 'c8d60cf6-60e0-406f-8393-01ef0814579f'; // 'website leads' form (first/last name, email, phone, company, zip, message)
 const clean = (v, n = MAX.short) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, (c) => (c === '\n' ? c : ' ')).trim().slice(0, n) : '');
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -143,7 +144,7 @@ function summaryText(L) {
 }
 
 async function sendHubSpot(L, b, req) {
-  const portal = HUBSPOT_PORTAL, form = process.env.HUBSPOT_FORM_GUID;
+  const portal = HUBSPOT_PORTAL, form = HUBSPOT_FORM;
   if (!portal || !form) return { skipped: true };
   const f = (name, value) => (value ? { objectTypeId: '0-1', name, value: String(value).slice(0, 10000) } : null);
   const fields = [
@@ -208,7 +209,7 @@ export default async function handler(req, res) {
   if (Object.keys(fields).length) return reply(422, { error: 'Some fields need attention.', fields });
 
   const lead = buildLead(b, type, req);
-  const hubspotOn = HUBSPOT_PORTAL && process.env.HUBSPOT_FORM_GUID;
+  const hubspotOn = HUBSPOT_PORTAL && HUBSPOT_FORM;
   if (!hubspotOn && !process.env.RESEND_API_KEY && !process.env.LEAD_WEBHOOK_URL) {
     console.error('[lead] No delivery configured (set HUBSPOT_PORTAL_ID + HUBSPOT_FORM_GUID, RESEND_API_KEY and/or LEAD_WEBHOOK_URL). Lead:', JSON.stringify(lead));
     return reply(503, { error: 'Our form isn’t connected yet.' });

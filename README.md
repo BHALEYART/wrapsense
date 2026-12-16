@@ -45,7 +45,7 @@ The search icon in the header (or `/` or Ctrl/⌘ K) opens instant search across
 
 1. In HubSpot, create a form (Marketing → Forms) with these fields: **First name, Last name, Email, Phone number, Company name, Postal code, Message**. You don't need to embed it anywhere. It only needs to exist.
 2. Copy the form's GUID (it's in the form's URL / embed code) and your Hub ID (Account → top-right menu).
-3. In Vercel → Settings → Environment Variables, set `HUBSPOT_PORTAL_ID` and `HUBSPOT_FORM_GUID`, then redeploy.
+3. The WrapSense account (5816609) and form (`c8d60cf6-60e0-406f-8393-01ef0814579f`) are built in as defaults. To use a different form, set `HUBSPOT_PORTAL_ID` / `HUBSPOT_FORM_GUID` in Vercel → Settings → Environment Variables and redeploy.
 
 Every quote/service/financing request is then submitted to that form, so it creates or updates a HubSpot contact, appears under the form's submissions, and can trigger HubSpot workflows (auto-replies, owner assignment, deal creation). The **Message** field holds the full project details plus lead source: product, package, output, timeline, machines of interest, UTM/ad-click source, Machine Finder answers and any financing-calculator estimate. To also fill custom HubSpot properties, add them to the form and set e.g. `HUBSPOT_EXTRA_FIELDS=timeline:purchase_timeline,product:packaging_product`.
 
