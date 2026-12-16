@@ -334,19 +334,19 @@ function financeContact(p, { cat } = {}) {
   return html`<section class="section fin-home" aria-labelledby="fin-home-title">
   <div class="container fin-home__inner">
     <div class="fin-home__copy">
-      <p class="eyebrow eyebrow--light">Equipment financing</p>
-      <h2 id="fin-home-title" class="section-title section-title--xl">Automate now. <span class="hl">Pay monthly.</span></h2>
-      <p class="fin-home__lead">Spread the cost of a machine or a complete line into monthly payments — and see how that payment compares with the labor it saves.</p>
+      <p class="eyebrow eyebrow--light">Expert guidance</p>
+      <h2 id="fin-home-title" class="section-title section-title--xl">Not sure what you need? <span class="hl">Let’s talk.</span></h2>
+      <p class="fin-home__lead">A packaging specialist will help you choose the right machine — or a complete line — for your product, package and output. And when you’re ready to buy, financing can spread the cost into monthly payments.</p>
       <ul class="fin-home__points" role="list">
-        <li>${icon('check')} Finance a single machine or a full turn-key line</li>
-        <li>${icon('check')} Compare the payment with your labor savings</li>
-        <li>${icon('check')} Quick online application</li>
+        <li>${icon('check')} Free consultation and custom quote</li>
+        <li>${icon('check')} Testing with your own products</li>
+        <li>${icon('check')} Financing for a single machine or a full turn-key line</li>
       </ul>
       <div class="fin-home__actions">
         <a class="btn btn--ghost-light" href="/financing/" data-track="${subj.location}_fin_page" data-product="${subj.slug}">Financing options ${icon('arrow')}</a>
       </div>
     </div>
-    ${quickForm({ prefix: 'lm-', location: subj.location, interest: subj.interest, title: 'Talk to a specialist', sub: `Leave your details and we’ll follow up about ${cat ? '' : 'the '}${subj.name}, quotes and financing.` })}
+    ${quickForm({ prefix: 'lm-', location: subj.location, interest: subj.interest, title: 'Talk to a specialist', sub: cat ? 'Leave your details and a packaging specialist will get back to you.' : `Leave your details and a packaging specialist will follow up about the ${subj.name}.` })}
   </div>
 </section>`;
 }
