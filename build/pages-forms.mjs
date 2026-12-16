@@ -115,6 +115,14 @@ export function contactPage() {
               <label class="choice choice--sm"><input type="radio" name="samples" value="no"><span>No</span></label>
             </div>
           </fieldset>
+
+          <div class="field--full">
+            <label class="check-card" for="financing">
+              <input type="checkbox" id="financing" name="financing" value="yes">
+              <span><strong>I’m interested in financing options</strong>
+              <span class="check-card__hint">We’ll include monthly payment options with your quote.</span></span>
+            </label>
+          </div>
         </div>
 
         <div class="form-grid" data-show-for="service" hidden>

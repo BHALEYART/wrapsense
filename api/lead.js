@@ -68,6 +68,7 @@ function buildLead(b, type, req) {
     email: clean(b.email).toLowerCase(), phone: clean(b.phone, 40), zip: clean(b.zip, 12), contact_pref: clean(b.contact_pref, 10),
     product: clean(b.product, 300), product_form: clean(b.form, 40), package: clean(b.pkg, 40), speed: clean(b.speed, 10),
     timeline: LABELS.timeline[b.timeline] || '', samples: clean(b.samples, 10),
+    financing: b.financing === 'yes' || type === 'financing' ? 'Yes' : '',
     machine_model: clean(b.machine_model), serial: clean(b.serial, 100),
     interest: clean(b.interest, 2000).split(',').map((s) => s.trim()).filter((s) => PRODUCT[s]), category: clean(b.category, 80), industry: clean(b.industry, 80),
     message: clean(b.message, MAX.long), page: clean(b.page, 300),
@@ -87,7 +88,7 @@ function emailHtml(L) {
   <p style="margin:0 0 16px;color:#5a6380">${escHtml(L.received_at)}</p>
   <table cellpadding="0" cellspacing="0">
     ${row('Name', `${L.first_name} ${L.last_name}`)}${row('Company', L.company)}${row('Email', L.email)}${row('Phone', L.phone)}${row('ZIP', L.zip)}${row('Prefers', L.contact_pref)}
-    ${row('Form', L.detail === 'basic' ? `Quick contact (basic form${L.form_location ? ', ' + L.form_location : ''})` : '')}${row('Packaging', L.product)}${row('Product type', label(L.product_form))}${row('Package', label(L.package))}${row('Target output', label(L.speed))}${row('Timeline', L.timeline)}${row('Samples for testing', L.samples)}
+    ${row('Form', L.detail === 'basic' ? `Quick contact (basic form${L.form_location ? ', ' + L.form_location : ''})` : '')}${row('Packaging', L.product)}${row('Product type', label(L.product_form))}${row('Package', label(L.package))}${row('Target output', label(L.speed))}${row('Timeline', L.timeline)}${row('Samples for testing', L.samples)}${row('Interested in financing', L.financing)}
     ${row('Machine model', L.machine_model)}${row('Serial', L.serial)}
     ${row('Interested in', L.interest.map((s) => PRODUCT[s]?.name || s).join(', '))}${row('Category', L.category)}${row('Industry page', L.industry)}
   </table>
@@ -124,7 +125,7 @@ function summaryText(L) {
   const a = L.attribution, line = (k, v) => (v ? `${k}: ${v}\n` : '');
   return [
     line('Request', L.detail === 'basic' ? 'Quick contact request (basic form)' : L.type_label), line('Packaging', L.product), line('Product type', label(L.product_form)), line('Package', label(L.package)),
-    line('Target output', label(L.speed)), line('Timeline', L.timeline), line('Samples for testing', L.samples),
+    line('Target output', label(L.speed)), line('Timeline', L.timeline), line('Samples for testing', L.samples), line('Interested in financing', L.financing),
     line('Machine model', L.machine_model), line('Serial', L.serial),
     line('Interested in', L.interest.map((s) => PRODUCT[s]?.name || s).join(', ')), line('Category', L.category), line('Industry page', L.industry),
     L.message ? `\nMessage:\n${L.message}\n` : '',
