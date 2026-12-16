@@ -343,7 +343,7 @@ function financeContact(p, { cat } = {}) {
         <li>${icon('check')} Financing for a single machine or a full turn-key line</li>
       </ul>
       <div class="fin-home__actions">
-        <a class="btn btn--ghost-light" href="/financing/" data-track="${subj.location}_fin_page" data-product="${subj.slug}">Financing options ${icon('arrow')}</a>
+        <a class="btn btn--ghost-light" href="/financing/" data-track="${subj.location}_fin_page" data-product="${subj.slug}">See financing options ${icon('arrow')}</a>
       </div>
     </div>
     ${quickForm({ prefix: 'lm-', location: subj.location, interest: subj.interest, title: 'Talk to a specialist', sub: cat ? 'Leave your details and a packaging specialist will get back to you.' : `Leave your details and a packaging specialist will follow up about the ${subj.name}.` })}
